@@ -367,6 +367,14 @@ html:not(.viewer):not(.clear) .lvt small{color:#9a9a9a}
 html.viewer:not(.lvonly) #hb{display:none}
 .aubar{border-top-color:#ffb020!important}.steps{margin:8px 0;padding-left:20px;line-height:1.7;font-size:14px}.steps code{background:#222;padding:0 5px}
 .bklist{display:flex;flex-direction:column;gap:6px}
+html.locked body>*:not(#gate){display:none!important}
+#gate{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;padding:16px}
+.gbox{width:min(100%,380px);display:flex;flex-direction:column;gap:12px;border-top:4px solid #e1121e;background:#0b0b0b;padding:28px;font-family:'Kanit',sans-serif;color:#fff}
+.gbrand{display:flex;font-weight:800;font-size:28px;margin-bottom:8px}.gbrand i{font-style:normal;background:#e1121e;padding:6px 10px}.gbrand span{background:#fff;color:#000;padding:6px 12px}
+.gbox input[type=password]{font-size:18px;padding:12px;background:#000;border:1px solid #333;color:#fff;border-radius:2px}
+.gbox .grem{display:flex;gap:8px;align-items:center;font-size:14px;color:#aaa}
+.gbox button{padding:12px;font-size:17px;font-weight:700;background:#e1121e;color:#fff;border:0;border-radius:2px;cursor:pointer}
+#gateMsg{color:#ff4d55;min-height:1.2em;font-size:14px}
 /* การเปลี่ยนแท็บ: การ์ดเลื่อนขึ้นทีละใบ */
 @keyframes spyIn{from{opacity:0;transform:translateY(14px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
 .anim .card{animation:spyIn .45s cubic-bezier(.2,.7,.2,1) both}
@@ -398,6 +406,7 @@ html.viewer:not(.lvonly) #hb{display:none}
 <button id="t-scene" onclick="go('scene')">ฉากรวม OBS</button>
 <button id="t-design" onclick="go('design')">ออกแบบ</button>
 <button id="t-live" onclick="go('live')" class="livetab">● คุมไลฟ์</button>
+<button onclick="gateLock()" title="ล็อกหน้าจอ (ต้องใส่รหัสใหม่)" aria-label="ล็อกหน้าจอ">🔒</button>
 <span id="net" style="font-size:13px"></span>
 <button id="t-clear" onclick="setClear(true)" title="ซ่อนเมนูและทำพื้นหลังโปร่งใส">พื้นหลังโปร่งใส</button>
 </nav>
@@ -438,7 +447,7 @@ const rUrl=()=>R.db.replace(/\/+$/,'')+'/rooms/'+encodeURIComponent(R.room)+'.js
 function setNet(s){netState=s;const el=$('net');if(el){el.textContent=s==='ok'?'● ออนไลน์':s?'● '+s:'';el.style.color=s==='ok'?'var(--good)':'var(--bad)'}}
 function pushRemote(){if(!R||R.viewer)return;clearTimeout(pushT);pushT=setTimeout(()=>{
  hbPT=Date.now();fetch(aqs(rUrl()),{method:'PUT',body:JSON.stringify({s:JSON.stringify(S),by:myId,t:hbPT})})
- .then(r=>setNet(r.ok?'ok':r.status===401||r.status===403?'ถูกปฏิเสธ — ต้องเข้าสู่ระบบก่อน':'บันทึกไม่ได้ ('+r.status+') เช็ก Rules')).catch(()=>setNet('ส่งข้อมูลไม่ได้'))},120)}
+ .then(r=>setNet(r.ok?'ok':r.status===401||r.status===403?'ถูกปฏิเสธ — เช็ก Rules ของฐานข้อมูล':'บันทึกไม่ได้ ('+r.status+') เช็ก Rules')).catch(()=>setNet('ส่งข้อมูลไม่ได้'))},120)}
 function pull(){fetch(rUrl()).then(r=>r.json()).then(apply).catch(()=>{})}
 function apply(v){if(v&&v.t)hbGT=v.t;if(!v||!v.s){if(R&&!R.viewer)pushRemote();return}if(v.by===myId)return;
  try{S=JSON.parse(v.s);try{localStorage.setItem(KEY,v.s)}catch(e){}render()}catch(e){}}
@@ -604,7 +613,7 @@ function packCard(){return `<section class="card"><h3>📦 ชุดเนื้
  ${packMsg?`<div style="font-size:13px;color:var(--accent)">${esc(packMsg)}</div>`:''}
  <div style="font-size:12px;color:var(--mute)">ส่งขึ้นคลาวด์ใช้ Firebase Realtime Database URL เดียวกับห้อง OBS (ที่ /packs) · รูปขนาดใหญ่ทำให้ชุดใหญ่ ควรย่อรูปก่อนใส่</div></section>`}
 const ownBoardCard=()=>`<section class="card"><h3>🏆 บอร์ดคะแนนของระบบนี้</h3><div style="font-size:13px;color:var(--mute);line-height:1.6">คะแนนทุกทีมอัปเดตบนบอร์ดนี้อัตโนมัติ ไม่ต้องเชื่อมเว็บอื่น · ใน OBS ให้เพิ่ม Browser Source ด้วยลิงก์ “บอร์ดคะแนน” จากการ์ดลิงก์ด้านบน (ต้องเชื่อมห้องก่อน)</div><div class="row"><button class="pri" onclick="go('board')">ดูบอร์ดคะแนน</button><button onclick="go('design')">ตั้งหน้าตาบอร์ด (ออกแบบ)</button></div></section>`;
-const obsCard=()=>obsCard0()+lockCard()+bkCard()+ownBoardCard()+packCard()+`<details class="card"><summary style="cursor:pointer;color:var(--mute)">บอร์ดคะแนนเดิม (ไม่จำเป็น — ใช้บอร์ดของระบบนี้แทน)</summary>${boardCard()}</details>`;
+const obsCard=()=>obsCard0()+bkCard()+ownBoardCard()+packCard()+`<details class="card"><summary style="cursor:pointer;color:var(--mute)">บอร์ดคะแนนเดิม (ไม่จำเป็น — ใช้บอร์ดของระบบนี้แทน)</summary>${boardCard()}</details>`;
 function commit(fn,msg){undoStack.push(JSON.stringify({...S,theme:undefined}));if(undoStack.length>30)undoStack.shift();fn();if(msg){log(msg);if(view==='admin'&&atab!=='play')toast('✓ '+msg)}save()}
 function log(m){S.logs.unshift({t:new Date().toLocaleTimeString('th-TH'),m})}
 const $=id=>document.getElementById(id);
@@ -1288,7 +1297,7 @@ document.addEventListener('pointermove',e=>{if(!drag)return;
 document.addEventListener('pointerup',()=>{if(!drag)return;const d=drag;drag=null;const r=v=>Math.round(v*2)/2;
  if(d.mode==='move'&&d.nx!=null){setTheme(d.k+'X',r(d.nx));setTheme(d.k+'Y',r(d.ny));renderDesign()}
  else if(d.mode==='size'&&d.nw!=null){setTheme(d.k+'W',r(d.nw));renderDesign()}});
-function render(){applyTheme();if(view==='admin'){const a=document.activeElement?.id;renderAdmin();if(a&&$(a))$(a).focus()}if(view==='stage')renderStage();if(view==='board')renderBoard();if(view==='scene')renderScene();if(view==='design')renderDesign();if(view==='program')renderProgram();if(view==='live')renderLive();tick()}
+function render(){if(typeof gateDraw==='function')gateDraw();if(typeof gateNeed==='function'&&gateNeed())return;applyTheme();if(view==='admin'){const a=document.activeElement?.id;renderAdmin();if(a&&$(a))$(a).focus()}if(view==='stage')renderStage();if(view==='board')renderBoard();if(view==='scene')renderScene();if(view==='design')renderDesign();if(view==='program')renderProgram();if(view==='live')renderLive();tick()}
 function tick(){const c=S.cur;if(!c||(!c.timerEnd&&c.paused==null))return;const s=c.timerEnd?Math.max(0,Math.ceil((c.timerEnd-Date.now())/1000)):Math.ceil(c.paused/1000);
  document.querySelectorAll(view==='admin'?'#admTimer,#stTimer':'#stTimer').forEach(el=>{el.textContent=c.timerEnd?(s>0?s+' วิ':'หมดเวลา'):'⏸ '+s+' วิ';el.style.color=s<=5?'var(--bad)':''})}
 setInterval(tick,250);
@@ -1308,7 +1317,7 @@ const lUrl=p=>R.db.replace(/\/+$/,'')+'/rooms/'+encodeURIComponent(R.room+p)+'.j
 const itemOf=id=>L.items.find(x=>x.id===id);
 function saveL(){L.t=Date.now();try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}try{bcL&&bcL.postMessage(L)}catch(e){}pushL();render()}
 function commitL(fn,msg){fn();if(msg)lvMsg=msg;saveL()}
-function pushL(){if(!R||MON)return;fetch(aqs(lUrl('-live')),{method:'PUT',body:JSON.stringify({s:JSON.stringify(L),by:myId,t:Date.now()})}).then(r=>{if(!r.ok)setNet(r.status===401||r.status===403?'ถูกปฏิเสธ — ต้องเข้าสู่ระบบก่อน':'ส่งไลฟ์ไม่ได้ ('+r.status+')');else if(netState!=='ok')setNet('ok')}).catch(()=>setNet('ส่งข้อมูลไลฟ์ไม่ได้'))}
+function pushL(){if(!R||MON)return;fetch(aqs(lUrl('-live')),{method:'PUT',body:JSON.stringify({s:JSON.stringify(L),by:myId,t:Date.now()})}).then(r=>{if(!r.ok)setNet(r.status===401||r.status===403?'ถูกปฏิเสธ — เช็ก Rules ของฐานข้อมูล':'ส่งไลฟ์ไม่ได้ ('+r.status+')');else if(netState!=='ok')setNet('ok')}).catch(()=>setNet('ส่งข้อมูลไลฟ์ไม่ได้'))}
 function applyLobj(o,keep){if(!o||!o.pgm)return;if(!keep&&o.t&&L.t&&o.t<L.t)return;L=Object.assign(LDEF(),o);if(keep&&!MON){try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}}render()}
 function applyL(v){if(!v||!v.s){if(view==='live')pushL();return}if(v.by===myId)return;try{applyLobj(JSON.parse(v.s),1)}catch(e){}}
 function pullL(){if(!R)return;fetch(lUrl('-live')).then(r=>r.json()).then(applyL).catch(()=>{})}
@@ -1463,9 +1472,9 @@ function auSignOut(){AU=null;auSave();auMsg='ออกจากระบบแ�
 setInterval(()=>{if(AU&&AU.rt&&!(AU.exp>Date.now()+5*60000))auRefresh()},60000);
 if(AU&&AU.rt&&!(AU.exp>Date.now()+5*60000))auRefresh();
 function auForm(){return `<div class="row"><input id="auEm" type="email" autocomplete="username" placeholder="อีเมลแอดมิน" style="flex:1;min-width:180px" value="${esc((AU&&AU.email)||'')}"><input id="auPw" type="password" autocomplete="current-password" placeholder="รหัสผ่าน" style="flex:1;min-width:140px" onkeydown="if(event.key==='Enter')auSignIn()"><button class="pri" ${auBusy?'disabled':''} onclick="auSignIn()">🔒 เข้าสู่ระบบ</button></div>${auMsg?`<div style="font-size:13px;color:${/ไม่ได้|หมด|ใส่/.test(auMsg)?'var(--bad)':'var(--mute)'}">${esc(auMsg)}</div>`:''}`}
-function auBar(){if(!R||(R.viewer&&view!=='live'))return '';
+function auBar(){return '';
  if(auOk())return '';if(auHide)return '';
- return `<section class="card aubar"><div class="row"><h3 style="margin-right:auto">🔓 ยังไม่ได้เข้าสู่ระบบ</h3><button onclick="auHide=true;render()">ซ่อนไว้ก่อน</button></div><div style="font-size:13px;color:var(--mute)">ถ้าล็อกระบบแล้ว ต้องเข้าสู่ระบบก่อนจึงจะคุมเกม/คุมไลฟ์ได้ · ถ้ายังไม่ล็อก ใครมีลิงก์ห้องก็แก้ข้อมูลได้ — ตั้งได้ที่แท็บ เชื่อมต่อ › ล็อกระบบ</div>${auForm()}</section>`}
+ return `<section class="card aubar"><div class="row"><h3 style="margin-right:auto">🔓 ยังไม่ได้เข้าสู่ระบบ</h3><button onclick="auHide=true;render()">ซ่อนไว้ก่อน</button></div><div style="font-size:13px;color:var(--mute)">ถ้าล็อกระบบแล้ว ถูกปฏิเสธ — เช็ก Rules ของฐานข้อมูลจึงจะคุมเกม/คุมไลฟ์ได้ · ถ้ายังไม่ล็อก ใครมีลิงก์ห้องก็แก้ข้อมูลได้ — ตั้งได้ที่แท็บ เชื่อมต่อ › ล็อกระบบ</div>${auForm()}</section>`}
 const ADM="auth != null && root.child('admins/' + auth.uid).val() === true";
 function rulesJson(){return JSON.stringify({rules:{admins:{'$uid':{'.read':'auth != null && auth.uid === $uid','.write':false}},rooms:{'$r':{'.read':true,'.write':ADM}},packs:{'.read':ADM,'.write':ADM},backups:{'.read':ADM,'.write':ADM},presence:{'$r':{'.read':true,'$id':{'.write':true,'.validate':"!newData.exists() || (newData.child('t').isNumber() && newData.child('v').isString())"}}}}},null,2)}
 function lockCard(){const uid=AU&&AU.uid;
@@ -1480,6 +1489,20 @@ function lockCard(){const uid=AU&&AU.uid;
  <li>ทดสอบ: ออกจากระบบแล้วลองกด +10 — สถานะต้องขึ้น “ถูกปฏิเสธ” · เข้าสู่ระบบใหม่แล้วกดได้ตามปกติ</li></ol>
  <textarea id="rulesTx" readonly rows="10" style="width:100%;font-family:ui-monospace,monospace;font-size:12px">${esc(rulesJson())}</textarea><div class="row"><button id="rulesTx-b" onclick="copyLink('rulesTx')">คัดลอก Rules</button></div>
  <div style="font-size:12px;color:var(--mute)">จอ OBS อ่านได้โดยไม่ต้องล็อกอินเหมือนเดิม · ข้อมูลสำรองและชุดงานอ่าน/เขียนได้เฉพาะแอดมิน · ถ้าฐานข้อมูลนี้มีข้อมูลของงานอื่น ให้รวม Rules เดิมของงานนั้นไว้ด้วย</div></details></section>`}
+
+// ---- รหัสผ่านเข้าเว็บ (หน้าแอดมิน / ออกแบบ / คุมไลฟ์) · ลิงก์จอ OBS ไม่ต้องใส่ ----
+const GATE_H='7cbe54dc4d6607d63b454709e5f78cfef92a921e903f1721d1ce1a9830b63fda';
+var gateOk=false;try{gateOk=sessionStorage.getItem('quiz-gate')===GATE_H||localStorage.getItem('quiz-gate')===GATE_H}catch(e){}
+async function sha(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return ''}}
+function gateNeed(){return !gateOk&&['admin','design','live'].includes(view)&&!(typeof MON!=='undefined'&&MON)}
+function gateDraw(){let g=$('gate');if(!gateNeed()){if(g)g.remove();document.documentElement.classList.remove('locked');return}
+ document.documentElement.classList.add('locked');if(g)return;
+ g=document.createElement('div');g.id='gate';g.innerHTML=`<form class="gbox" onsubmit="event.preventDefault();gateTry()"><div class="gbrand"><i>QUIZ</i><span>CONTROL</span></div><label for="gatePw">ใส่รหัสผ่านเพื่อเข้าใช้งาน</label><input id="gatePw" type="password" autocomplete="current-password" autofocus><label class="grem"><input id="gateRem" type="checkbox"> จำเครื่องนี้ไว้</label><button class="pri" type="submit">เข้าสู่ระบบ</button><div id="gateMsg" role="alert"></div></form>`;
+ document.body.appendChild(g);setTimeout(()=>{const i=$('gatePw');i&&i.focus()},50)}
+async function gateTry(){const i=$('gatePw'),m=$('gateMsg');const h=await sha(i.value);
+ if(h===GATE_H){gateOk=true;try{sessionStorage.setItem('quiz-gate',h);if($('gateRem').checked)localStorage.setItem('quiz-gate',h)}catch(e){}gateDraw();render()}
+ else{m.textContent=h?'รหัสผ่านไม่ถูกต้อง':'เบราว์เซอร์นี้ตรวจรหัสไม่ได้ — เปิดผ่าน https';i.value='';i.focus()}}
+function gateLock(){gateOk=false;try{sessionStorage.removeItem('quiz-gate');localStorage.removeItem('quiz-gate')}catch(e){}gateDraw()}
 // ---- สำรองข้อมูลขึ้นคลาวด์อัตโนมัติ (backups/{ห้อง}/ev/{รายการ}) ----
 var bkT=0,bkState='',bkLast=0,bkSent={},bkList=null,bkArm='',bkMsg='';
 const bkBase=()=>R.db.replace(/\/+$/,'')+'/backups/'+encodeURIComponent(R.room);
@@ -1488,18 +1511,18 @@ function bkPush(id,s,force){if(!R||R.viewer)return Promise.resolve();id=id||EV.c
  const ev=EV.list.find(e=>e.id===id),name=(ev&&ev.name)||id,nq=(()=>{try{return JSON.parse(s).games.reduce((n,g)=>n+g.questions.length,0)}catch(e){return 0}})();
  bkState='กำลังสำรอง…';return fetch(aqs(bkBase()+'/ev/'+encodeURIComponent(id)+'.json'),{method:'PUT',body:JSON.stringify({s,name,t:{'.sv':'timestamp'}})})
  .then(r=>{if(!r.ok)throw r.status;bkSent[id]=s;bkLast=Date.now();bkState='ok';return fetch(aqs(bkBase()+'/idx/'+encodeURIComponent(id)+'.json'),{method:'PUT',body:JSON.stringify({name,nq,kb:Math.round(s.length/1024),t:{'.sv':'timestamp'}})})})
- .catch(e=>{bkState=e===401||e===403?'สำรองไม่ได้ — ต้องเข้าสู่ระบบ':'สำรองไม่ได้'+(typeof e==='number'?' ('+e+')':' (เน็ต?)')}).finally(()=>{if(view==='admin'&&atab==='conn')render()})}
+ .catch(e=>{bkState=e===401||e===403?'สำรองไม่ได้ — เช็ก Rules':'สำรองไม่ได้'+(typeof e==='number'?' ('+e+')':' (เน็ต?)')}).finally(()=>{if(view==='admin'&&atab==='conn')render()})}
 async function bkAll(){evStash();let n=0;for(const e of EV.list){let s=null;try{s=localStorage.getItem('quiz-ev:'+e.id)}catch(_){}if(e.id===EV.cur)s=JSON.stringify(S);if(s){await bkPush(e.id,s,true);if(bkState==='ok')n++}}bkMsg=`สำรองแล้ว ${n}/${EV.list.length} รายการ`;bkLoad()}
-function bkLoad(){if(!R)return;bkMsg=bkMsg||'กำลังโหลด…';fetch(aqs(bkBase()+'/idx.json')).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(v=>{bkList=Object.entries(v||{}).map(([id,x])=>({id,...x})).sort((a,b)=>b.t-a.t);if(bkMsg==='กำลังโหลด…')bkMsg='';render()}).catch(e=>{bkMsg=e===401||e===403?'ดูรายการไม่ได้ — ต้องเข้าสู่ระบบ':'โหลดรายการไม่ได้';render()})}
+function bkLoad(){if(!R)return;bkMsg=bkMsg||'กำลังโหลด…';fetch(aqs(bkBase()+'/idx.json')).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(v=>{bkList=Object.entries(v||{}).map(([id,x])=>({id,...x})).sort((a,b)=>b.t-a.t);if(bkMsg==='กำลังโหลด…')bkMsg='';render()}).catch(e=>{bkMsg=e===401||e===403?'ดูรายการไม่ได้ — เช็ก Rules':'โหลดรายการไม่ได้';render()})}
 function bkRestore(id){if(bkArm!==id){bkArm=id;render();setTimeout(()=>{if(bkArm===id){bkArm='';render()}},4000);return}bkArm='';bkMsg='กำลังกู้คืน…';render();
  fetch(aqs(bkBase()+'/ev/'+encodeURIComponent(id)+'.json')).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(v=>{if(!v||!v.s)throw 'ว่าง';const d=JSON.parse(v.s);
   evStash();const nid='e'+Date.now().toString(36),tm=new Date(v.t||Date.now()),nm=(v.name||'รายการ')+' (กู้คืน '+String(tm.getHours()).padStart(2,'0')+':'+String(tm.getMinutes()).padStart(2,'0')+')';
   EV.list.push({id:nid,name:nm});d.evName=nm;try{localStorage.setItem('quiz-ev:'+nid,JSON.stringify(d))}catch(e){}evSaveMeta();evLoad(nid,d);bkMsg='กู้คืนเป็นรายการใหม่ “'+nm+'” แล้ว — รายการเดิมไม่ถูกแตะ';toast('✓ กู้คืนแล้ว');render()})
- .catch(e=>{bkMsg='กู้คืนไม่ได้'+(e===401||e===403?' — ต้องเข้าสู่ระบบ':'');render()})}
+ .catch(e=>{bkMsg='กู้คืนไม่ได้'+(e===401||e===403?' — เช็ก Rules':'');render()})}
 const ago=t=>{const s=Math.max(0,Math.round((Date.now()-t)/1000));return s<60?s+' วิที่แล้ว':s<3600?Math.round(s/60)+' นาทีที่แล้ว':new Date(t).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'})};
-function bkCard(){if(!R)return '';if(bkList===null&&auOk())setTimeout(bkLoad);
+function bkCard(){if(!R)return '';if(bkList===null){bkList=false;setTimeout(bkLoad)}
  return `<section class="card"><div class="row"><h3 style="margin-right:auto">☁️ สำรองข้อมูลอัตโนมัติ</h3><span class="pill ${bkState==='ok'?'s-free':bkState?'s-play':''}">${bkState==='ok'?'สำรองล่าสุด '+ago(bkLast):esc(bkState||'รอการเปลี่ยนแปลง')}</span></div>
- <div style="font-size:13px;color:var(--mute)">ทุกครั้งที่แก้คำถาม/คะแนน ระบบส่งสำเนาขึ้นคลาวด์ของห้อง ${esc(R.room)} ภายใน 4 วิ · เครื่องพังหรือเปลี่ยนเครื่อง ให้เชื่อมห้องเดิม เข้าสู่ระบบ แล้วกดกู้คืน</div>
+ <div style="font-size:13px;color:var(--mute)">ทุกครั้งที่แก้คำถาม/คะแนน ระบบส่งสำเนาขึ้นคลาวด์ของห้อง ${esc(R.room)} ภายใน 4 วิ · เครื่องพังหรือเปลี่ยนเครื่อง ให้เชื่อมห้องเดิมแล้วกดกู้คืน</div>
  <div class="row"><button onclick="bkPush(null,null,true)">สำรองตอนนี้</button><button onclick="bkAll()">สำรองทุกรายการในเครื่องนี้</button><button onclick="bkMsg='';bkLoad()">↻ ดูรายการบนคลาวด์</button></div>
  ${bkMsg?`<div style="font-size:13px">${esc(bkMsg)}</div>`:''}
  ${bkList&&bkList.length?`<div class="bklist">${bkList.map(b=>`<div class="lvrow row" style="align-items:center"><b style="flex:1">${esc(b.name)}${b.id===EV.cur?' <small style="color:var(--mute)">(เปิดอยู่)</small>':''}</b><small style="color:var(--mute)">${b.nq||0} ข้อ · ${b.kb||0} KB · ${b.t?ago(b.t):''}</small><button class="${bkArm===b.id?'arm':''}" onclick="bkRestore('${esc(b.id)}')">${bkArm===b.id?'กดอีกครั้งเพื่อกู้คืน':'⤓ กู้คืนเป็นรายการใหม่'}</button></div>`).join('')}</div>`:bkList?'<div class="empty">ยังไม่มีข้อมูลสำรองบนคลาวด์</div>':''}</section>`}
