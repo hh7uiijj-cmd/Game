@@ -399,6 +399,9 @@ html.locked body>*:not(#gate){display:none!important}
 .aupad{position:relative;overflow:hidden}.aup{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.12)}.aup i{display:block;height:100%;width:0;background:#e1121e;transition:width .5s linear}
 .lvfile{font-size:14px;padding:6px 10px;background:#111;border:1px solid #2a2a2a}
 .ck{display:flex;gap:6px;align-items:center;font-size:14px}
+svg.svi{width:1.1em;height:1.1em;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:inline-block}
+svg.svi.m1{color:#f5c542}svg.svi.m2{color:#cfd4dc}svg.svi.m3{color:#d38b4a}
+.lvt .ic svg.svi,.tytile .ti svg.svi,.gcard .gi svg.svi,.hero .hi svg.svi{width:1em;height:1em;stroke-width:1.75}
 /* การเปลี่ยนแท็บ: การ์ดเลื่อนขึ้นทีละใบ */
 @keyframes spyIn{from{opacity:0;transform:translateY(14px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
 .anim .card{animation:spyIn .45s cubic-bezier(.2,.7,.2,1) both}
@@ -828,7 +831,7 @@ const TYD={open:'ตอบปากเปล่า ไม่มีช้อย�
 const PAL=['#df2531','#3b82f6','#22c55e','#f59e0b','#a855f7','#14b8a6','#ec4899','#94a3b8'];
 const tmcol=(t,i)=>t.color||PAL[i%PAL.length];
 function setPstep(k){pstep=k;delArm='';render();pulse('v-admin','anim',500)}
-function toast(m){let e=$('toast');if(!e){e=document.createElement('div');e.id='toast';document.body.appendChild(e)}e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+function toast(m){let e=$('toast');if(!e){e=document.createElement('div');e.id='toast';document.body.appendChild(e)}e.textContent=m;try{iconize(e)}catch(_){};e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
 function arm(k,fn){if(delArm===k){delArm='';fn()}else{delArm=k;render();setTimeout(()=>{if(delArm===k){delArm='';render()}},3000)}}
 function renameTeam(id,v){v=v.trim();if(!v)return render();commit(()=>{T(id).name=v},'เปลี่ยนชื่อทีม')}
 function teamColor(id){const t=T(id),i=S.teams.indexOf(t),c=PAL.indexOf(t.color||PAL[i%PAL.length]);commit(()=>{t.color=PAL[(c+1)%PAL.length]},'เปลี่ยนสีทีม')}
@@ -1320,13 +1323,55 @@ document.addEventListener('pointermove',e=>{if(!drag)return;
 document.addEventListener('pointerup',()=>{if(!drag)return;const d=drag;drag=null;const r=v=>Math.round(v*2)/2;
  if(d.mode==='move'&&d.nx!=null){setTheme(d.k+'X',r(d.nx));setTheme(d.k+'Y',r(d.ny));renderDesign()}
  else if(d.mode==='size'&&d.nw!=null){setTheme(d.k+'W',r(d.nw));renderDesign()}});
-function render(){if(typeof gateDraw==='function')gateDraw();if(typeof gateNeed==='function'&&gateNeed())return;applyTheme();if(view==='admin'){const a=document.activeElement?.id;renderAdmin();if(a&&$(a))$(a).focus()}if(view==='stage')renderStage();if(view==='board')renderBoard();if(view==='scene')renderScene();if(view==='design')renderDesign();if(view==='program')renderProgram();if(view==='live')renderLive();tick()}
+function render(){if(typeof gateDraw==='function')gateDraw();if(typeof gateNeed==='function'&&gateNeed())return;applyTheme();if(view==='admin'){const a=document.activeElement?.id;renderAdmin();if(a&&$(a))$(a).focus()}if(view==='stage')renderStage();if(view==='board')renderBoard();if(view==='scene')renderScene();if(view==='design')renderDesign();if(view==='program')renderProgram();if(view==='live')renderLive();tick();try{iconize(document.body)}catch(e){}}
 function tick(){const c=S.cur;if(!c||(!c.timerEnd&&c.paused==null))return;const s=c.timerEnd?Math.max(0,Math.ceil((c.timerEnd-Date.now())/1000)):Math.ceil(c.paused/1000);
  document.querySelectorAll(view==='admin'?'#admTimer,#stTimer':'#stTimer').forEach(el=>{el.textContent=c.timerEnd?(s>0?s+' วิ':'หมดเวลา'):'⏸ '+s+' วิ';el.style.color=s<=5?'var(--bad)':''})}
 setInterval(tick,250);
 window.addEventListener('storage',e=>{if(e.key===KEY){try{S=JSON.parse(e.newValue);render()}catch(_){}}});
 function setClear(on){if(on&&view==='admin')go('stage');document.documentElement.classList.toggle('clear',on);$('exitClear').hidden=!on}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setClear(false)});
+// ===================== ไอคอนเส้น (SVG) แทนอิโมจิ — แปลงอัตโนมัติหลังวาดหน้าจอ =====================
+const ICP={lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',unlock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
+star:'<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',timer:'<path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/>',
+image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+film:'<rect x="2" y="2" width="20" height="20" rx="2"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/>',zap:'<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
+trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.1.6 2 2 2 3.8M18 2H6v7a6 6 0 0 0 12 0z"/>',
+grid:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="16" cy="16" r="1.3" fill="currentColor"/>',
+play:'<path d="M7 4v16l13-8z" fill="currentColor"/>',pause:'<path d="M7 4h3v16H7zM14 4h3v16h-3z" fill="currentColor"/>',stop:'<rect x="5" y="5" width="14" height="14" rx="1" fill="currentColor"/>',
+game:'<path d="M6 12h4M8 10v4"/><circle cx="15" cy="13" r="1" fill="currentColor"/><circle cx="18" cy="11" r="1" fill="currentColor"/><rect x="2" y="6" width="20" height="12" rx="4"/>',
+vol:'<path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',monitor:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+trash:'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+pencil:'<path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/>',tag:'<path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1" fill="currentColor"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',sliders:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+down:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',checkbox:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="m9 12 2 2 4-4"/>',
+puzzle:'<path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H4z"/>',swords:'<path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 6.5 21 18v3h-3L6.5 9.5M5 14l4 4M7 17l-3 3M3 19l2 2"/>',
+ban:'<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+help:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/>',
+palette:'<circle cx="13.5" cy="6.5" r="1" fill="currentColor"/><circle cx="17.5" cy="10.5" r="1" fill="currentColor"/><circle cx="8.5" cy="7.5" r="1" fill="currentColor"/><circle cx="6.5" cy="12.5" r="1" fill="currentColor"/><path d="M12 2a10 10 0 0 0 0 20c.9 0 1.6-.7 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7H16a5.6 5.6 0 0 0 5.6-5.6C21.9 6 17.5 2 12 2z"/>',
+clip:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',box:'<path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/>',
+cloud:'<path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z"/>',msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',radio:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/>',
+scale:'<path d="M12 3v18M7 21h10M3 7h18M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/>',bulb:'<path d="M9 18h6M10 22h4M15.1 14c.2-1 .7-1.7 1.4-2.5A6 6 0 1 0 6 8c0 1.3.4 2.6 1.5 3.5.8.8 1.3 1.5 1.5 2.5"/>',
+tdown:'<path d="m22 17-8.5-8.5-5 5L2 7M16 17h6v-6"/>',save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
+cart:'<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 2h3l2.7 12.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>',
+inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/>',
+medal:'<circle cx="12" cy="15" r="6"/><path d="M8.2 10.2 5 3h4l3 6 3-6h4l-3.2 7.2"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h6M9 11h3"/>',link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',clap:'<path d="M4 11v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8zM4 11l-.9-3.8a2 2 0 0 1 1.5-2.4l12.7-3a2 2 0 0 1 2.4 1.5L20.6 7zM8.5 5.5l3 4M14 4l3 4"/>',
+empty:'<rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="3 3"/>',news:'<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V11h4"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/>',
+oct:'<path d="M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9z"/><path d="m15 9-6 6M9 9l6 6"/>',user:'<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+hour:'<path d="M5 22h14M5 2h14M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2"/>',
+alert:'<path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3z"/><path d="M12 9v4M12 17h.01"/>',check:'<path d="M20 6 9 17l-5-5"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>'};
+const EMI={'🔒':'lock','🔓':'unlock','⭐':'star','⏱':'timer','🖼':'image','🎞':'film','⚡':'zap','🏆':'trophy','🎲':'grid','▶':'play','⏸':'pause','⏹':'stop','🎮':'game','🔊':'vol','📺':'monitor','🗑':'trash','🎯':'target','✏':'pencil','🏷':'tag','⚙':'gear','🎛':'sliders','⬇':'down','✅':'checkbox','☑':'checkbox','🧩':'puzzle','⚔':'swords','🚫':'ban','👥':'users','❓':'help','🏁':'flag','🎨':'palette','📋':'clip','📦':'box','☁':'cloud','💬':'msg','🔘':'radio','⚖':'scale','💡':'bulb','📉':'tdown','💾':'save','🛒':'cart','📥':'inbox','🥇':'medal m1','🥈':'medal m2','🥉':'medal m3','📜':'list','📝':'file','🔗':'link','📍':'pin','🎬':'clap','⬛':'empty','📰':'news','⛔':'oct','👤':'user','⏳':'hour','⚠':'alert','✔':'check','✓':'check','✘':'x','✕':'x'};
+const EMRE=new RegExp('(?:⬛🟥|🕵️?|🔴)\\s?|('+Object.keys(EMI).join('|')+')\\uFE0F?','gu'),EMT=new RegExp('[\\u2600-\\u27BF\\u2B00-\\u2BFF\\u23E9-\\u23FA\\u25B6]|[\\uD83C-\\uD83E][\\uDC00-\\uDFFF]');
+const svi=n=>{const[k,c]=n.split(' ');return `<svg class="svi${c?' '+c:''}" viewBox="0 0 24 24" aria-hidden="true">${ICP[k]||''}</svg>`};
+function iconize(root){root=root||document.body;if(!root)return;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>EMT.test(n.nodeValue)?1:3}),ns=[];while(w.nextNode())ns.push(w.currentNode);
+ for(const n of ns){const p=n.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName))continue;
+  if(/^(OPTION|TEXTAREA|TITLE)$/.test(p.nodeName)||p.closest&&p.closest('svg')){n.nodeValue=n.nodeValue.replace(EMRE,'').replace(/^\s+/,'');continue}
+  const v=n.nodeValue;let h='',last=0;v.replace(EMRE,(m,e,i)=>{h+=esc(v.slice(last,i))+(e&&EMI[e]?svi(EMI[e]):'');last=i+m.length;return m});h+=esc(v.slice(last));
+  if(h===esc(v))continue;const t=document.createElement('template');t.innerHTML=h;p.replaceChild(t.content,n)}
+ root.querySelectorAll&&root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el=>['placeholder','title','aria-label'].forEach(a=>{const v=el.getAttribute(a);if(v&&EMT.test(v))el.setAttribute(a,v.replace(EMRE,'').trim())}))}
+
 // ===================== คุมไลฟ์ (Live Control) =====================
 // แยกข้อมูลจากเกม: เกมเขียน rooms/{room} · ไลฟ์เขียน rooms/{room}-live · รูปกราฟิกเก็บ rooms/{room}-gfx/{id}
 // หลักการ: เลือก → ไปที่ PREVIEW (เขียว) → กด TAKE → ขึ้น PROGRAM (แดง/ออนแอร์)
@@ -1637,7 +1682,7 @@ function hbStatus(){const now=Date.now()+HB.off,ps=Object.entries(HB.peers||{}).
  return ['ok',`● OBS ออนไลน์ ${fresh.length} จอ · ${lst} · ตามทัน`]}
 function hbDraw(){let el=$('hb');if(!R||!isCtl()){if(el)el.hidden=true;return}
  if(!el){el=document.createElement('div');el.id='hb';el.setAttribute('role','status');document.body.appendChild(el)}
- const [k,t]=hbStatus();el.hidden=false;el.className='hb-'+k;if(el.textContent!==t)el.textContent=t}
+ const [k,t0]=hbStatus(),t=t0.replace(/^[⚠⏳📺]\uFE0F?\s*/u,'');el.hidden=false;el.className='hb-'+k;if(el.dataset.t!==t){el.dataset.t=t;el.innerHTML=(k==='bad'?svi('alert'):k==='warn'?svi('hour'):k==='ok'?'':svi('monitor'))+' '+esc(t)}}
 setInterval(hbDraw,1000);setInterval(hbBeat,5000);
 addEventListener('online',()=>{hbBeat();if(R&&!R.viewer)pushRemote()});addEventListener('offline',hbDraw);
 addEventListener('pagehide',()=>{if(R&&!isCtl())try{fetch(pBase()+'/'+myId+'.json',{method:'DELETE',keepalive:true})}catch(e){}});
