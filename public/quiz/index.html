@@ -98,6 +98,14 @@ html.viewer .gbar{display:none!important}
 @media(max-width:900px){.rdgo{grid-template-columns:1fr}.rdside{flex-direction:row;flex-wrap:wrap}}
 .lvtop .take.rdtop{display:none!important}.lvtop.rdm #takeBtn{display:none!important}.lvtop.rdm .take.rdtop{display:flex!important}
 .rdrow .tpg,.rdrow .tpv{font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;flex:none}.rdrow .tpg{background:#e11d2a;color:#fff}.rdrow .tpv{background:#39d36a;color:#06210f}
+.prepgate{flex-direction:row!important;align-items:center;gap:18px;max-width:900px;padding:26px!important}.prepgate .pgi{width:64px;height:64px;border-radius:16px;background:#e1121e;display:flex;align-items:center;justify-content:center;flex:none}.prepgate .pgi .svi{width:32px;height:32px}.prepgate p{color:var(--mute);margin:6px 0 0;line-height:1.6}
+.prepon{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:repeating-linear-gradient(135deg,#2a0508 0 14px,#1a0305 14px 28px);border:1px solid #e1121e;border-radius:10px;padding:10px 14px;margin-bottom:14px}.prepon span{color:#f3b8bc;font-size:13px;flex:1}.prepon b{display:inline-flex;gap:6px;align-items:center}
+.pgames{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}.pgame{display:flex!important;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 14px!important;min-width:170px;text-align:left}.pgame small{color:var(--mute);font-size:12px}html:not(.viewer):not(.clear) .pgame.on{background:#e1121e!important;border-color:#e1121e!important}.pgame.on small{color:#ffd5d8}.pgame.add{border-style:dashed!important;opacity:.8}
+.ptiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:12px}
+.ptile{display:flex!important;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:12px!important;min-height:150px;border-radius:12px!important;border-top:4px solid var(--tc)!important;position:relative}.ptile .ptn{font-family:'League Spartan','Chakra Petch',sans-serif;font-size:30px;font-weight:800;line-height:1}.ptile .ptp{font-size:12px;color:var(--mute)}.ptile .ptq{font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1}.ptile .ptq i{color:var(--mute)}.ptile .ptf{font-size:12px}.ptile .ok{color:var(--good)}.ptile .ptimg{position:absolute;right:10px;top:10px;width:46px;height:46px;border-radius:8px;background-size:cover;background-position:center}.ptile.dn{opacity:.6}.ptile.todo{border-left:1px dashed var(--warn)!important}.ptile.add{align-items:center;justify-content:center;border-style:dashed!important;border-top:1px dashed #555!important}
+.phint{font-size:12px;color:var(--mute);margin-top:6px}
+.pqmodal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.72);display:flex;align-items:flex-start;justify-content:center;padding:24px 16px;overflow:auto}.pqbox{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,1fr);gap:16px;width:min(1400px,100%);background:#0c0c0c;border:1px solid #333;border-radius:14px;padding:16px;align-items:start}.pqbox.nopv{grid-template-columns:1fr;width:min(820px,100%)}.pqprev{position:sticky;top:0;display:flex;flex-direction:column;gap:6px}.pqprev .scene-wrap{border-radius:10px;border:1px solid #333}.pqlab{font-size:12px;color:var(--mute);letter-spacing:.06em}.pqform .qpanel{margin:0;max-height:none}
+@media(max-width:980px){.pqbox{grid-template-columns:1fr}.pqprev{position:static}}
 .gbar button{background:rgba(0,0,0,.65);color:#fff;border:1px solid rgba(255,255,255,.3);font-size:13px;padding:7px 12px;border-radius:8px}
 .skin-cv{position:absolute;inset:0;overflow:hidden;background:#111}.skbg{position:absolute;inset:0;background-size:100% 100%;display:flex;align-items:center;justify-content:center}.skload{font:600 34px Kanit,sans-serif;color:#777}
 .ske{position:absolute;display:flex;align-items:center;box-sizing:border-box;padding:6px 18px;line-height:1.32;overflow:hidden;overflow-wrap:anywhere;white-space:pre-wrap;letter-spacing:0}
@@ -942,10 +950,44 @@ function qForm(){const g=G(selGame);if(!g)return '';const dt=draft.type;
  <details ${formMore?'open':''} ontoggle="formMore=this.open"><summary>ตั้งค่าเพิ่มเติม (ชื่อและรูปบนแผ่นป้าย)</summary><div class="row" style="margin-top:8px"><label class="numf"><span>🏷 ชื่อบนแผ่นป้าย</span><input id="dTile" value="${esc(draft.tileLabel||'')}" oninput="dset('tileLabel',this.value)" placeholder="เช่น A1 หรือ ⭐ (ว่าง = เลขข้อ)"></label>
   ${draft.tileImg?`<div class="mprev"><img src="${draft.tileImg}" alt=""><button onclick="draft.tileImg='';render()">ลบรูปป้าย</button></div>`:`<label class="upl sm">🖼 รูปบนแผ่นป้ายข้อนี้<input id="dTileImg" type="file" accept="image/*" hidden onchange="readImg(this.files[0],700,u=>{draft.tileImg=u;render()})"></label>`}</div></details>
  ${formErr?`<div style="color:var(--bad)">⚠ ${esc(formErr)}</div>`:''}
- <div class="row"><button class="pri big" onclick="saveDraft()">${editing?'💾 บันทึกการแก้ไข':'＋ เพิ่มคำถามนี้'}</button>${editing?'<button onclick="cancelEdit()">ยกเลิก</button>':''}</div></div>`}
+ <div class="row"><button class="pri big" onclick="prepSave()">${editing?'💾 บันทึกการแก้ไข':'＋ เพิ่มคำถามนี้'}</button>${editing?'<button onclick="cancelEdit()">ยกเลิก</button>':''}</div></div>`}
 function swRow(ic,ti,hint,on,fn){return `<label class="srow"><span class="si">${ic}</span><span class="st"><b>${ti}</b><small>${hint}</small></span><input type="checkbox" class="swt" ${on?'checked':''} onchange="${fn}"></label>`}
-function prepBody(){const g=G(selGame)||S.games[0];if(g)selGame=g.id;const nq=S.games.reduce((n,x)=>n+x.questions.length,0),sh=shopOf();
- const steps=[['team','👥','ทีม',S.teams.length+' ทีม',S.teams.length>=2],['game','🎲','เกม',S.games.length+' เกม',S.games.length>0],['q','❓','คำถาม',nq+' ข้อ',nq>0],['shop','🛒','ร้านคำใบ้',sh.items.length+' รายการ',sh.items.length>0],['imp','📥','นำเข้า / ชุดงาน','วางจากชีต',false]];
+// ================= โหมดเตรียมเกม: ต้องกดเข้าโหมดก่อน · กระดานป้ายเหมือนหน้าคุมเกม กดป้ายเพื่อแก้ =================
+let prepOn=(()=>{try{return sessionStorage.getItem('quiz-prepon')==='1'}catch(e){return false}})();
+function prepSetOn(v){prepOn=v;try{sessionStorage.setItem('quiz-prepon',v?'1':'0')}catch(e){}}
+function prepEnter(){if(S.cur){toast('จบคำถามที่กำลังเล่นอยู่ก่อน แล้วค่อยเข้าโหมดเตรียมเกม');return}prepSetOn(true);pstep='q';render();scrollTo(0,0)}
+function prepExit(){prepSetOn(false);qOpen=false;editing=null;formErr='';render()}
+function prepGate(){const nq=S.games.reduce((n,x)=>n+x.questions.length,0);
+ return `<section class="card prepgate"><div class="pgi">${svi('pencil')}</div><div style="flex:1"><h3>โหมดเตรียมเกม</h3><p>ใช้แก้คำถาม ทีม และเกม — ต้องกดเข้าโหมดก่อน เพื่อกันกดแก้ผิดระหว่างแข่ง<br><small>ตอนนี้มี ${S.games.length} เกม · ${nq} ข้อ · ${S.teams.length} ทีม · กลับไปแท็บ “คุมเกม” แล้วจะออกจากโหมดนี้ให้เอง</small></p></div>
+ <button class="pri big" onclick="prepEnter()" ${S.cur?'disabled title="จบคำถามที่กำลังเล่นก่อน"':''}>${svi('pencil')} เข้าโหมดเตรียมเกม</button></section>`}
+const qBlank=q=>!String(q.text||'').trim()||/^ใส่คำถาม|\(ใส่คำถาม\)/.test(q.text);
+const qNoAns=q=>{const a=String(ansText(q)||'').trim();return !a||/^ใส่เฉลย|แนวคำตอบ$/.test(a)};
+function prepTile(g,q,i){const ty=qType(q),bl=qBlank(q),na=qNoAns(q),th=q.tileImg||q.img;
+ return `<button class="ptile ${q.done?'dn':''} ${bl||na?'todo':''}" style="--tc:${TYC[ty]}" onclick="editQ('${q.id}')"><span class="ptn">${esc(q.tileLabel||i+1)}</span><span class="ptp">${esc(q.pts)} คะแนน · ${typeShort[ty]}</span>
+  ${th?`<span class="ptimg" style="background-image:url('${th}')"></span>`:''}<span class="ptq">${bl?'<i>ยังไม่ได้ใส่คำถาม</i>':esc(q.text)}</span>
+  <span class="ptf">${bl?'<b class="w">ใส่คำถาม</b>':na?'<b class="w">ยังไม่มีเฉลย</b>':'<b class="ok">พร้อม</b>'}${q.done?' · <b>เล่นแล้ว</b>':''}</span></button>`}
+function prepBoard(){const g=G(selGame);
+ const chips=`<div class="pgames">${S.games.map(x=>{const n=x.questions.length,todo=x.questions.filter(q=>qBlank(q)||qNoAns(q)).length;return `<button class="pgame ${x.id===selGame?'on':''}" onclick="selGame='${x.id}';qOpen=false;editing=null;render()"><b>${esc(x.name)}</b><small>${n} ข้อ${todo?` · <span class="w">ต้องใส่ ${todo}</span>`:' · พร้อม'}</small></button>`}).join('')}<button class="pgame add" onclick="setPstep('game')">＋ เกม / ตั้งค่าเกม</button></div>`;
+ if(!g)return `<section class="card">${chips}<div class="empty">ยังไม่มีเกม</div></section>`;
+ const f=skOn()&&skFam(g),brd=f&&SKS[f+'.board']&&(f==='g1'||f==='g3');
+ const canva=brd?`<div class="skadm pick" style="max-width:860px" onclick="prepCanvaClick(event)" data-g="${g.id}">${skWrap(f+'.board',{g,q:null,c:null})}</div><div class="phint">กดแผ่นป้ายบนภาพ หรือป้ายด้านล่าง เพื่อแก้ข้อนั้น · ป้ายเกิน ${f==='g1'?12:6} ข้อจะไม่แสดงบนภาพ Canva</div>`:'';
+ return `<section class="card"><div class="row" style="align-items:center"><h3 style="margin-right:auto">กระดานคำถาม · ${esc(g.name)}</h3><button onclick="setPstep('imp')">วางหลายข้อจากชีต</button></div>${chips}${canva}
+  <div class="ptiles">${g.questions.map((q,i)=>prepTile(g,q,i)).join('')}<button class="ptile add" onclick="newQ()"><span class="ptn">＋</span><span class="ptq">เพิ่มข้อใหม่</span></button></div></section>`}
+function prepCanvaClick(e){const el=e.target.closest('.sktile');if(!el)return;const g=G(e.currentTarget.dataset.g),q=g&&g.questions[+String(el.dataset.k).slice(1)];if(q)editQ(q.id)}
+// หน้าต่างแก้คำถาม: ตัวอย่างหน้าจอจริง (Canva) + ฟอร์ม
+function prepScr(g,d){const f=skOn()&&skFam(g);if(!f)return null;if(f==='g1')return [hasChoices(d)?'g1.q.mc':'g1.q.open','g1.ans'];return [f+'.q',f+'.ans']}
+function prepPrev(){const g=G(selGame);if(!g)return '';const sc=prepScr(g,draft);if(!sc)return '';const d=JSON.parse(JSON.stringify(draft));
+ const fake={phase:'result',result:{type:'right',tid:(S.teams[0]||{}).id,pts:d.pts},clues:(d.clues||[]).length,pp:(d.parts||[]).map(()=>true),pj:1};
+ return `<div class="pqlab">หน้าจอคำถาม</div>${skWrap(sc[0],{g,q:d,c:Object.assign({},fake,{phase:'question',result:null,pp:[],pj:0})})}<div class="pqlab">หน้าจอเฉลย</div>${skWrap(sc[1],{g,q:d,c:fake})}`}
+let pqT=0;function prepPrevUpd(){clearTimeout(pqT);pqT=setTimeout(()=>{const el=$('pqPrev');if(!el)return;el.innerHTML=prepPrev();fitScene();skFit()},120)}
+function prepModal(){if(!(qOpen||editing))return '';const g=G(selGame);if(!g)return '';const pv=prepPrev(),q=editing&&g.questions.find(x=>x.id===editing);
+ return `<div class="pqmodal" onclick="if(event.target===this)closeQ()"><div class="pqbox ${pv?'':'nopv'}" oninput="prepPrevUpd()" onchange="prepPrevUpd()">
+  ${pv?`<div class="pqprev" id="pqPrev">${pv}</div>`:''}<div class="pqform">${qForm()}${q?`<div class="row" style="margin-top:10px"><button class="${delArm==='q:'+q.id?'arm no':''}" onclick="arm('q:${q.id}',()=>{delQ('${q.id}');closeQ()})">${delArm==='q:'+q.id?'กดอีกครั้งเพื่อลบข้อนี้':'ลบข้อนี้'}</button></div>`:''}</div></div></div>`}
+function prepSave(){saveDraft();if(!formErr){qOpen=false;editing=null;render();toast('✓ บันทึกแล้ว')}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&view==='admin'&&atab==='prep'&&(qOpen||editing)&&document.querySelector('.pqmodal')){e.preventDefault();closeQ()}});
+
+function prepBody(){if(!prepOn)return prepGate();const g=G(selGame)||S.games[0];if(g)selGame=g.id;const nq=S.games.reduce((n,x)=>n+x.questions.length,0),sh=shopOf();
+ const steps=[['team','👥','ทีม',S.teams.length+' ทีม',S.teams.length>=2],['game','🎲','เกม',S.games.length+' เกม',S.games.length>0],['q','❓','กระดานคำถาม',nq+' ข้อ',nq>0],['shop','🛒','ร้านคำใบ้',sh.items.length+' รายการ',sh.items.length>0],['imp','📥','นำเข้า / ชุดงาน','วางจากชีต',false]];
  const bar=`<div class="stepper">${steps.map(([k,i,n,sub,ok],idx)=>`<button class="stp ${pstep===k?'on':''} ${ok?'done':''}" onclick="setPstep('${k}')"><span class="sn">${ok?'✓':idx+1}</span><span><b>${i} ${n}</b><small>${sub}</small></span></button>`).join('')}</div>`;
  const hero=nq===0&&pstep!=='imp'?`<section class="card hero"><div class="hi">⚡</div><div style="flex:1"><h3>เริ่มเร็ว</h3><div style="color:var(--mute)">ยังไม่มีคำถามเลย — สร้างชุดงาน FT20 ทั้งชุดในคลิกเดียว หรือเริ่มเพิ่มเองทีละข้อ</div></div><button class="pri big" onclick="ftCreate()">⚡ สร้างชุด FT20</button><button class="pri big" onclick="wfCreate()">🧩 สร้างตามแบบร่าง 3 เกม</button><button onclick="setPstep('imp')">วางจากชีต</button></section>`:'';
  let main='';
@@ -962,7 +1004,8 @@ function prepBody(){const g=G(selGame)||S.games[0];if(g)selGame=g.id;const nq=S.
   <div class="srow"><span class="si">⏱</span><span class="st"><b>เวลาต่อข้อ (ทั้งเกม)</b><small>0 = ไม่จับเวลา · ตั้งเองได้ · แต่ละข้อตั้งต่างได้ในฟอร์มคำถาม</small></span><span class="stepn"><button onclick="timeStep('${g.id}',-5)" aria-label="ลดเวลา">−</button><input id="gTime" type="number" min="0" value="${+g.time||0}" onchange="gameTime('${g.id}',this.value)"><button onclick="timeStep('${g.id}',5)" aria-label="เพิ่มเวลา">＋</button></span><button onclick="gameTime('${g.id}',0)">🚫 ไม่ตั้งเวลา</button><button onclick="gameTimeAll('${g.id}')" title="ล้างเวลารายข้อ ให้ใช้ตามเกม">ทุกข้อตามเกม</button></div>
   ${g.tiles?`<div class="row"><button onclick="showBoard('${g.id}')" ${S.cur?'disabled':''}>▶ ขึ้นกระดานบนจอ</button><button onclick="openTileCfg('${g.id}')">🎨 จัดหน้าจอแผ่นป้าย</button></div>`:''}
   <div class="row">${rs}</div></section>`:''}`}
- else if(pstep==='q'){
+ else if(pstep==='q'){main=prepBoard()+prepModal()}
+ else if(pstep==='qold'){
   main=`<section class="card"><div class="row"><h3 style="margin-right:auto">❓ คำถาม</h3><div class="row">${S.games.map(x=>`<button class="chip ${x.id===selGame?'on':''}" onclick="selGame='${x.id}';editing=null;qOpen=false;formErr='';draft=newDraft(draft.type);render()">${gameIcon(x)} ${esc(x.name)} <small>${x.questions.length}</small></button>`).join('')}</div></div>
   ${qOpen||editing?qForm():''}
   ${g?`<div class="qgrid">${g.questions.map((q,i)=>{const ty=qType(q),th=q.tileImg||q.img;return `<div class="qcard ${q.done?'dn':''} ${editing===q.id?'ed':''}" style="--tc:${TYC[ty]}"><div class="qh"><span class="qn">${esc(q.tileLabel||i+1)}</span><span class="qt">${TYI[ty]} ${typeShort[ty]}</span>${q.done?'<span class="pill s-lock">เล่นแล้ว</span>':''}</div><div class="qb">${th?`<img src="${th}" alt="">`:''}<p>${esc(q.text)}</p></div><small class="ans">✔ ${esc(ansText(q))||'—'}</small><div class="qm"><span>⭐ ${q.pts}</span><span>⚔ ${q.steal}</span><span>⏱ ${q.time!=null&&q.time!==''?(+q.time>0?q.time+'s':'ไม่จับเวลา'):(+g.time>0?g.time+'s ตามเกม':'ไม่จับเวลา')}</span></div><div class="qa"><button class="pri" ${S.cur||g.status==='lock'||q.done?'disabled':''} onclick="startQ('${g.id}','${q.id}')">▶ ขึ้นจอ</button><button onclick="editQ('${q.id}')" ${S.cur?.qid===q.id?'disabled':''} aria-label="แก้ไข">✏️</button><button class="${delArm==='q:'+q.id?'arm':''}" onclick="arm('q:${q.id}',()=>delQ('${q.id}'))" ${S.cur?.qid===q.id?'disabled':''} aria-label="ลบ">${delArm==='q:'+q.id?'ลบ?':'🗑'}</button></div></div>`}).join('')}
@@ -970,7 +1013,7 @@ function prepBody(){const g=G(selGame)||S.games[0];if(g)selGame=g.id;const nq=S.
   ${g.questions.length?'':`<div class="empty">ยังไม่มีคำถามในเกมนี้ — แตะ ＋ เพื่อเพิ่ม หรือ <a href="#" onclick="setPstep('imp');return false">วางหลายข้อจากชีต</a></div>`}`:'<div class="empty">ยังไม่มีเกม — ไปขั้น “เกม” เพื่อเพิ่ม</div>'}</section>`}
  else if(pstep==='shop')main=shopEditCard();
  else main=`${ftCard()}${impCard()}`;
- return `${bar}${hero}<div style="display:flex;flex-direction:column;gap:16px;max-width:1100px">${main}</div>`}
+ return `<div class="prepon"><b>${svi('pencil')} กำลังอยู่ในโหมดเตรียมเกม</b><span>แก้ไขแล้วบันทึกทันที · จอเกม/OBS เห็นผลเมื่อขึ้นข้อนั้น</span><button onclick="prepExit()">ออกจากโหมดเตรียมเกม</button></div>${bar}${hero}<div style="display:flex;flex-direction:column;gap:16px;max-width:1240px">${main}</div>`}
 function ftCard(){return `<section class="card"><h3>ชุดงาน FT20 ตามสเปก</h3>
  <div style="font-size:13px;color:var(--mute);line-height:1.6">ผู้แข่งขัน 6 คน → คัดเหลือ 2 คนคะแนนสูงสุดเข้ารอบตัดสิน<br>
  • รอบ 1 เปิดแผ่นป้าย 12 แผ่น: ง่าย 50 (ช้อยส์) · กลาง 100 (ช้อยส์) · ยาก 200 (ตอบเอง) · แผ่นละ 2 นาที (~30 นาที/ปี)<br>
@@ -996,7 +1039,7 @@ function admScreen(){admMode=true;let h;try{h=stageContent().html}finally{admMod
   h=pre+(S.cur?`<div class="skctl themed admframe"><div class="stage">${h}</div></div>`:same?'<div class="meta" style="font-size:13px;margin-top:8px">กดแผ่นป้ายบนภาพเพื่อขึ้นคำถาม</div>':`<div class="skctl themed admframe"><div class="stage">${pickGrid(sg)}</div></div>`)}return `<section class="card admscreen"><div class="row"><b style="font-family:'Chakra Petch',sans-serif;letter-spacing:.06em">จอที่ผู้ชมเห็น · กดบนภาพได้เลย</b><span style="margin-left:auto" class="row"><button onclick="undo()" ${undoStack.length?'':'disabled'}>↶ ย้อนกลับ</button><button onclick="showBoard(selGame)" ${S.cur?'disabled':''}>กระดาน</button><button onclick="shopShow()" ${S.cur?'disabled':''}>🔓 ร้านคำใบ้</button></span></div>
  <div class="row" style="flex-wrap:wrap">${S.games.map(x=>`<button ${x.id===selGame?'class="pri"':''} onclick="selGame='${x.id}';if(!S.cur)S.show='${x.id}';save()">${esc(x.name)} <small>${x.questions.filter(q=>q.done).length}/${x.questions.length}</small></button>`).join('')}</div>
  ${lv?h:`<div class="themed admframe"><div class="stage">${h}</div></div>`}${S.cur?`<div style="font-size:13px;color:var(--mute)">เฉลย: ${esc(ansText(curQ())||'—')} <span id="admTimer" style="margin-left:12px"></span></div><div style="font-size:12px;color:var(--mute)">คีย์ลัด: 1–9 = เลือกทีมตามลำดับ · Y = ถูก · N = ผิด · Space = เปิดคำใบ้ถัดไป · Enter = จบรอบ</div>`:''}</section>`}
-let atab='play';function setAtab(v){atab=v;render();pulse('v-admin','anim',700)}
+let atab='play';function setAtab(v){if(v!=='prep'&&prepOn){prepSetOn(false);qOpen=false;editing=null}atab=v;render();pulse('v-admin','anim',700)}
 function renderAdmin(){
  const c=S.cur,q=curQ();
  let live='';
