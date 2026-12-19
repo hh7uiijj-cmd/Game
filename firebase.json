@@ -1,9 +1,13 @@
 {
   "hosting": {
     "public": "public",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "predeploy": ["node scripts/media-index.js"],
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "media/README.txt"],
     "redirects": [{ "source": "/", "destination": "/quiz/", "type": 302 }],
-    "headers": [{ "source": "**/*.html", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }]
+    "headers": [
+      { "source": "**/*.html", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+      { "source": "/media/index.json", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    ]
   },
   "database": { "rules": "database.rules.json" }
 }

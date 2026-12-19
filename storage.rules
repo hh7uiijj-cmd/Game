@@ -1,0 +1,11 @@
+rules_version = '2';
+// ใช้เมื่อเปิด Firebase Storage แล้ว: Console › Storage › Rules › วางทั้งไฟล์นี้ › Publish
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /media/{file=**} {
+      allow read: if true;
+      allow create: if request.resource.size < 500 * 1024 * 1024
+                    && request.resource.contentType.matches('(image|video|audio)/.*');
+    }
+  }
+}

@@ -376,6 +376,29 @@ html.locked body>*:not(#gate){display:none!important}
 .gbox .grem{display:flex;gap:8px;align-items:center;font-size:14px;color:#aaa}
 .gbox button{padding:12px;font-size:17px;font-weight:700;background:#e1121e;color:#fff;border:0;border-radius:2px;cursor:pointer}
 #gateMsg{color:#ff4d55;min-height:1.2em;font-size:14px}
+.pgsting{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:20;pointer-events:none}
+#pgBase .pgl{--trd:500ms}
+.ti-fade{animation:tIn var(--trd) ease both}.to-fade{animation:tOut var(--trd) ease both}
+.ti-dip{animation:tIn calc(var(--trd)/2) calc(var(--trd)/2) ease both}.to-dip{animation:tOut calc(var(--trd)/2) ease both}
+.ti-slide{animation:tSL var(--trd) cubic-bezier(.7,0,.2,1) both}.to-slide{animation:tSLo var(--trd) cubic-bezier(.7,0,.2,1) both}
+.ti-up{animation:tSU var(--trd) cubic-bezier(.7,0,.2,1) both}.to-up{animation:tSUo var(--trd) cubic-bezier(.7,0,.2,1) both}
+.ti-wipe{animation:tWp var(--trd) cubic-bezier(.7,0,.2,1) both}
+.ti-bar{animation:tWp var(--trd) cubic-bezier(.7,0,.2,1) both;overflow:visible!important}
+.ti-bar::after{content:'';position:absolute;top:0;bottom:0;left:0;width:7%;background:linear-gradient(90deg,#e1121e,#ff5560);box-shadow:0 0 40px rgba(225,18,30,.8);animation:tBar var(--trd) cubic-bezier(.7,0,.2,1) both;z-index:3}
+.ti-zoom{animation:tZm var(--trd) cubic-bezier(.2,.8,.2,1) both}.to-zoom{animation:tOut var(--trd) ease both}
+.ti-blur{animation:tBl var(--trd) ease both}.to-blur{animation:tBlo var(--trd) ease both}
+@keyframes tIn{from{opacity:0}to{opacity:1}}@keyframes tOut{from{opacity:1}to{opacity:0}}
+@keyframes tSL{from{transform:translateX(100%)}to{transform:none}}@keyframes tSLo{to{transform:translateX(-100%)}}
+@keyframes tSU{from{transform:translateY(100%)}to{transform:none}}@keyframes tSUo{to{transform:translateY(-100%)}}
+@keyframes tWp{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes tBar{from{left:-7%;opacity:1}90%{opacity:1}to{left:100%;opacity:0}}
+@keyframes tZm{from{opacity:0;transform:scale(1.18)}to{opacity:1;transform:none}}
+@keyframes tBl{from{opacity:0;filter:blur(40px)}to{opacity:1;filter:none}}@keyframes tBlo{to{opacity:0;filter:blur(40px)}}
+.trlab{font-size:11px;color:var(--mute);margin-top:10px;display:block;text-align:center}
+.lvtake{display:flex;flex-direction:column;align-items:center}.lvtake select{width:150px;margin-top:4px;font-size:13px;padding:6px}
+.aupad{position:relative;overflow:hidden}.aup{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.12)}.aup i{display:block;height:100%;width:0;background:#e1121e;transition:width .5s linear}
+.lvfile{font-size:14px;padding:6px 10px;background:#111;border:1px solid #2a2a2a}
+.ck{display:flex;gap:6px;align-items:center;font-size:14px}
 /* การเปลี่ยนแท็บ: การ์ดเลื่อนขึ้นทีละใบ */
 @keyframes spyIn{from{opacity:0;transform:translateY(14px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
 .anim .card{animation:spyIn .45s cubic-bezier(.2,.7,.2,1) both}
@@ -1308,11 +1331,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setClear(false)});
 // แยกข้อมูลจากเกม: เกมเขียน rooms/{room} · ไลฟ์เขียน rooms/{room}-live · รูปกราฟิกเก็บ rooms/{room}-gfx/{id}
 // หลักการ: เลือก → ไปที่ PREVIEW (เขียว) → กด TAKE → ขึ้น PROGRAM (แดง/ออนแอร์)
 const LKEY='quiz-live',MON=new URLSearchParams(location.search).get('mon')||'';
-const LDEF=()=>({pgm:{src:'none'},pvw:{src:'game'},items:[],tkText:'',t:0});
+const LDEF=()=>({pgm:{src:'none'},pvw:{src:'game'},items:[],tkText:'',t:0,au:{},tr:{t:'fade',ms:500}});
 let L=(()=>{try{return Object.assign(LDEF(),JSON.parse(localStorage.getItem(LKEY))||{})}catch(e){return LDEF()}})();
 const A={},aWait={};let bcL=null,esL=null,lvEdit='',lvArm='',lvMsg='';
 try{bcL=new BroadcastChannel(LKEY);bcL.onmessage=e=>applyLobj(e.data)}catch(e){}
-const LK={slide:'🖼 สไลด์/อินโฟกราฟิกเต็มจอ',break:'⏸ จอพัก/เริ่มเร็วๆ นี้ (นับถอยหลัง)',lt:'🏷 แถบชื่อด้านล่าง (Lower third)',logo:'⭐ โลโก้/สปอนเซอร์'};
+const LK={video:'🎞 วิดีโอ',audio:'🔊 เสียง',slide:'🖼 สไลด์/อินโฟกราฟิกเต็มจอ',break:'⏸ จอพัก/เริ่มเร็วๆ นี้ (นับถอยหลัง)',lt:'🏷 แถบชื่อด้านล่าง (Lower third)',logo:'⭐ โลโก้/สปอนเซอร์'};
 const lUrl=p=>R.db.replace(/\/+$/,'')+'/rooms/'+encodeURIComponent(R.room+p)+'.json';
 const itemOf=id=>L.items.find(x=>x.id===id);
 function saveL(){L.t=Date.now();try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}try{bcL&&bcL.postMessage(L)}catch(e){}pushL();render()}
@@ -1347,13 +1370,19 @@ function lvOv(k,id){commitL(()=>{L.pvw[k]=L.pvw[k]===id?null:id})}
 function lvTk(){commitL(()=>{L.pvw.tk=L.pvw.tk!=null?null:(L.tkText||'')})}
 const sameStack=(a,b)=>['src','lt','logo','tk'].every(k=>(a[k]??null)===(b[k]??null));
 function take(){if(sameStack(L.pvw,L.pgm))return;commitL(()=>{const prev=L.pgm,n={...L.pvw};const it=itemOf(n.src);
- n.cdEnd=it&&it.k==='break'&&+it.min>0?(prev.src===n.src&&prev.cdEnd?prev.cdEnd:Date.now()+(+it.min)*60000):null;L.pgm=n},'TAKE ขึ้นจอแล้ว')}
+ n.cdEnd=it&&it.k==='break'&&+it.min>0?(prev.src===n.src&&prev.cdEnd?prev.cdEnd:Date.now()+(+it.min)*60000):null;
+ n.vt=it&&it.k==='video'?(prev.src===n.src&&prev.vt?prev.vt:Date.now()):null;n.tr=prev.src===n.src?{t:'cut',ms:0}:{...(L.tr||{t:'fade',ms:500})};L.pgm=n},'TAKE ขึ้นจอแล้ว')}
+function lvRestart(){commitL(()=>{L.pgm={...L.pgm,vt:Date.now(),tr:{t:'cut',ms:0}}},'เล่นวิดีโอใหม่')}
+function lvTr(v){commitL(()=>{const[t,id]=v.split(':');L.tr={...(L.tr||{}),t,id:id||null,ms:(L.tr&&L.tr.ms)||500}})}
+function lvTrMs(v){commitL(()=>{L.tr={...(L.tr||{t:'fade'}),ms:+v}})}
+function auPlay(id){commitL(()=>{L.au=L.au||{};if(L.au[id])delete L.au[id];else L.au[id]={at:Date.now()}})}
+function auStopAll(){commitL(()=>{L.au={}},'หยุดเสียงทั้งหมดแล้ว')}
 function lvPanic(){commitL(()=>{L.pgm={...L.pgm,lt:null,logo:null,tk:null};L.pvw={...L.pvw,lt:null,logo:null,tk:null}},'เอากราฟิกซ้อนลงทั้งหมดแล้ว')}
 function lvAddMin(m){commitL(()=>{L.pgm.cdEnd=Math.max(Date.now(),L.pgm.cdEnd||Date.now())+m*60000})}
-function lvNew(k){const id='i'+Date.now().toString(36);commitL(()=>{L.items.push({id,k,name:{slide:'สไลด์',break:'จอพัก',lt:'แถบชื่อ',logo:'โลโก้'}[k]+' '+(L.items.filter(x=>x.k===k).length+1),src:'',t1:k==='break'?'เริ่มเร็วๆ นี้':'',t2:'',min:k==='break'?5:0,pos:'tr',size:12,tx:6,ty:74,sty:'block'})});lvEdit=id;render()}
-function lvSet(id,k,v){const it=itemOf(id);if(!it)return;it[k]=['min','size','tx','ty'].includes(k)?+v:v;saveL()}
+function lvNew(k){const id='i'+Date.now().toString(36);commitL(()=>{L.items.push({id,k,name:{video:'วิดีโอ',audio:'เสียง',slide:'สไลด์',break:'จอพัก',lt:'แถบชื่อ',logo:'โลโก้'}[k]+' '+(L.items.filter(x=>x.k===k).length+1),src:'',t1:k==='break'?'เริ่มเร็วๆ นี้':'',t2:'',min:k==='break'?5:0,pos:'tr',size:12,tx:6,ty:74,sty:'block',vol:100,loop:false,mute:false,fit:'contain',cut:0.5})});lvEdit=id;render()}
+function lvSet(id,k,v){const it=itemOf(id);if(!it)return;it[k]=['min','size','tx','ty','vol','cut'].includes(k)?+v:v;saveL()}
 function lvDel(id){if(lvArm!==id){lvArm=id;render();setTimeout(()=>{if(lvArm===id){lvArm='';render()}},3000);return}
- const it=itemOf(id);commitL(()=>{L.items=L.items.filter(x=>x!==it);['pgm','pvw'].forEach(b=>['src','lt','logo'].forEach(k=>{if(L[b][k]===id)L[b][k]=k==='src'?'none':null}))},'ลบกราฟิกแล้ว');dropAsset(it&&it.src);lvArm=''}
+ const it=itemOf(id);commitL(()=>{L.items=L.items.filter(x=>x!==it);['pgm','pvw'].forEach(b=>['src','lt','logo'].forEach(k=>{if(L[b][k]===id)L[b][k]=k==='src'?'none':null}));if(L.au)delete L.au[id];if(L.tr&&L.tr.id===id)L.tr={t:'fade',ms:500}},'ลบกราฟิกแล้ว');dropAsset(it&&it.src);lvArm=''}
 function lvMove(id,d){const i=L.items.findIndex(x=>x.id===id),j=i+d;if(j<0||j>=L.items.length)return;commitL(()=>{const a=L.items;[a[i],a[j]]=[a[j],a[i]]})}
 // ---- จอ PROGRAM (สิ่งที่ OBS เห็น) ----
 let PG={src:null,html:'',force:0};
@@ -1365,6 +1394,8 @@ function baseHtml(st){const s=st.src||'none';
   if(t.boardOn)inner+=`<div class="sc-el" style="${scPos(t,'bd')}">${boardHtml(t)}</div>`;
   return ['themed',`<div class="scene-wrap"><div class="scene-cv">${inner}</div></div>`]}
  const it=itemOf(s);if(!it)return ['',''];const u=srcUrl(it.src);
+ if(it.k==='video'){if(!u)return ['pgfull',`<div class="pgbreak"><p>${esc(it.name)} (ยังไม่ใส่วิดีโอ)</p></div>`];
+  return ['pgfull',`<video class="pgimg pgvid" src="${esc(u)}" data-vt="${+st.vt||0}" data-vol="${it.vol!=null?+it.vol:100}" style="object-fit:${it.fit==='cover'?'cover':'contain'}" playsinline ${it.loop?'loop':''} ${it.mute||MON?'muted':''} preload="auto"></video>`]}
  if(it.k==='break')return ['pgfull',`${u?`<img class="pgimg" src="${esc(u)}" alt="">`:''}<div class="pgbreak">${it.t1?`<h1>${esc(it.t1)}</h1>`:''}${it.t2?`<p>${esc(it.t2)}</p>`:''}${st.cdEnd?`<div class="cdv" data-end="${st.cdEnd}">--:--</div>`:''}</div>`];
  return ['pgfull',u?`<img class="pgimg" src="${esc(u)}" alt="">`:`<div class="pgbreak"><p>${esc(it.name)} (ยังไม่ใส่รูป)</p></div>`]}
 const LTS=[['block','แถบแดงทึบ'],['stack','แดงบน ขาวล่าง'],['tab','กล่องขาว ขอบแดง'],['rule','เส้นแดงคู่'],['slant','เอียงพุ่ง'],['label','ป้ายเล็กด้านบน'],['split','ไฮไลต์คำแรก']];
@@ -1380,15 +1411,65 @@ function setOv(el,key,html){if(!el)return;if(el.dataset.k!==key){el.dataset.k=ke
 function renderProgram(){const root=$('v-program');if(!root)return;const st=(MON?L[MON]:L.pgm)||{src:'none'};
  if(!root.firstChild)root.innerHTML='<div id="pgBase"></div><div class="scene-wrap pgov"><div class="scene-cv"><div class="ov ov-lt" id="ovLt"></div><div class="ov ov-logo" id="ovLogo"></div><div class="ov ov-tk" id="ovTk"></div></div></div>';
  const [cls,html]=baseHtml(st),base=$('pgBase');
- if(st.src!==PG.src||!base.lastElementChild){const d=document.createElement('div');d.className='pgl '+cls+(PG.src===null?'':' fadein');d.innerHTML=html;base.appendChild(d);
-  const old=[...base.children].slice(0,-1);setTimeout(()=>old.forEach(o=>o.remove()),450);PG.src=st.src;PG.html=html}
- else if(html!==PG.html||PG.force){const d=base.lastElementChild;d.className='pgl '+cls;d.innerHTML=html;PG.html=html}
+ const key=(st.src||'none')+'|'+(st.vt||'');
+ if(key!==PG.src||!base.lastElementChild){const first=PG.src===null,tr=first||MON==='pvw'?{t:'cut',ms:0}:(st.tr||{t:'fade',ms:500}),ms=tr.t==='cut'||tr.t==='sting'?0:Math.max(0,+tr.ms||500);
+  const swap=()=>{PG.pend=0;const d=document.createElement('div');d.className='pgl '+PG.cls;d.style.setProperty('--trd',ms+'ms');d.innerHTML=PG.html;const old=[...base.children];
+   if(ms){d.classList.add('ti-'+tr.t);old.forEach(o=>{o.style.setProperty('--trd',ms+'ms');o.classList.add('to-'+tr.t)})}
+   base.appendChild(d);old.forEach(o=>o.querySelectorAll('video').forEach(v=>{if(!ms)v.pause()}));setTimeout(()=>old.forEach(o=>{o.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load()});o.remove()}),ms+80);medInit()};
+  PG.src=key;PG.html=html;PG.cls=cls;
+  const sv=tr.t==='sting'&&!first&&itemOf(tr.id),su=sv&&srcUrl(sv.src);
+  if(su){PG.pend=1;playSting(su,sv,swap)}else swap()}
+ else if(PG.pend){PG.html=html;PG.cls=cls}
+ else if(html!==PG.html||PG.force){const d=base.lastElementChild,it=itemOf(st.src),v=d.querySelector('video.pgvid');
+  if(it&&it.k==='video'&&v&&v.getAttribute('src')===srcUrl(it.src)){v.loop=!!it.loop;v.muted=!!(it.mute||MON);v.volume=Math.min(1,Math.max(0,(it.vol!=null?+it.vol:100)/100));v.style.objectFit=it.fit==='cover'?'cover':'contain'}
+  else{d.className='pgl '+cls;d.innerHTML=html;medInit()}PG.html=html}
  const f=PG.force;PG.force=0;
  [['ovLt','lt'],['ovLogo','logo']].forEach(([eid,k])=>{const el=$(eid);if(f&&el)el.dataset.h='';setOv(el,st[k]||'',st[k]?ovHtml(k,st[k]):'')});
  const tk=st.tk!=null&&st.tk!=='';setOv($('ovTk'),tk?'tk:'+st.tk+'|'+(L.tkLabel||''):'',tk?`<div class="tk-bar">${L.tkLabel?`<div class="tk-lab">${esc(L.tkLabel)}</div>`:''}<div class="tk-wrap"><div class="tk-run" style="animation-duration:${Math.max(12,String(st.tk).length*0.28)}s">${esc(st.tk)}</div></div></div>`:'');
- fitScene();cdTick()}
+ if(!MON)auSync();fitScene();cdTick()}
 function cdTick(){document.querySelectorAll('.cdv').forEach(el=>{const s=Math.max(0,Math.round((+el.dataset.end-Date.now())/1000));el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')})}
 setInterval(cdTick,500);
+
+// ---- สื่อ: วิดีโอ · เสียง · ภาพเปลี่ยนฉาก (stinger) ----
+function medInit(){document.querySelectorAll('#pgBase video.pgvid:not([data-i])').forEach(v=>{v.dataset.i=1;v.volume=Math.min(1,Math.max(0,(+v.dataset.vol)/100||0));if(MON)v.muted=true;
+ if(MON==='pvw'){v.pause();return}
+ const vt=+v.dataset.vt||0,lag=(Date.now()-vt)/1000;if(vt&&lag>5)v.addEventListener('loadedmetadata',()=>{try{if(v.loop)v.currentTime=lag%v.duration;else if(lag<v.duration)v.currentTime=lag;else v.currentTime=Math.max(0,v.duration-0.05)}catch(e){}},{once:true});
+ const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(()=>{})})})}
+function playSting(u,it,cut){const root=$('v-program'),v=document.createElement('video');v.className='pgsting';v.src=u;v.playsInline=true;v.muted=!!(it.mute||MON);v.volume=Math.min(1,(it.vol!=null?+it.vol:100)/100);
+ let done=false;const go=()=>{if(!done){done=true;cut()}},end=()=>{go();v.remove()};
+ v.addEventListener('playing',()=>setTimeout(go,Math.max(0,+it.cut||0.5)*1000),{once:true});v.addEventListener('ended',end);v.addEventListener('error',end);
+ setTimeout(end,Math.max(3,(+it.dur||8)+2)*1000);root.appendChild(v);const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(end)})}
+const AUD={};
+function auSync(){const want=L.au||{};
+ Object.keys(AUD).forEach(k=>{const[id,at]=k.split('|');if(!want[id]||String(want[id].at)!==at){AUD[k].pause();AUD[k].removeAttribute('src');delete AUD[k]}});
+ Object.entries(want).forEach(([id,o])=>{const k=id+'|'+o.at;const it=itemOf(id);if(AUD[k]||!it)return;const u=srcUrl(it.src);if(!u)return;
+  const a=new Audio(u);a.loop=!!it.loop;a.volume=Math.min(1,Math.max(0,(it.vol!=null?+it.vol:100)/100));AUD[k]=a;const lag=(Date.now()-o.at)/1000;
+  if(lag>5)a.addEventListener('loadedmetadata',()=>{try{if(a.loop)a.currentTime=lag%a.duration;else if(lag<a.duration)a.currentTime=lag;else a.pause()}catch(e){}},{once:true});
+  const p=a.play();if(p&&p.catch)p.catch(()=>{})});
+ Object.entries(AUD).forEach(([k,a])=>{const it=itemOf(k.split('|')[0]);if(it){a.loop=!!it.loop;a.volume=Math.min(1,Math.max(0,(it.vol!=null?+it.vol:100)/100))}})}
+// เสียงที่เล่นจบแล้ว: หน้าคุมไลฟ์เคลียร์ให้เอง
+setInterval(()=>{if(view!=='live'||MON||!L.au)return;let ch=0;Object.entries(L.au).forEach(([id,o])=>{const it=itemOf(id);if(!it){delete L.au[id];ch=1;return}if(!it.loop&&+it.dur&&Date.now()-o.at>(+it.dur+1)*1000){delete L.au[id];ch=1}});if(ch)saveL();
+ document.querySelectorAll('.aupad[data-at]').forEach(b=>{const d=+b.dataset.dur,at=+b.dataset.at,i=b.querySelector('.aup i');if(i&&d)i.style.width=Math.min(100,(Date.now()-at)/10/d)+'%'})},500);
+const fmtDur=d=>{d=Math.round(+d||0);return Math.floor(d/60)+':'+String(d%60).padStart(2,'0')};
+// อัปโหลดไฟล์ใหญ่ไป Firebase Storage (ต้องเปิด Storage ในโปรเจกต์)
+var upPct={};
+function stUpload(iid,inp){const f=inp.files[0];inp.value='';if(!f)return;const it=itemOf(iid);if(!it)return;
+ if(!/^(video|audio|image)\//.test(f.type))return toast('ใส่ได้เฉพาะไฟล์ภาพ วิดีโอ หรือเสียง');
+ const b=FB.bucket,path='media/'+Date.now().toString(36)+'_'+f.name.replace(/[^\w.\-]+/g,'_'),x=new XMLHttpRequest();
+ x.open('POST','https://firebasestorage.googleapis.com/v0/b/'+b+'/o?uploadType=media&name='+encodeURIComponent(path));x.setRequestHeader('Content-Type',f.type);
+ x.upload.onprogress=e=>{if(!e.total)return;upPct[iid]=Math.round(e.loaded/e.total*100);const el=$('up-'+iid);if(el)el.textContent='กำลังอัปโหลด '+upPct[iid]+'%'};
+ x.onload=()=>{delete upPct[iid];let j={};try{j=JSON.parse(x.responseText)}catch(e){}
+  if(x.status>=200&&x.status<300&&j.downloadTokens){const u='https://firebasestorage.googleapis.com/v0/b/'+b+'/o/'+encodeURIComponent(path)+'?alt=media&token='+String(j.downloadTokens).split(',')[0];
+   commitL(()=>{it.src=u;it.fn=f.name;it.mb=+(f.size/1048576).toFixed(1)},'✓ อัปโหลดแล้ว');medProbe(it);toast('✓ อัปโหลด '+f.name+' แล้ว')}
+  else toast(x.status===401||x.status===403?'อัปโหลดไม่ได้ — Rules ของ Storage ไม่อนุญาต':x.status===404||x.status===400?'อัปโหลดไม่ได้ — ยังไม่ได้เปิด Firebase Storage (ใช้โฟลเดอร์ media แทนได้)':'อัปโหลดไม่ได้ ('+x.status+')');render()};
+ x.onerror=()=>{delete upPct[iid];toast('อัปโหลดไม่ได้ — เช็กเน็ต หรือยังไม่ได้เปิด Storage');render()};upPct[iid]=0;x.send(f);render()}
+function medProbe(it){const u=srcUrl(it.src);if(!u||!/^(video|audio)$/.test(it.k))return;const m=document.createElement(it.k==='audio'?'audio':'video');m.preload='metadata';m.muted=true;
+ m.onloadedmetadata=()=>{if(isFinite(m.duration)){it.dur=Math.round(m.duration*10)/10;saveL()}};m.src=u}
+// ไฟล์ในโฟลเดอร์ public/media ของเว็บ (สร้างรายการอัตโนมัติตอน firebase deploy)
+var MF=null;function mfLoad(){MF=MF||[];fetch('/media/index.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(v=>{MF=Array.isArray(v)?v:[];render()}).catch(()=>{MF=[];render()})}
+const TRS=[['cut','ตัดทันที'],['fade','จาง'],['dip','จางผ่านโปร่งใส'],['slide','สไลด์ซ้าย'],['up','สไลด์ขึ้น'],['wipe','ปาด'],['bar','ปาดแถบแดง'],['zoom','ซูม'],['blur','เบลอ']];
+function trOpts(){const v=(L.tr||{}).t==='sting'?'sting:'+L.tr.id:((L.tr||{}).t||'fade');
+ return TRS.map(([k,n])=>`<option value="${k}" ${v===k?'selected':''}>${n}</option>`).join('')+L.items.filter(x=>x.k==='video'&&x.src).map(x=>`<option value="sting:${esc(x.id)}" ${v==='sting:'+x.id?'selected':''}>🎞 Stinger: ${esc(x.name)}</option>`).join('')}
 // จอตัวอย่างในหน้าคุมไลฟ์ (iframe) รับข้อมูลจากหน้าแม่โดยตรง ไม่ผ่านเน็ต
 if(MON)window.addEventListener('message',e=>{const m=e.data;if(!m||m.t!=='feed')return;if(m.S)S=JSON.parse(m.S);if(m.L)L=Object.assign(LDEF(),m.L);if(m.A){Object.assign(A,m.A);PG.force=1}render()});
 let monSent={};
@@ -1404,12 +1485,17 @@ function lvGameLine(){const c=S.cur,g=c&&G(c.gid),q=c&&curQ();if(!c)return `🎮
 function lvTile(kind,id,ico,name,sub,thumb){const inPv=kind==='base'?L.pvw.src===id:L.pvw[kind]===id,inPg=kind==='base'?L.pgm.src===id:L.pgm[kind]===id;
  const fn=kind==='base'?`lvBase('${id}')`:`lvOv('${kind}','${id}')`;
  return `<button class="lvt ${inPv?'pv':''} ${inPg?'pg':''}" onclick="${fn}" title="${esc(sub||name)}">${thumb?`<span class="th" style="background-image:url('${esc(thumb)}')"></span>`:`<span class="ic">${ico}</span>`}<b>${esc(name)}</b>${sub?`<small>${esc(sub)}</small>`:''}<span class="tl">${inPg?'<i class="tpg">ON AIR</i>':''}${inPv?'<i class="tpv">ถัดไป</i>':''}</span></button>`}
-function lvEditor(it){const on=['src','lt','logo'].some(k=>L.pgm[k]===it.id);const u=srcUrl(it.src);
+function lvEditor(it){const on=['src','lt','logo'].some(k=>L.pgm[k]===it.id)||!!(L.au&&L.au[it.id]);const u=srcUrl(it.src),isM=it.k==='video'||it.k==='audio';
  const num=(k,lab,min,max)=>`<label class="numf"><span>${lab}</span><input type="number" min="${min}" max="${max}" value="${it[k]}" onchange="lvSet('${it.id}','${k}',this.value)"></label>`;
  return `<div class="lved">${on?'<div class="warnline">● กราฟิกนี้ออนแอร์อยู่ — แก้แล้วจะเปลี่ยนบนไลฟ์ทันที</div>':''}
  <div class="row"><label class="numf" style="flex:2"><span>ชื่อ (เห็นเฉพาะคนคุม)</span><input value="${esc(it.name)}" onchange="lvSet('${it.id}','name',this.value)"></label></div>
- <div class="row" style="align-items:center">${u?`<img class="lvprev" src="${esc(u)}" alt="">`:''}<label class="upl sm">🖼 ${u?'เปลี่ยนรูป':'ใส่รูป'} (PNG โปร่งใสได้ · แนะนำ 1920×1080)<input type="file" accept="image/*" hidden onchange="gfxUpload('${it.id}',this)"></label></div>
- <label class="numf"><span>หรือใช้ลิงก์ไฟล์ (เช่น gfx/lower1.png ที่อัปขึ้นเว็บแล้ว)</span><input value="${it.src&&!it.src.startsWith('a:')?esc(it.src):''}" placeholder="https://… หรือ gfx/ชื่อไฟล์.png" onchange="const o=itemOf('${it.id}').src;lvSet('${it.id}','src',this.value.trim());dropAsset(o)"></label>
+ ${isM?`<div class="row" style="align-items:center">${it.src?`<span class="lvfile">${it.k==='video'?'🎞':'🔊'} ${esc(it.fn||decodeURIComponent(String(it.src).split('?')[0].split('/').pop()))}${it.dur?' · '+fmtDur(it.dur):''}${it.mb?' · '+it.mb+' MB':''}</span>`:''}<label class="upl sm">⤒ ${it.src?'เปลี่ยนไฟล์':'อัปโหลด'+(it.k==='video'?'วิดีโอ':'เสียง')} (Firebase Storage)<input type="file" accept="${it.k}/*" hidden onchange="stUpload('${it.id}',this)"></label><span id="up-${it.id}" class="warnline">${upPct[it.id]!=null?'กำลังอัปโหลด '+upPct[it.id]+'%':''}</span></div>
+ <label class="numf"><span>หรือเลือกจากโฟลเดอร์ media ของเว็บ (แนะนำสำหรับไฟล์ใหญ่ · ไม่ต้องอัปโหลดผ่านหน้านี้)</span><select onfocus="if(!MF)mfLoad()" onchange="if(this.value){lvSet('${it.id}','src',this.value);itemOf('${it.id}').fn='';medProbe(itemOf('${it.id}'))}"><option value="">${MF===null?'แตะเพื่อโหลดรายการ…':MF.filter(f=>f.k===it.k).length?'— เลือกไฟล์ —':'ไม่พบไฟล์'+(it.k==='video'?'วิดีโอ':'เสียง')+'ใน public/media'}</option>${(MF||[]).filter(f=>f.k===it.k).map(f=>`<option value="${esc(f.p)}" ${it.src===f.p?'selected':''}>${esc(f.n)} · ${f.mb} MB</option>`).join('')}</select></label>
+ <label class="numf"><span>หรือวางลิงก์ไฟล์โดยตรง</span><input value="${esc(it.src||'')}" placeholder="https://…/clip.mp4" onchange="lvSet('${it.id}','src',this.value.trim());itemOf('${it.id}').fn='';medProbe(itemOf('${it.id}'))"></label>
+ <div class="row" style="align-items:center"><label class="ck"><input type="checkbox" ${it.loop?'checked':''} onchange="lvSet('${it.id}','loop',this.checked)"> วนซ้ำ</label>${it.k==='video'?`<label class="ck"><input type="checkbox" ${it.mute?'checked':''} onchange="lvSet('${it.id}','mute',this.checked)"> ปิดเสียงวิดีโอ</label><label class="numf" style="min-width:150px"><span>การวางภาพ</span><select onchange="lvSet('${it.id}','fit',this.value)"><option value="contain" ${it.fit!=='cover'?'selected':''}>พอดีจอ (เห็นครบ)</option><option value="cover" ${it.fit==='cover'?'selected':''}>เต็มจอ (ตัดขอบ)</option></select></label>`:''}<label class="numf" style="min-width:180px"><span>ระดับเสียง ${it.vol!=null?+it.vol:100}%</span><input type="range" min="0" max="100" step="5" value="${it.vol!=null?+it.vol:100}" onchange="lvSet('${it.id}','vol',this.value);render()"></label></div>
+ ${it.k==='video'?`<details><summary>ใช้เป็นภาพเปลี่ยนฉาก (Stinger)</summary><div style="font-size:13px;color:var(--mute)">เลือก “🎞 Stinger: ${esc(it.name)}” ที่ช่องเอฟเฟกต์ใต้ปุ่ม TAKE · วิดีโอนี้จะเล่นทับจอ แล้วตัดเปลี่ยนจอตอนวินาทีที่กำหนด · ควรเป็น WebM/MOV ที่มีพื้นโปร่งใส</div><div class="row">${num('cut','ตัดเปลี่ยนจอที่วินาที',0,30)}</div></details>`:''}
+ <div style="font-size:12px;color:var(--mute)">รองรับ MP4 (H.264) · WebM · MP3 · WAV · M4A — ใน OBS เสียงจะออกผ่าน Browser Source (ติ๊ก “Control audio via OBS” เพื่อปรับใน Audio Mixer)</div>`:`<div class="row" style="align-items:center">${u?`<img class="lvprev" src="${esc(u)}" alt="">`:''}<label class="upl sm">🖼 ${u?'เปลี่ยนรูป':'ใส่รูป'} (PNG โปร่งใสได้ · แนะนำ 1920×1080)<input type="file" accept="image/*" hidden onchange="gfxUpload('${it.id}',this)"></label></div>
+ <label class="numf"><span>หรือใช้ลิงก์ไฟล์ (เช่น /media/lower1.png ในโฟลเดอร์ media ของเว็บ)</span><input value="${it.src&&!it.src.startsWith('a:')?esc(it.src):''}" placeholder="https://… หรือ /media/ชื่อไฟล์.png" onchange="const o=itemOf('${it.id}').src;lvSet('${it.id}','src',this.value.trim());dropAsset(o)"></label>`}
  ${it.k==='lt'||it.k==='break'?`<div class="row"><label class="numf" style="flex:1"><span>${it.k==='lt'?'บรรทัด 1 (ชื่อ)':'หัวข้อ'}</span><input value="${esc(it.t1)}" onchange="lvSet('${it.id}','t1',this.value)"></label><label class="numf" style="flex:1"><span>${it.k==='lt'?'บรรทัด 2 (ตำแหน่ง/คำอธิบาย)':'ข้อความรอง'}</span><input value="${esc(it.t2)}" onchange="lvSet('${it.id}','t2',this.value)"></label></div><small style="color:var(--mute)">ถ้ารูปมีตัวหนังสืออยู่แล้ว เว้นว่างได้</small>`:''}
  ${it.k==='break'?`<div class="row">${num('min','นับถอยหลัง (นาที) · 0 = ไม่นับ',0,240)}</div>`:''}
  ${it.k==='lt'?`<div class="lbl">รูปแบบแถบชื่อ (ใช้เมื่อพิมพ์ข้อความ)</div><div class="ltpick">${LTS.map(([k,n])=>`<button class="${(it.sty||'block')===k?'on':''}" onclick="lvSet('${it.id}','sty','${k}');render()"><span class="pvw">${lt3Html({sty:k,t1:it.t1||'ชื่อ นามสกุล',t2:it.t2||'ตำแหน่ง หน้าที่'},6,16)}</span><b>${n}</b></button>`).join('')}</div>`:''}
@@ -1419,18 +1505,19 @@ function lvEditor(it){const on=['src','lt','logo'].some(k=>L.pgm[k]===it.id);con
 function lvLinks(){if(!R)return `<div class="warnline">ยังไม่เชื่อมห้อง — OBS และเครื่องอื่นจะยังไม่เห็นจอไลฟ์ ไปเชื่อมที่แอดมิน › แท็บเชื่อมต่อ / ลิงก์ OBS</div>`;
  const Ls=[['lkP','📺 จอไลฟ์ Program · โปร่งใส — ใส่ใน OBS อันเดียว (1920×1080)','program',1],['lkB','🏆 เฉพาะบอร์ดคะแนน · โปร่งใส','board',1],['lkC','🎛 หน้าคุมไลฟ์ (เปิดบนเครื่องคนคุมไลฟ์)','live',0]];
  return Ls.map(([id,n,v,c])=>`<label class="lbl" for="${id}">${n}</label><div class="row"><input id="${id}" readonly value="${esc(linkFor(v,c))}" style="flex:1" onclick="this.select()"><button id="${id}-b" onclick="copyLink('${id}')">คัดลอก</button></div>`).join('')+
- `<div style="font-size:13px;color:var(--mute);line-height:1.6">ใน OBS: Browser Source → วางลิงก์ Program → Width 1920 · Height 1080 · ปิด “Shutdown source when not visible” และ “Refresh browser when scene becomes active” เพื่อไม่ให้จอโหลดใหม่ระหว่างไลฟ์</div>`}
+ `<div style="font-size:13px;color:var(--mute);line-height:1.6"><b>OBS:</b> Browser Source → วางลิงก์ Program → Width 1920 · Height 1080 · ติ๊ก “Control audio via OBS” (ให้เสียงวิดีโอ/เสียงเข้า Mixer) · ปิด “Shutdown source when not visible” และ “Refresh browser when scene becomes active”<br><b>vMix:</b> Add Input → Web Browser → วางลิงก์ Program → 1920×1080 · เสียงจะเข้า Audio Mixer ของ input นั้น</div>`}
 function renderLive(){const root=$('v-live');if(!root)return;
  if(!$('lvTop')){const base=location.href.split(/[?#]/)[0];monSent={};
   root.innerHTML=`<div id="lvTop" class="lvtop"><div class="mon mpv"><div class="mlab">PREVIEW · ถัดไป</div><div class="scr"><iframe id="monPvw" src="${base}?view=program&mon=pvw" title="preview" onload="monReload();feedMons()"></iframe></div></div>
-  <div class="lvtake"><button id="takeBtn" class="take" onclick="take()">TAKE<small>Enter</small></button><div id="takeHint" class="takehint"></div></div>
+  <div class="lvtake"><button id="takeBtn" class="take" onclick="take()">TAKE<small>Enter</small></button><div id="takeHint" class="takehint"></div><label class="trlab" for="trSel">เอฟเฟกต์เปลี่ยนฉาก</label><select id="trSel" onchange="lvTr(this.value)"></select><select id="trMs" onchange="lvTrMs(this.value)" aria-label="ความยาวเอฟเฟกต์">${[300,500,800,1200,2000].map(v=>`<option value="${v}">${v/1000} วินาที</option>`).join('')}</select></div>
   <div class="mon mpg"><div class="mlab">● PROGRAM · ออนแอร์</div><div class="scr"><iframe id="monPgm" src="${base}?view=program&mon=pgm" title="program" onload="monReload();feedMons()"></iframe></div></div></div><div id="lvBody"></div>`;
   setTimeout(fitMons)}
+ {const ts=$('trSel'),o=trOpts();if(ts&&ts.dataset.o!==o&&document.activeElement!==ts){ts.innerHTML=o;ts.dataset.o=o}const tm=$('trMs');if(tm&&document.activeElement!==tm){tm.value=String((L.tr&&L.tr.ms)||500);tm.disabled=!L.tr||L.tr.t==='cut'||L.tr.t==='sting'}}
  const same=sameStack(L.pvw,L.pgm),tb=$('takeBtn');tb.disabled=same;$('takeHint').textContent=same?'PREVIEW ตรงกับที่ออนแอร์อยู่':'กดเพื่อนำ PREVIEW ขึ้นไลฟ์';
  const ae=document.activeElement?.id,aSel=ae&&$(ae)&&'selectionStart' in $(ae)?$(ae).selectionStart:null;
  const by=k=>L.items.filter(x=>x.k===k);
  const sec=(t,h)=>`<section class="card lvsec"><h3>${t}</h3>${h}</section>`;
- const baseTiles=BASES.map(([id,ic,n,s])=>lvTile('base',id,ic,n,s)).join('')+by('slide').concat(by('break')).map(it=>lvTile('base',it.id,it.k==='break'?'⏸':'🖼',it.name,it.k==='break'?(+it.min?`นับถอยหลัง ${it.min} นาที`:'จอพัก'):'สไลด์',srcUrl(it.src))).join('');
+ const baseTiles=BASES.map(([id,ic,n,s])=>lvTile('base',id,ic,n,s)).join('')+by('video').map(it=>lvTile('base',it.id,'🎞',it.name,'วิดีโอ'+(it.dur?' · '+fmtDur(it.dur):'')+(it.loop?' · วน':'')+(it.src?'':' · ยังไม่มีไฟล์'))).join('')+by('slide').concat(by('break')).map(it=>lvTile('base',it.id,it.k==='break'?'⏸':'🖼',it.name,it.k==='break'?(+it.min?`นับถอยหลัง ${it.min} นาที`:'จอพัก'):'สไลด์',srcUrl(it.src))).join('');
  const ovT=by('lt').map(it=>lvTile('lt',it.id,'🏷',it.name,[it.t1,it.t2].filter(Boolean).join(' · ')||'แถบชื่อ',srcUrl(it.src))).join('')+by('logo').map(it=>lvTile('logo',it.id,'⭐',it.name,'โลโก้',srcUrl(it.src))).join('');
  const tkOnPv=L.pvw.tk!=null,tkOnPg=L.pgm.tk!=null;
  const pgIt=itemOf(L.pgm.src);
@@ -1438,9 +1525,11 @@ function renderLive(){const root=$('v-live');if(!root)return;
  ${sec('① จอหลัก <small>เลือก 1 อย่าง → ไปที่ PREVIEW</small>',`<div class="lvgrid">${baseTiles}</div>`)}
  ${sec('② กราฟิกซ้อน <small>แตะเพื่อใส่/เอาออกจาก PREVIEW · ซ้อนได้หลายอย่าง</small>',`<div class="lvgrid">${ovT||'<div class="empty">ยังไม่มีแถบชื่อหรือโลโก้ — เพิ่มที่ ④ จัดการกราฟิก</div>'}</div>
   <div class="row tkrow"><button class="lvt sm ${tkOnPv?'pv':''} ${tkOnPg?'pg':''}" onclick="lvTk()"><span class="ic">📰</span><b>ตัววิ่ง</b><span class="tl">${tkOnPg?'<i class="tpg">ON AIR</i>':''}${tkOnPv?'<i class="tpv">ถัดไป</i>':''}</span></button><input id="lvTkLab" style="width:9em" value="${esc(L.tkLabel||'')}" placeholder="ป้ายหน้า เช่น FT20" oninput="L.tkLabel=this.value;clearTimeout(window._tkT);window._tkT=setTimeout(saveL,400)"><input id="lvTkText" style="flex:1" value="${esc(L.tkText)}" placeholder="ข้อความตัววิ่ง เช่น ขอบคุณผู้สนับสนุน…" oninput="L.tkText=this.value;if(L.pvw.tk!=null)L.pvw.tk=this.value;clearTimeout(window._tkT);window._tkT=setTimeout(saveL,400)"></div>`)}
- ${sec('③ ฉุกเฉิน / ระหว่างไลฟ์',`<div class="row"><button class="no big" onclick="lvPanic()">⛔ เอากราฟิกซ้อนลงทั้งหมด (ทันที)</button>${pgIt&&pgIt.k==='break'&&L.pgm.cdEnd?`<button onclick="lvAddMin(1)">⏱ +1 นาที</button><button onclick="lvAddMin(-1)">−1 นาที</button>`:''}</div><div style="font-size:13px;color:var(--mute)">ปุ่มนี้ไม่ผ่าน PREVIEW · ใช้ตอนกราฟิกค้างหรือขึ้นผิด · คีย์ลัด: Enter = TAKE</div>`)}
- ${sec('④ จัดการกราฟิก <small>เตรียมไว้ก่อนไลฟ์ · ใส่รูปที่ออกแบบไว้</small>',`<div class="row">${Object.entries(LK).map(([k,n])=>`<button onclick="lvNew('${k}')">＋ ${n}</button>`).join('')}</div>
-  <div class="lvlist">${L.items.map(it=>`<div class="lvrow ${lvEdit===it.id?'open':''}"><div class="row" style="align-items:center"><span class="lvk">${LK[it.k].split(' ')[0]}</span>${srcUrl(it.src)?`<img class="lvmini" src="${esc(srcUrl(it.src))}" alt="">`:'<span class="lvmini none">ไม่มีรูป</span>'}<b style="flex:1">${esc(it.name)}</b><button onclick="lvEdit=lvEdit==='${it.id}'?'':'${it.id}';render()">${lvEdit===it.id?'ปิด':'✏️ แก้ไข'}</button></div>${lvEdit===it.id?lvEditor(it):''}</div>`).join('')||'<div class="empty">ยังไม่มีกราฟิก — กดปุ่ม ＋ ด้านบนเพื่อเพิ่มช่อง แล้วใส่รูปที่ออกแบบไว้ทีหลังได้</div>'}</div>`)}
+
+ ${sec('🔊 เสียง <small>แตะ = เล่นทันทีบนไลฟ์ · แตะอีกครั้ง = หยุด (ไม่ผ่าน TAKE)</small>',`<div class="lvgrid">${by('audio').map(it=>{const o=(L.au||{})[it.id];return `<button class="lvt aupad ${o?'pg':''}" ${o?`data-at="${o.at}" data-dur="${+it.dur||0}"`:''} onclick="auPlay('${it.id}')" ${it.src?'':'disabled'}><span class="ic">${o?'⏹':'▶'}</span><b>${esc(it.name)}</b><small>${it.src?(it.dur?fmtDur(it.dur):'')+(it.loop?' · วน':'')+' · '+(it.vol!=null?+it.vol:100)+'%':'ยังไม่มีไฟล์'}</small><span class="tl">${o?'<i class="tpg">กำลังเล่น</i>':''}</span>${o&&!it.loop&&it.dur?'<span class="aup"><i></i></span>':''}</button>`}).join('')||'<div class="empty">ยังไม่มีเสียง — เพิ่มที่ ④ › ＋ 🔊 เสียง</div>'}</div>${Object.keys(L.au||{}).length?`<div class="row"><button class="no" onclick="auStopAll()">⏹ หยุดเสียงทั้งหมด</button></div>`:''}`)}
+ ${sec('③ ฉุกเฉิน / ระหว่างไลฟ์',`<div class="row"><button class="no big" onclick="lvPanic()">⛔ เอากราฟิกซ้อนลงทั้งหมด (ทันที)</button>${pgIt&&pgIt.k==='video'?`<button onclick="lvRestart()">⟲ เล่นวิดีโอใหม่ตั้งแต่ต้น</button>`:''}${pgIt&&pgIt.k==='break'&&L.pgm.cdEnd?`<button onclick="lvAddMin(1)">⏱ +1 นาที</button><button onclick="lvAddMin(-1)">−1 นาที</button>`:''}</div><div style="font-size:13px;color:var(--mute)">ปุ่มนี้ไม่ผ่าน PREVIEW · ใช้ตอนกราฟิกค้างหรือขึ้นผิด · คีย์ลัด: Enter = TAKE</div>`)}
+ ${sec('④ จัดการสื่อและกราฟิก <small>เตรียมไว้ก่อนไลฟ์ · วิดีโอ เสียง รูป</small>',`<div class="row">${Object.entries(LK).map(([k,n])=>`<button onclick="lvNew('${k}')">＋ ${n}</button>`).join('')}</div>
+  <div class="lvlist">${L.items.map(it=>`<div class="lvrow ${lvEdit===it.id?'open':''}"><div class="row" style="align-items:center"><span class="lvk">${LK[it.k].split(' ')[0]}</span>${it.k==='video'||it.k==='audio'?`<span class="lvmini none">${it.src?(it.dur?fmtDur(it.dur):'มีไฟล์'):'ไม่มีไฟล์'}</span>`:srcUrl(it.src)?`<img class="lvmini" src="${esc(srcUrl(it.src))}" alt="">`:'<span class="lvmini none">ไม่มีรูป</span>'}<b style="flex:1">${esc(it.name)}</b><button onclick="lvEdit=lvEdit==='${it.id}'?'':'${it.id}';render()">${lvEdit===it.id?'ปิด':'✏️ แก้ไข'}</button></div>${lvEdit===it.id?lvEditor(it):''}</div>`).join('')||'<div class="empty">ยังไม่มีสื่อหรือกราฟิก — กดปุ่ม ＋ ด้านบนเพื่อเพิ่มช่อง แล้วใส่ไฟล์ทีหลังได้</div>'}</div>`)}
  ${sec('⑤ ลิงก์สำหรับ OBS / เครื่องอื่น',lvLinks())}`;
  if(ae&&$(ae)&&ae!=='takeBtn'){$(ae).focus();try{if(aSel!=null)$(ae).setSelectionRange(aSel,aSel)}catch(e){}}
  fitMons();feedMons()}
@@ -1449,7 +1538,7 @@ document.addEventListener('keydown',e=>{if(view!=='live'||e.ctrlKey||e.metaKey||
 // ===================== ล็อกระบบ · สำรองข้อมูลอัตโนมัติ · ไฟเตือนการเชื่อมต่อ =====================
 // ล็อก: เข้าสู่ระบบ Firebase (อีเมล/รหัสผ่าน) แล้วแนบ ?auth= ทุกครั้งที่เขียน · Rules ให้เขียนได้เฉพาะ uid ใน admins/
 // โปรเจกต์ Firebase ของระบบเกม (Auth + Realtime Database + Hosting)
-const FB={apiKey:'AIzaSyD4VxVv1-GUyxZTMdfsixOrzzBEzCpCcWY',projectId:'game-f57a0'};
+const FB={apiKey:'AIzaSyD4VxVv1-GUyxZTMdfsixOrzzBEzCpCcWY',projectId:'game-f57a0',bucket:'game-f57a0.firebasestorage.app'};
 var AU=null;try{AU=JSON.parse(localStorage.getItem('quiz-auth'))}catch(e){}
 if(AU&&AU.p!==FB.projectId)AU=null;
 var auMsg='',auBusy=false,auHide=false;

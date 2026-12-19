@@ -2,3 +2,5 @@
 node_modules/
 .firebase/
 *.log
+public/media/*
+!public/media/README.txt
