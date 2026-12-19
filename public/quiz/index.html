@@ -120,6 +120,9 @@ html.viewer .gbar{display:none!important}
 .pgst{position:absolute;left:6px;bottom:6px;font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.75);color:#fff}
 .pgopt{display:flex;flex-wrap:wrap;gap:8px}.pgopt>button{display:flex!important;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 14px!important;border-radius:10px!important;min-width:110px;text-align:left}.pgopt small{font-size:12px;color:var(--mute);font-weight:400}html:not(.viewer):not(.clear) .pgopt>button.on{background:#e1121e!important;border-color:#e1121e!important}.pgopt>button.on small{color:#ffd5d8}.pgcus{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;border:1px solid #333;border-radius:10px;padding:6px 10px;font-size:13px}.pgcus.on{border-color:#e1121e}.pgcus input{width:5em}
 .card .pmf+.pmf{margin-top:12px}
+.ske.sktile.empty{background:rgba(10,10,10,.72);border-radius:10px}
+.chk{padding:12px 16px!important;margin-bottom:12px;border-top-color:var(--good)!important}.chk.hasbad{border-top-color:#e1121e!important}.cb{display:inline-flex;align-items:center;gap:6px;font-size:14px;margin-right:12px}.cb.ok{color:var(--good)}.cb.bad{color:#ff4d5a}.cb.warn{color:var(--warn)}.cb.info{color:var(--mute);font-weight:400}
+.chkl{display:flex;flex-direction:column;gap:4px;margin-top:10px}.chkr{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.03);font-size:14px}.chkr i{width:8px;height:8px;border-radius:50%;flex:none;background:var(--mute)}.chkr.bad i{background:#ff4d5a}.chkr.warn i{background:var(--warn)}.chkr span{flex:1}.chkr button{font-size:12px!important;padding:4px 10px!important}
 .gbar button{background:rgba(0,0,0,.65);color:#fff;border:1px solid rgba(255,255,255,.3);font-size:13px;padding:7px 12px;border-radius:8px}
 .skin-cv{position:absolute;inset:0;overflow:hidden;background:#111}.skbg{position:absolute;inset:0;background-size:100% 100%;display:flex;align-items:center;justify-content:center}.skload{font:600 34px Kanit,sans-serif;color:#777}
 .ske{position:absolute;display:flex;align-items:center;box-sizing:border-box;padding:6px 18px;line-height:1.32;overflow:hidden;overflow-wrap:anywhere;white-space:pre-wrap;letter-spacing:0}
@@ -716,10 +719,10 @@ function impCard(){const g=G(selGame);return `<section class="card"><h3>📋 ว
  <div style="font-size:12px;color:var(--mute)">คอลัมน์: ${IMPK[impKind][1]}</div>
  <textarea rows="6" placeholder="วางตรงนี้" oninput="impText=this.value" style="width:100%">${esc(impText)}</textarea>
  <div class="row"><button class="pri" onclick="impRun()">นำเข้าคำถาม</button></div>${impMsg?`<div style="font-size:13px;color:var(--accent)">${esc(impMsg)}</div>`:''}</section>`}
-function preflight(){const bad=[];if(S.teams.length<2)bad.push(['ยังมีทีมน้อยกว่า 2 ทีม','prep']);
- const empty=S.games.filter(g=>!g.questions.length);if(empty.length)bad.push([`เกมที่ยังไม่มีคำถาม: ${empty.map(g=>g.name).join(', ')}`,'prep']);
+function preflight(){const bad=[];
+ chkAll().filter(x=>x.lv==='bad').slice(0,4).forEach(x=>bad.push([x.txt,null,x.fix]));
  if(!R)bad.push(['ยังไม่ได้เชื่อมจอ OBS / เครื่องอื่น','conn']);
- return bad.length?`<section class="card"><h3>✅ ก่อนขึ้นเวที (ยังไม่พร้อม ${bad.length} อย่าง)</h3>${bad.map(([t,tab])=>`<div class="row"><span style="flex:1">⚠ ${esc(t)}</span><button onclick="setAtab('${tab}')">ไปแก้</button></div>`).join('')}</section>`:''}
+ return bad.length?`<section class="card"><h3>✅ ก่อนขึ้นเวที (ยังไม่พร้อม ${bad.length} อย่าง)</h3>${bad.map(([t,tab,fx])=>`<div class="row"><span style="flex:1">⚠ ${esc(t)}</span><button onclick="${fx||`setAtab('${tab}')`}">ไปแก้</button></div>`).join('')}</section>`:''}
 document.addEventListener('keydown',e=>{if(view!=='admin'||atab!=='play'||!S.cur||e.ctrlKey||e.metaKey||e.altKey)return;const tg=e.target;if(tg&&/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))return;
  const c=S.cur,q=curQ(),k=e.key.toLowerCase();if(!q)return;
  if(/^[1-9]$/.test(k)){const t=S.teams[+k-1];if(!t)return;if(c.phase==='shown')pickAnswerer(t.id);else if(c.phase==='steal'&&!c.buzz.includes(t.id)&&t.id!==c.answerer)buzz(t.id);else return;e.preventDefault()}
@@ -969,7 +972,7 @@ function swRow(ic,ti,hint,on,fn){return `<label class="srow"><span class="si">${
 // ================= โหมดเตรียมเกม: ต้องกดเข้าโหมดก่อน · กระดานป้ายเหมือนหน้าคุมเกม กดป้ายเพื่อแก้ =================
 let prepOn=(()=>{try{return sessionStorage.getItem('quiz-prepon')==='1'}catch(e){return false}})();
 function prepSetOn(v){prepOn=v;try{sessionStorage.setItem('quiz-prepon',v?'1':'0')}catch(e){}}
-function prepEnter(){if(S.cur){toast('จบคำถามที่กำลังเล่นอยู่ก่อน แล้วค่อยเข้าโหมดเตรียมเกม');return}prepSetOn(true);pstep='q';render();scrollTo(0,0)}
+function prepEnter(){if(S.cur){toast('จบคำถามที่กำลังเล่นอยู่ก่อน แล้วค่อยเข้าโหมดเตรียมเกม');return}prepSetOn(true);let fx=0;S.games.forEach(g=>{const f=pmOf(g);if((f==='g1'||f==='g3')&&!g.tiles){g.tiles=true;fx++}});if(fx)tileSave();pstep='q';render();scrollTo(0,0)}
 function prepExit(){prepSetOn(false);qOpen=false;editing=null;formErr='';render()}
 function prepGate(){const nq=S.games.reduce((n,x)=>n+x.questions.length,0);
  return `<section class="card prepgate"><div class="pgi">${svi('pencil')}</div><div style="flex:1"><h3>โหมดเตรียมเกม</h3><p>ใช้แก้คำถาม ทีม และเกม — ต้องกดเข้าโหมดก่อน เพื่อกันกดแก้ผิดระหว่างแข่ง<br><small>ตอนนี้มี ${S.games.length} เกม · ${nq} ข้อ · ${S.teams.length} ทีม · กลับไปแท็บ “คุมเกม” แล้วจะออกจากโหมดนี้ให้เอง</small></p></div>
@@ -1030,7 +1033,7 @@ function pmArr(id,k,op,i){const q=pmQ(id);if(!q)return;commit(()=>{const a=q[k]=
 function pmOpen(id,open){const q=pmQ(id);if(!q)return;commit(()=>{if(open){q.type='open';q.answer=q.answer||((q.choices||[])[q.correct]||'');delete q.choices}else{q.type='mc';q.choices=[q.answer||'','','',''];q.correct=0}pmFix(q)},open?'เปลี่ยนเป็นตอบปากเปล่า':'เปลี่ยนเป็นมีช้อยส์')}
 function pmCorrect(id,i){const q=pmQ(id);if(!q)return;commit(()=>{q.correct=i;pmFix(q)},'เปลี่ยนข้อถูก')}
 function pmImg(id,inp){readImg(inp.files[0],1400,u=>{const q=pmQ(id);if(!q)return;commit(()=>q.img=u,'ใส่รูป')})}
-function pmMode(gid,f){const g=G(gid),cur=pmOf(g);if(f===cur)return;
+function pmMode(gid,f,force){const g=G(gid),cur=pmOf(g);if(f===cur&&!force)return;
  if(g.questions.length&&!confirm(`เปลี่ยน “${g.name}” เป็นโหมด “${PM[f].n}”?\nคำถามเดิม ${g.questions.length} ข้อจะถูกแปลงให้เข้ากับโหมดใหม่ (ข้อความคำถามและเฉลยยังอยู่)`))return;
  commit(()=>{const s=skS();s.map=s.map||{};s.map[g.id]=f;g.tiles=f==='g1'||f==='g3';
   g.questions=g.questions.map(q=>{const n=pmNew(f);n.id=q.id;n.done=q.done;if(q.winner)n.winner=q.winner;if(q.time!=null&&q.time!=='')n.time=q.time;
@@ -1090,6 +1093,40 @@ function pgGames(){const g=G(selGame)||S.games[0];if(g)selGame=g.id;
   <div class="pmf"><span>วิธีตอบ</span><div class="pgopt"><button class="${!g.buzz?'on':''}" onclick="pgBuzz('${g.id}',false)"><b>ผลัดกันตอบ</b><small>แอดมินเลือกว่าใครตอบ</small></button><button class="${g.buzz?'on':''}" onclick="pgBuzz('${g.id}',true)"><b>แย่งกดปุ่ม</b><small>ทุกคนแย่งตอบ ได้คะแนนตามคำใบ้ที่เปิด</small></button></div></div>
   <div class="pmf"><span>เวลาต่อข้อ</span><div class="pgopt">${TP.map(v=>`<button class="${t===v?'on':''}" onclick="gameTime('${g.id}',${v})"><b>${v?v+' วิ':'ไม่จับเวลา'}</b></button>`).join('')}<label class="pgcus ${TP.includes(t)?'':'on'}">อื่น ๆ <input type="number" min="0" value="${TP.includes(t)?'':t}" placeholder="วิ" onchange="gameTime('${g.id}',this.value)"></label></div><small class="mute">ตั้งเวลาเฉพาะบางข้อได้ภายหลัง · <a href="#" onclick="gameTimeAll('${g.id}');return false">ให้ทุกข้อใช้เวลานี้</a></small></div>
   <div class="row" style="margin-top:6px">${rs}<button class="${delArm==='g:'+g.id?'arm no':''}" style="margin-left:auto" onclick="pgDel('${g.id}')">${delArm==='g:'+g.id?'กดอีกครั้งเพื่อลบเกมนี้':'ลบเกม'}</button></div></section>`}
+// ===== ตรวจความพร้อม / ความสอดคล้องของข้อมูลเกม =====
+function chkAll(){const L2=[],add=(lv,txt,fix,lab)=>L2.push({lv,txt,fix,lab:lab||'ไปแก้'});
+ const go=(gid,step)=>`prepGo('${gid}','${step}')`;
+ if(S.teams.length<2)add('bad','มีผู้แข่งขัน/ทีมน้อยกว่า 2',go('','team'));
+ if(!S.games.length)add('bad','ยังไม่มีเกม',go('','game'));
+ const fams={};
+ S.games.forEach(g=>{const f=pmOf(g),m=PM[f],qs=g.questions,nm=`“${g.name}”`;(fams[f]=fams[f]||[]).push(g);
+  if(!qs.length){add('bad',`${nm} ยังไม่มีคำถาม`,go(g.id,'q'));return}
+  if(m.max&&qs.length>m.max)add('bad',`${nm} มี ${qs.length} ข้อ แต่กระดานโหมด “${m.n}” มีแค่ ${m.max} ช่อง — ข้อที่เกินจะไม่ขึ้นกระดาน`,go(g.id,'q'));
+  if(m.max&&qs.length<m.max)add('info',`${nm} ใส่ ${qs.length}/${m.max} ช่อง — ช่องที่เหลือจะขึ้นเป็นช่องว่าง (มืด)`,go(g.id,'q'),'เพิ่มข้อ');
+  if(f==='fin'&&qs.length>1)add('warn',`${nm} เป็นโหมดไฟนอล (คำถามเดียว) แต่มี ${qs.length} ข้อ`,go(g.id,'q'));
+  if(f==='g2'&&!g.buzz)add('info',`${nm} โหมดคำใบ้ ยังเป็น “ผลัดกันตอบ” — ถ้าจะให้แย่งกด เปิดที่ตั้งค่าเกม`,go(g.id,'game'),'ตั้งค่า');
+  const tf=(f==='g1'||f==='g3');if(tf&&!g.tiles)add('warn',`${nm} ตั้งกระดานแผ่นป้ายไม่ตรงกับโหมด`,`pmFixTiles('${g.id}')`,'แก้ให้');
+  let nb=0,na=0,ni=0,nm2=0,nt=0;
+  qs.forEach(q=>{const ty=qType(q);
+   if(qBlank(q))nb++;else if(qNoAns(q))na++;
+   if(f==='g3'&&!q.img)ni++;
+   if(ty==='mc'&&((q.choices||[]).filter(c=>String(c).trim()).length<2||!String((q.choices||[])[q.correct]||'').trim()))nm2++;
+   if((f==='g1'&&!['mc','open','tf'].includes(ty))||(f==='g2'&&ty!=='clue')||(f==='g3'&&ty!=='parts'))nt++});
+  if(nb)add('bad',`${nm} ยังไม่ได้ใส่คำถาม ${nb} ข้อ`,go(g.id,'q'));
+  if(na)add('bad',`${nm} ยังไม่มีเฉลย ${na} ข้อ`,go(g.id,'q'));
+  if(nm2)add('bad',`${nm} ช้อยส์ไม่ครบ/ข้อถูกว่าง ${nm2} ข้อ`,go(g.id,'q'));
+  if(ni)add('warn',`${nm} ยังไม่มีรูปปริศนา ${ni} ข้อ`,go(g.id,'q'));
+  if(nt)add('warn',`${nm} มี ${nt} ข้อที่ชนิดไม่ตรงกับโหมด “${m.n}”`,`pmMode('${g.id}','${f}',1)`,'แปลงให้')});
+ if(!fams.fin)add('info','ยังไม่มีเกมโหมดไฟนอล',go('','game'),'ไปตั้ง');
+ if(L.rd&&L.rd.steps)L.rd.steps.forEach((st,i)=>{if(st.k==='game'&&st.ev===EV.cur&&st.gid&&!G(st.gid))add('warn',`คิวงานขั้นที่ ${i+1} “${st.name}” ชี้ไปเกมที่ถูกลบแล้ว`,`go('live')`,'ไปแก้คิว')});
+ const o={bad:0,warn:1,info:2};return L2.sort((a,b)=>o[a.lv]-o[b.lv])}
+function prepGo(gid,step){if(gid)selGame=gid;if(!prepOn)prepSetOn(true);atab='prep';pstep=step;render();scrollTo(0,0)}
+function pmFixTiles(gid){const g=G(gid),f=pmOf(g);commit(()=>g.tiles=f==='g1'||f==='g3','จัดกระดานให้ตรงโหมด')}
+let chkOpen=true;
+function chkCard(compact){const a=chkAll(),nb=a.filter(x=>x.lv==='bad').length,nw=a.filter(x=>x.lv==='warn').length,ni=a.length-nb-nw;
+ const head=nb?`<b class="cb bad">${svi('alert')} ต้องแก้ ${nb}</b>`:'<b class="cb ok">'+svi('check')+' ข้อมูลเกมพร้อมใช้</b>';
+ const rows=a.filter(x=>!compact||x.lv!=='info').map(x=>`<div class="chkr ${x.lv}"><i></i><span>${esc(x.txt)}</span><button onclick="${x.fix}">${x.lab}</button></div>`).join('');
+ return `<section class="card chk ${nb?'hasbad':''}"><div class="row" style="align-items:center">${head}${nw?`<span class="cb warn">ควรดู ${nw}</span>`:''}${ni&&!compact?`<span class="cb info">แนะนำ ${ni}</span>`:''}<button style="margin-left:auto" onclick="chkOpen=!chkOpen;render()">${chkOpen?'ซ่อนรายละเอียด':'ดูรายละเอียด'}</button></div>${chkOpen&&rows?`<div class="chkl">${rows}</div>`:''}</section>`}
 
 function prepBody(){if(!prepOn)return prepGate();const g=G(selGame)||S.games[0];if(g)selGame=g.id;const nq=S.games.reduce((n,x)=>n+x.questions.length,0),sh=shopOf();
  const steps=[['team','👥','ทีม',S.teams.length+' ทีม',S.teams.length>=2],['game','🎲','เกม',S.games.length+' เกม',S.games.length>0],['q','❓','กระดานคำถาม',nq+' ข้อ',nq>0],['shop','🛒','ร้านคำใบ้',sh.items.length+' รายการ',sh.items.length>0],['imp','📥','นำเข้า / ชุดงาน','วางจากชีต',false]];
@@ -1119,7 +1156,7 @@ function prepBody(){if(!prepOn)return prepGate();const g=G(selGame)||S.games[0];
   ${g.questions.length?'':`<div class="empty">ยังไม่มีคำถามในเกมนี้ — แตะ ＋ เพื่อเพิ่ม หรือ <a href="#" onclick="setPstep('imp');return false">วางหลายข้อจากชีต</a></div>`}`:'<div class="empty">ยังไม่มีเกม — ไปขั้น “เกม” เพื่อเพิ่ม</div>'}</section>`}
  else if(pstep==='shop')main=shopEditCard();
  else main=`${ftCard()}${impCard()}`;
- return `<div class="prepon"><b>${svi('pencil')} กำลังอยู่ในโหมดเตรียมเกม</b><span>แก้ไขแล้วบันทึกทันที · จอเกม/OBS เห็นผลเมื่อขึ้นข้อนั้น</span><button onclick="prepExit()">ออกจากโหมดเตรียมเกม</button></div>${bar}${hero}<div style="display:flex;flex-direction:column;gap:16px;max-width:1240px">${main}</div>`}
+ return `<div class="prepon"><b>${svi('pencil')} กำลังอยู่ในโหมดเตรียมเกม</b><span>แก้ไขแล้วบันทึกทันที · จอเกม/OBS เห็นผลเมื่อขึ้นข้อนั้น</span><button onclick="prepExit()">ออกจากโหมดเตรียมเกม</button></div>${bar}${hero}${chkCard(false)}<div style="display:flex;flex-direction:column;gap:16px;max-width:1240px">${main}</div>`}
 function ftCard(){return `<section class="card"><h3>ชุดงาน FT20 ตามสเปก</h3>
  <div style="font-size:13px;color:var(--mute);line-height:1.6">ผู้แข่งขัน 6 คน → คัดเหลือ 2 คนคะแนนสูงสุดเข้ารอบตัดสิน<br>
  • รอบ 1 เปิดแผ่นป้าย 12 แผ่น: ง่าย 50 (ช้อยส์) · กลาง 100 (ช้อยส์) · ยาก 200 (ตอบเอง) · แผ่นละ 2 นาที (~30 นาที/ปี)<br>
@@ -1142,7 +1179,7 @@ function admScreen(){admMode=true;let h;try{h=stageContent().html}finally{admMod
  const lv=skOn()&&skLive();if(lv){const brd=/\.board$/.test(lv.scr),g=lv.ctx.g;
   const pre=`<div class="skadm${brd&&!S.cur?' pick':''}" onclick="skAdmClick(event)" data-g="${g?g.id:''}">${skWrap(lv.scr,lv.ctx)}</div>`;
   const sg=G(selGame),same=brd&&g&&sg&&g.id===sg.id;
-  h=pre+(S.cur?`<div class="skctl themed admframe"><div class="stage">${h}</div></div>`:same?'<div class="meta" style="font-size:13px;margin-top:8px">กดแผ่นป้ายบนภาพเพื่อขึ้นคำถาม</div>':`<div class="skctl themed admframe"><div class="stage">${pickGrid(sg)}</div></div>`)}return `<section class="card admscreen"><div class="row"><b style="font-family:'Chakra Petch',sans-serif;letter-spacing:.06em">จอที่ผู้ชมเห็น · กดบนภาพได้เลย</b><span style="margin-left:auto" class="row"><button onclick="undo()" ${undoStack.length?'':'disabled'}>↶ ย้อนกลับ</button><button onclick="showBoard(selGame)" ${S.cur?'disabled':''}>กระดาน</button><button onclick="shopShow()" ${S.cur?'disabled':''}>🔓 ร้านคำใบ้</button></span></div>
+  h=pre+(S.cur?`<div class="skctl themed admframe"><div class="stage">${h}</div></div>`:same?'<div class="meta" style="font-size:13px;margin-top:8px">กดแผ่นป้ายบนภาพเพื่อขึ้นคำถาม</div>':`<div class="skctl themed admframe"><div class="stage">${pickGrid(sg)}</div></div>`)}return `<section class="card admscreen"><div class="row"><b style="font-family:'Chakra Petch',sans-serif;letter-spacing:.06em">จอที่ผู้ชมเห็น · กดบนภาพได้เลย</b><span style="margin-left:auto" class="row"><button onclick="undo()" ${undoStack.length?'':'disabled'}>↶ ย้อนกลับ</button><button onclick="showBoard(selGame)" ${S.cur?'disabled':''}>กระดาน</button><button onclick="shopShow()" ${S.cur?'disabled':''}>🔓 ร้านคำใบ้</button><button class="${delArm==='clr:'+selGame?'arm no':''}" onclick="arm('clr:'+selGame,()=>resetGame(selGame,false))" ${S.cur||!(G(selGame)||{questions:[]}).questions.some(q=>q.done)&&(G(selGame)||{}).status!=='lock'?'disabled':''} title="เปิดป้ายที่เล่นแล้วกลับมาใหม่ทั้งหมด คะแนนยังอยู่">${delArm==='clr:'+selGame?'กดอีกครั้ง: ล้างกระดาน (คะแนนยังอยู่)':'ล้างกระดาน'}</button></span></div>
  <div class="row" style="flex-wrap:wrap">${S.games.map(x=>`<button ${x.id===selGame?'class="pri"':''} onclick="selGame='${x.id}';if(!S.cur)S.show='${x.id}';save()">${esc(x.name)} <small>${x.questions.filter(q=>q.done).length}/${x.questions.length}</small></button>`).join('')}</div>
  ${lv?h:`<div class="themed admframe"><div class="stage">${h}</div></div>`}${S.cur?`<div style="font-size:13px;color:var(--mute)">เฉลย: ${esc(ansText(curQ())||'—')} <span id="admTimer" style="margin-left:12px"></span></div><div style="font-size:12px;color:var(--mute)">คีย์ลัด: 1–9 = เลือกทีมตามลำดับ · Y = ถูก · N = ผิด · Space = เปิดคำใบ้ถัดไป · Enter = จบรอบ</div>`:''}</section>`}
 let atab='play';function setAtab(v){if(v!=='prep'&&prepOn){prepSetOn(false);qOpen=false;editing=null}atab=v;render();pulse('v-admin','anim',700)}
@@ -1685,7 +1722,8 @@ const skTop2=()=>[...S.teams].sort((a,b)=>b.score-a.score).slice(0,2);
 function skBody(scr,g,q,c){const o=[],t=(k,h,cl)=>o.push([k,h,cl||'']);const qs=g?g.questions:[];
  if(scr==='g1.board'||scr==='g3.board'){qs.slice(0,scr==='g1.board'?12:6).forEach((x,i)=>{const dn=x.done?' done':'',st=x.done?'<i class="stamp">CLOSED</i>':'';
    if(scr==='g1.board')t('t'+i,`<span class="skt">${esc(x.pts)}</span>${st}`,'sktile'+dn);
-   else{const im=x.tileImg||x.img;t('t'+i,`<div class="skimg${im?'':' none'}" ${im?`style="background-image:url('${esc(im)}')"`:''}></div><b class="skcirc">${i+1}</b>${st}`,'sktile'+dn)}});return o}
+   else{const im=x.tileImg||x.img;t('t'+i,`<div class="skimg${im?'':' none'}" ${im?`style="background-image:url('${esc(im)}')"`:''}></div><b class="skcirc">${i+1}</b>${st}`,'sktile'+dn)}});
+  if(qs.length)for(let i=qs.length;i<(scr==='g1.board'?12:6);i++)t('t'+i,'','sktile empty');return o}
  if(!q)return o;const tm=g&&timeFor(q)>0||(c&&(c.timerEnd||c.paused!=null));
  const timer=()=>{if(tm)t('timer',`<span class="sk-timer">${esc(skTm(c))}</span>`,'')};
  if(scr==='g1.q.mc'||scr==='g1.q.open'||scr==='g1.ans')t('meta',`${q.tileLabel?esc(q.tileLabel)+' · ':''}${esc(skPts(q,c))} คะแนน`);
