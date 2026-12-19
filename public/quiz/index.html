@@ -77,6 +77,7 @@ html.viewer .themed,html.clear .themed{min-height:100vh;padding:0 16px}
 html.viewer .scene-wrap,html.clear .scene-wrap{position:fixed;inset:0;width:100vw;height:100vh;aspect-ratio:auto}
 html.viewer #v-scene.themed,html.clear #v-scene.themed{padding:0;min-height:0}
 .scene-cv{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+html:not(.viewer) .skadm .scene-wrap{border-radius:10px;border:1px solid var(--line)}.skadm.pick .sktile:not(.done){cursor:pointer}.skadm.pick .sktile:not(.done):hover{outline:4px solid #e11d2a;outline-offset:-4px;border-radius:12px}.skadm{width:100%}.skctl{margin-top:12px}.skctl.admframe{min-height:0;padding:12px 10px}
 #v-stage>.scene-wrap{width:min(100%,calc((100vh - 96px)*16/9));margin:0 auto}
 html.gamefull,html.gamefull body{background:#000!important;overflow:hidden}html.gamefull body{padding:0}html.gamefull nav{display:none}
 html.gamefull #v-stage{position:fixed;inset:0;padding:0!important;min-height:0;display:flex;align-items:center;justify-content:center;background:#000!important;cursor:none}
@@ -974,9 +975,13 @@ function admControls(c,q){let h='<div class="admctl">';const tb=(f,list,dis)=>li
  if(c.phase==='answering'||c.timerEnd||c.paused!=null)h+=`<div class="row" style="justify-content:center;font-size:13px">⏱ <button onclick="timerAdd(-10)">−10</button><button onclick="timerAdd(10)">+10</button><button onclick="timerPause()">${c.paused!=null?'▶ เล่นต่อ':'⏸ หยุด'}</button><input id="tmSet" type="number" min="0" style="width:4.5em" value="${timeFor(q)}"> วิ <button onclick="timerSet()">ตั้ง/เริ่มใหม่</button></div>`;
  if(c.phase==='result')h+=`<button class="pri" onclick="endRound()">จบรอบ → กลับกระดาน</button>`;
  return h+'</div>'}
-function admScreen(){admMode=true;let h;try{h=stageContent().html}finally{admMode=false}return `<section class="card admscreen"><div class="row"><b style="font-family:'Chakra Petch',sans-serif;letter-spacing:.06em">จอที่ผู้ชมเห็น · กดบนภาพได้เลย</b><span style="margin-left:auto" class="row"><button onclick="undo()" ${undoStack.length?'':'disabled'}>↶ ย้อนกลับ</button><button onclick="showBoard(selGame)" ${S.cur?'disabled':''}>กระดาน</button><button onclick="shopShow()" ${S.cur?'disabled':''}>🔓 ร้านคำใบ้</button></span></div>
+function admScreen(){admMode=true;let h;try{h=stageContent().html}finally{admMode=false}
+ const lv=skOn()&&skLive();if(lv){const brd=/\.board$/.test(lv.scr),g=lv.ctx.g;
+  const pre=`<div class="skadm${brd&&!S.cur?' pick':''}" onclick="skAdmClick(event)" data-g="${g?g.id:''}">${skWrap(lv.scr,lv.ctx)}</div>`;
+  const sg=G(selGame),same=brd&&g&&sg&&g.id===sg.id;
+  h=pre+(S.cur?`<div class="skctl themed admframe"><div class="stage">${h}</div></div>`:same?'<div class="meta" style="font-size:13px;margin-top:8px">กดแผ่นป้ายบนภาพเพื่อขึ้นคำถาม</div>':`<div class="skctl themed admframe"><div class="stage">${pickGrid(sg)}</div></div>`)}return `<section class="card admscreen"><div class="row"><b style="font-family:'Chakra Petch',sans-serif;letter-spacing:.06em">จอที่ผู้ชมเห็น · กดบนภาพได้เลย</b><span style="margin-left:auto" class="row"><button onclick="undo()" ${undoStack.length?'':'disabled'}>↶ ย้อนกลับ</button><button onclick="showBoard(selGame)" ${S.cur?'disabled':''}>กระดาน</button><button onclick="shopShow()" ${S.cur?'disabled':''}>🔓 ร้านคำใบ้</button></span></div>
  <div class="row" style="flex-wrap:wrap">${S.games.map(x=>`<button ${x.id===selGame?'class="pri"':''} onclick="selGame='${x.id}';if(!S.cur)S.show='${x.id}';save()">${esc(x.name)} <small>${x.questions.filter(q=>q.done).length}/${x.questions.length}</small></button>`).join('')}</div>
- <div class="themed admframe"><div class="stage">${h}</div></div>${S.cur?`<div style="font-size:13px;color:var(--mute)">เฉลย: ${esc(ansText(curQ())||'—')} <span id="admTimer" style="margin-left:12px"></span></div><div style="font-size:12px;color:var(--mute)">คีย์ลัด: 1–9 = เลือกทีมตามลำดับ · Y = ถูก · N = ผิด · Space = เปิดคำใบ้ถัดไป · Enter = จบรอบ</div>`:''}</section>`}
+ ${lv?h:`<div class="themed admframe"><div class="stage">${h}</div></div>`}${S.cur?`<div style="font-size:13px;color:var(--mute)">เฉลย: ${esc(ansText(curQ())||'—')} <span id="admTimer" style="margin-left:12px"></span></div><div style="font-size:12px;color:var(--mute)">คีย์ลัด: 1–9 = เลือกทีมตามลำดับ · Y = ถูก · N = ผิด · Space = เปิดคำใบ้ถัดไป · Enter = จบรอบ</div>`:''}</section>`}
 let atab='play';function setAtab(v){atab=v;render();pulse('v-admin','anim',700)}
 function renderAdmin(){
  const c=S.cur,q=curQ();
@@ -1396,7 +1401,7 @@ document.addEventListener('pointermove',e=>{if(!drag)return;
 document.addEventListener('pointerup',()=>{if(!drag)return;const d=drag;drag=null;const r=v=>Math.round(v*2)/2;
  if(d.mode==='move'&&d.nx!=null){setTheme(d.k+'X',r(d.nx));setTheme(d.k+'Y',r(d.ny));renderDesign()}
  else if(d.mode==='size'&&d.nw!=null){setTheme(d.k+'W',r(d.nw));renderDesign()}});
-function render(){if(SKD)return;if(typeof gateDraw==='function')gateDraw();if(typeof gateNeed==='function'&&gateNeed())return;applyTheme();if(view==='admin'){const a=document.activeElement?.id;renderAdmin();if(a&&$(a))$(a).focus()}if(view==='stage')renderStage();if(view==='board')renderBoard();if(view==='scene')renderScene();if(view==='design')renderDesign();if(view==='program')renderProgram();if(view==='live')renderLive();tick();try{iconize(document.body)}catch(e){}if(view==='admin'&&atab==='skin'){fitScene();skFit()}}
+function render(){if(SKD)return;if(typeof gateDraw==='function')gateDraw();if(typeof gateNeed==='function'&&gateNeed())return;applyTheme();if(view==='admin'){const a=document.activeElement?.id;renderAdmin();if(a&&$(a))$(a).focus()}if(view==='stage')renderStage();if(view==='board')renderBoard();if(view==='scene')renderScene();if(view==='design')renderDesign();if(view==='program')renderProgram();if(view==='live')renderLive();tick();try{iconize(document.body)}catch(e){}if(view==='admin'&&(atab==='skin'||atab==='play')&&skOn()){fitScene();skFit()}}
 function tick(){const c=S.cur;if(!c||(!c.timerEnd&&c.paused==null))return;const s=c.timerEnd?Math.max(0,Math.ceil((c.timerEnd-Date.now())/1000)):Math.ceil(c.paused/1000);
  document.querySelectorAll(view==='admin'?'#admTimer,#stTimer,.sk-timer':'#stTimer,.sk-timer').forEach(el=>{el.textContent=c.timerEnd?(s>0?s+' วิ':'หมดเวลา'):'⏸ '+s+' วิ';el.style.color=s<=5?'var(--bad)':''})}
 setInterval(tick,250);
@@ -1479,7 +1484,8 @@ const skN=(scr,k)=>/^t\d+$/.test(k)?'ช่อง '+(+k.slice(1)+1):scr==='g2.q'
 function skS(){return S.skin||(S.skin={on:true,map:{},bg:{},L:{},fth:'Sarabun',fnum:'League Spartan'})}
 const skOn=()=>!(S.skin&&S.skin.on===false);
 function skFam(g){if(!g)return '';const m=(S.skin&&S.skin.map||{})[g.id];if(m!=null)return m==='none'?'':m;
- const ty=g.questions.map(qType);return ty.includes('clue')?'g2':ty.includes('parts')?'g3':g.tiles?'g1':'fin'}
+ const ty=g.questions.map(qType);if(ty.includes('clue'))return 'g2';if(ty.includes('parts'))return 'g3';if(g.tiles)return 'g1';
+ const i=S.games.indexOf(g);return /ไฟนอล|final|สุดท้าย/i.test(g.name||'')||(S.games.length>=4&&i===S.games.length-1)?'fin':'g1'}
 function skEff(scr,k){const d=(SKE[scr]||{})[k];const o=((skS().L||{})[scr]||{})[k];return d?Object.assign({},d,o||{}):null}
 // ภาพพื้นหลัง: โหลดจาก Firebase ครั้งเดียว เก็บ cache ไว้ในเบราว์เซอร์ แล้วใช้เป็น blob: URL
 const SKI={},SKW={};
@@ -1497,6 +1503,7 @@ function skScreen(){const c=S.cur;
  if(S.page&&G(S.page.gid)){const f=skFam(G(S.page.gid));if(f&&SKS[f+'.'+S.page.k])return f+'.'+S.page.k}
  if(S.show&&G(S.show)){const f=skFam(G(S.show));if(f)return SKS[f+'.board']?f+'.board':f+'.title'}
  const g0=S.games.find(g=>skFam(g));return g0?skFam(g0)+'.title':null}
+function skAdmClick(e){if(S.cur)return;const el=e.target.closest('.sktile');if(!el)return;const g=G(e.currentTarget.dataset.g);const i=+String(el.dataset.k).slice(1);const q=g&&g.questions[i];if(q&&!q.done&&g.status!=='lock')startQ(g.id,q.id)}
 function skPage(gid,k){commit(()=>{S.show=gid;S.page=k==='board'?null:{gid,k}},'ขึ้นหน้า'+({title:'ชื่อเกม',rules:'กติกา',board:'กระดาน'}[k]||k))}
 const skTm=c=>{if(!c||(!c.timerEnd&&c.paused==null))return '';const s=c.timerEnd?Math.max(0,Math.ceil((c.timerEnd-Date.now())/1000)):Math.ceil(c.paused/1000);return c.timerEnd?(s>0?s+' วิ':'หมดเวลา'):'⏸ '+s+' วิ'};
 const skPts=(q,c)=>qType(q)==='clue'?Math.max(0,q.pts-(q.clueStep||0)*(Math.max(1,(c&&c.clues)||0)-1)):q.pts;
