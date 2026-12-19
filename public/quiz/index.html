@@ -461,7 +461,7 @@ function copyLink(id){const el=$(id);const done=()=>{const b=$(id+'-b');if(b){b.
 function obsCard0(){
  if(!R)return `<section class="card"><h3>ลิงก์สำหรับ OBS</h3>
   <p style="margin:0;color:var(--mute);font-size:14px">เชื่อมฐานข้อมูลก่อน แล้วระบบจะสร้างลิงก์จอเกม/บอร์ดคะแนนที่อัปเดตตามแอดมินแบบเรียลไทม์ ใช้ได้ทั้งใน OBS และเครื่องอื่น</p>
-  <label class="lbl" for="cDb">Firebase Realtime Database URL</label><input id="cDb" value="${esc(cDb)}" oninput="cDb=this.value" placeholder="https://xxxx-default-rtdb.asia-southeast1.firebasedatabase.app">
+  <label class="lbl" for="cDb">Firebase Realtime Database URL</label><input id="cDb" value="${esc(cDb)}" oninput="cDb=this.value" placeholder="https://game-f57a0-default-rtdb.asia-southeast1.firebasedatabase.app"><div style="font-size:12px;color:var(--mute)">คัดลอกจาก Firebase Console › Realtime Database › แท็บ Data (ลิงก์ด้านบนสุด)</div>
   <label class="lbl" for="cRoom">รหัสห้อง (เว้นว่างให้สุ่ม)</label><input id="cRoom" value="${esc(cRoom)}" oninput="cRoom=this.value" placeholder="เช่น FT20">
   ${netState&&netState!=='ok'?`<div style="color:var(--bad);font-size:13px">${esc(netState)}</div>`:''}
   <div class="row"><button class="pri" onclick="connectRemote()">เชื่อมต่อและสร้างลิงก์</button></div></section>`;
@@ -1439,22 +1439,25 @@ document.addEventListener('keydown',e=>{if(view!=='live'||e.ctrlKey||e.metaKey||
 
 // ===================== ล็อกระบบ · สำรองข้อมูลอัตโนมัติ · ไฟเตือนการเชื่อมต่อ =====================
 // ล็อก: เข้าสู่ระบบ Firebase (อีเมล/รหัสผ่าน) แล้วแนบ ?auth= ทุกครั้งที่เขียน · Rules ให้เขียนได้เฉพาะ uid ใน admins/
+// โปรเจกต์ Firebase ของระบบเกม (Auth + Realtime Database + Hosting)
+const FB={apiKey:'AIzaSyD4VxVv1-GUyxZTMdfsixOrzzBEzCpCcWY',projectId:'game-f57a0'};
 var AU=null;try{AU=JSON.parse(localStorage.getItem('quiz-auth'))}catch(e){}
+if(AU&&AU.p!==FB.projectId)AU=null;
 var auMsg='',auBusy=false,auHide=false;
 function auOk(){return !!(AU&&AU.rt)}
 function aq(){return AU&&AU.tok&&AU.exp>Date.now()+30000?'auth='+encodeURIComponent(AU.tok):''}
 function aqs(u){const q=aq();return q?u+(u.indexOf('?')>=0?'&':'?')+q:u}
 function auSave(){try{AU?localStorage.setItem('quiz-auth',JSON.stringify(AU)):localStorage.removeItem('quiz-auth')}catch(e){}}
 async function auRefresh(){if(!AU||!AU.rt)return false;
- try{const r=await fetch('https://securetoken.googleapis.com/v1/token?key='+BD.key,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(AU.rt)});const j=await r.json();
+ try{const r=await fetch('https://securetoken.googleapis.com/v1/token?key='+FB.apiKey,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(AU.rt)});const j=await r.json();
   if(!r.ok){if(/TOKEN_EXPIRED|INVALID_REFRESH|USER_DISABLED|USER_NOT_FOUND/.test(JSON.stringify(j))){AU=null;auSave();auMsg='หมดเวลาเข้าสู่ระบบ — เข้าใหม่อีกครั้ง';render()}return false}
   AU.tok=j.id_token;AU.rt=j.refresh_token;AU.exp=Date.now()+(+j.expires_in||3600)*1000;auSave();return true}catch(e){return false}}
 async function auSignIn(){const em=(($('auEm')||{}).value||'').trim(),pw=($('auPw')||{}).value||'';
  if(!em||!pw){auMsg='ใส่อีเมลและรหัสผ่าน';return render()}
  auBusy=true;auMsg='กำลังเข้าสู่ระบบ…';render();
- try{const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+BD.key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,password:pw,returnSecureToken:true})});const j=await r.json();
+ try{const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+FB.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,password:pw,returnSecureToken:true})});const j=await r.json();
   if(!r.ok){const c=((j.error&&j.error.message)||String(r.status)).split(' ')[0];auMsg='เข้าสู่ระบบไม่ได้: '+({INVALID_LOGIN_CREDENTIALS:'อีเมลหรือรหัสผ่านไม่ถูก',EMAIL_NOT_FOUND:'ไม่พบอีเมลนี้',INVALID_PASSWORD:'รหัสผ่านไม่ถูก',USER_DISABLED:'บัญชีถูกปิด',TOO_MANY_ATTEMPTS_TRY_LATER:'ลองบ่อยเกินไป รอสักครู่',OPERATION_NOT_ALLOWED:'ยังไม่ได้เปิด Email/Password ใน Firebase Authentication'}[c]||c)}
-  else{AU={email:j.email,uid:j.localId,tok:j.idToken,rt:j.refreshToken,exp:Date.now()+(+j.expiresIn||3600)*1000};auSave();auMsg='';if(R&&!R.viewer){pushRemote();bkSched()}if(view==='live')pushL()}}
+  else{AU={p:FB.projectId,email:j.email,uid:j.localId,tok:j.idToken,rt:j.refreshToken,exp:Date.now()+(+j.expiresIn||3600)*1000};auSave();auMsg='';if(R&&!R.viewer){pushRemote();bkSched()}if(view==='live')pushL()}}
  catch(e){auMsg='เชื่อมต่อไม่ได้ (เช็กเน็ต)'}auBusy=false;render()}
 function auSignOut(){AU=null;auSave();auMsg='ออกจากระบบแล้ว';render()}
 setInterval(()=>{if(AU&&AU.rt&&!(AU.exp>Date.now()+5*60000))auRefresh()},60000);
@@ -1469,7 +1472,7 @@ function lockCard(){const uid=AU&&AU.uid;
  return `<section class="card"><div class="row"><h3 style="margin-right:auto">🔒 ล็อกระบบ (กันคนอื่นแก้คะแนน/จอไลฟ์)</h3>${auOk()?`<span class="pill s-free">เข้าสู่ระบบแล้ว</span>`:`<span class="pill s-play">ยังไม่เข้าสู่ระบบ</span>`}</div>
  ${auOk()?`<div class="row"><span style="flex:1">👤 ${esc(AU.email)}</span><button onclick="auSignOut()">ออกจากระบบ</button></div><label class="lbl" for="auUid">UID ของบัญชีนี้</label><div class="row"><input id="auUid" readonly value="${esc(uid)}" style="flex:1" onclick="this.select()"><button id="auUid-b" onclick="copyLink('auUid')">คัดลอก</button></div>`:auForm()}
  <details><summary><b>วิธีตั้งครั้งแรก (ทำครั้งเดียว ~5 นาที)</b></summary><ol class="steps">
- <li>Firebase Console › <b>Authentication</b> › Sign-in method › เปิด <b>Email/Password</b> แล้วแท็บ Users › Add user สร้างบัญชีแอดมิน (คนคุมเกม/คุมไลฟ์ใช้บัญชีเดียวกันได้)</li>
+ <li>Firebase Console (โปรเจกต์ <b>game-f57a0</b>) › <b>Authentication</b> › Sign-in method › เปิด <b>Email/Password</b> แล้วแท็บ Users › Add user สร้างบัญชีแอดมิน (คนคุมเกม/คุมไลฟ์ใช้บัญชีเดียวกันได้)</li>
  <li>Authentication › Settings › User actions › <b>ปิด Enable create (sign-up)</b> กันคนนอกสมัครเอง</li>
  <li>เข้าสู่ระบบที่การ์ดนี้ แล้วคัดลอก <b>UID</b></li>
  <li>Realtime Database › Data › กด ＋ ที่ราก เพิ่ม <code>admins</code> › <code>${esc(uid||'UID ที่คัดลอก')}</code> = <code>true</code> (บูลีน ไม่ใช่ข้อความ)</li>

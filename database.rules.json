@@ -1,0 +1,33 @@
+{
+  "rules": {
+    "admins": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
+    },
+    "rooms": {
+      "$r": {
+        ".read": true,
+        ".write": "auth != null && root.child('admins/' + auth.uid).val() === true"
+      }
+    },
+    "packs": {
+      ".read": "auth != null && root.child('admins/' + auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins/' + auth.uid).val() === true"
+    },
+    "backups": {
+      ".read": "auth != null && root.child('admins/' + auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins/' + auth.uid).val() === true"
+    },
+    "presence": {
+      "$r": {
+        ".read": true,
+        "$id": {
+          ".write": true,
+          ".validate": "!newData.exists() || (newData.child('t').isNumber() && newData.child('v').isString())"
+        }
+      }
+    }
+  }
+}

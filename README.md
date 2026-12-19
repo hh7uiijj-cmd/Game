@@ -32,10 +32,22 @@ Browser Source · Width 1920 · Height 1080 · **ปิด** “Shutdown source 
 
 Rules ฉบับเต็มคัดลอกได้จากการ์ด **🔒 ล็อกระบบ** ในแท็บเชื่อมต่อ (ใส่ UID ให้อัตโนมัติ)
 
-## Deploy
-โฟลเดอร์นี้ไม่มี `firebase.json` เพื่อไม่ให้ทับเว็บบอร์ดคะแนนเดิมที่ root ของ ft20-89c5b.web.app
-คัดลอก `public/quiz/index.html` ไปไว้ในโปรเจกต์ hosting เดิม (`public/quiz/index.html`) แล้วรัน
+## Firebase project: `game-f57a0`
+เว็บ: https://game-f57a0.web.app/quiz/ (หลัง deploy ครั้งแรก)
 
+### ตั้งค่าครั้งแรก
+1. Firebase Console › **Build › Realtime Database** › Create database (แนะนำ Singapore `asia-southeast1`) › คัดลอก URL ไว้ใช้ตอนเชื่อมห้อง
+2. **Authentication** › Sign-in method › เปิด Email/Password › Users › Add user (บัญชีแอดมิน)
+3. Authentication › Settings › User actions › ปิด **Enable create (sign-up)**
+4. เปิดเว็บ › แท็บเชื่อมต่อ › เชื่อมห้อง › เข้าสู่ระบบ › คัดลอก UID
+5. Realtime Database › Data › เพิ่ม `admins/<UID>` = `true`
+
+### Deploy (เว็บ + Rules ในคำสั่งเดียว)
 ```
-firebase deploy --only hosting
+npm i -g firebase-tools   # ครั้งแรก
+firebase login            # ครั้งแรก
+git pull
+firebase deploy
 ```
+`database.rules.json` ในโฟลเดอร์นี้คือ Rules ที่ล็อกระบบ จะถูกตั้งให้อัตโนมัติตอน deploy
+ถ้ายังไม่ได้ทำขั้นที่ 5 ให้ deploy เฉพาะเว็บก่อนด้วย `firebase deploy --only hosting` ไม่งั้นจะเขียนข้อมูลไม่ได้
