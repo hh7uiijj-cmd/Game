@@ -422,7 +422,19 @@ svg.svi.m1{color:#f5c542}svg.svi.m2{color:#cfd4dc}svg.svi.m3{color:#d38b4a}
 .lvsec h3{font-size:20px}.lvsec h3 small{font-size:14px!important}
 #trBox .trq button{padding:8px 14px!important;font-size:15px!important}#trBox .trlab{font-size:14px!important}
 .take{width:220px!important;height:84px!important}
-.lvt small{padding-right:22px}.lvt .kn{position:absolute;right:6px;bottom:6px;font:700 11px 'Kanit',sans-serif;color:#777;border:1px solid #333;padding:0 5px;line-height:16px}
+.lvt small{padding-right:22px}.lvopts{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.chip{font-size:13px!important;padding:5px 10px!important;display:inline-flex;align-items:center;gap:6px}.chip .svi{width:15px;height:15px}.chip.on{background:#fff!important;color:#000!important;border-color:#fff!important}
+.lvgrid:not([data-lock="1"])>.lvt{cursor:grab}body.dragging,body.dragging *{user-select:none!important;cursor:grabbing!important}
+.dgph{opacity:.22!important;outline:2px dashed #e1121e;outline-offset:-2px}.dggh{position:fixed!important;z-index:9999;pointer-events:none;opacity:.95;box-shadow:0 14px 34px rgba(0,0,0,.7);margin:0!important;rotate:1.5deg}
+.lvt.nf{border-style:dashed!important}.lvt.nf small{color:#f5b301}.lvt.nf.bad small{color:#ff5a63}
+[data-drop].dov{outline:2px dashed #e1121e;outline-offset:4px;background:rgba(225,18,30,.07)}
+.grip{cursor:grab;touch-action:none;color:#777;display:inline-flex;padding:6px 2px;flex:none}.grip:hover{color:#fff}.grip .svi{width:18px;height:18px}
+.pkn{min-width:16px;font:700 12px 'Kanit',sans-serif;color:#888;text-align:center;flex:none}
+.prow{flex-wrap:nowrap!important;align-items:center!important}.pnm{flex:1;display:flex;flex-direction:column;min-width:0;line-height:1.25}.pnm small{font-weight:400;color:#888;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{font-size:12px;padding:2px 8px;border:1px solid #333;white-space:nowrap;flex:none}.st.ok{color:#22c55e;border-color:rgba(34,197,94,.45)}.st.miss{color:#f5b301;border-color:rgba(245,179,1,.5)}.st.bad{color:#fff;background:#e1121e;border-color:#e1121e}.st.up,.st.chk,.st.sys{color:#999}
+.lvrow.sys{background:rgba(255,255,255,.02)}.ib{padding:6px 8px!important;flex:none}.ib .svi{width:16px;height:16px}
+.prepbar .psum{font-size:15px;margin-bottom:8px}.prepbar .psum .w{color:#f5b301}.prepbar .psum .b{color:#ff5a63}.prepbar.ok{border-left:4px solid #22c55e}.prepbar.warn{border-left:4px solid #f5b301}.prepbar.bad{border-left:4px solid #e1121e}
+.phint{font-size:12px;color:#888;flex:1;min-width:240px}.phint .svi{width:13px;height:13px;vertical-align:-2px}.dropz{border:1px dashed #333;padding:22px;text-align:center}
+.lvt .kn{position:absolute;right:6px;bottom:6px;font:700 11px 'Kanit',sans-serif;color:#777;border:1px solid #333;padding:0 5px;line-height:16px}
 .lvt.pv .kn,.lvt.pg .kn{color:#fff;border-color:#fff}
 .lvguide{border-top-color:#fff!important}.gsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0;padding:0;list-style:none;counter-reset:g}
 .gsteps li{counter-increment:g;display:flex;flex-direction:column;gap:2px;padding:10px 12px 10px 46px;position:relative;background:#111;border:1px solid #262626}
@@ -1393,7 +1405,7 @@ pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" c
 empty:'<rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="3 3"/>',news:'<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V11h4"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/>',
 oct:'<path d="M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9z"/><path d="m15 9-6 6M9 9l6 6"/>',user:'<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
 hour:'<path d="M5 22h14M5 2h14M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2"/>',
-alert:'<path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3z"/><path d="M12 9v4M12 17h.01"/>',check:'<path d="M20 6 9 17l-5-5"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>'};
+alert:'<path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3z"/><path d="M12 9v4M12 17h.01"/>',check:'<path d="M20 6 9 17l-5-5"/>',grip:'<circle cx="9" cy="5" r="1.5" fill="currentColor"/><circle cx="15" cy="5" r="1.5" fill="currentColor"/><circle cx="9" cy="12" r="1.5" fill="currentColor"/><circle cx="15" cy="12" r="1.5" fill="currentColor"/><circle cx="9" cy="19" r="1.5" fill="currentColor"/><circle cx="15" cy="19" r="1.5" fill="currentColor"/>',copy:'<rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/>',upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',skip:'<path d="M5 4v16l10-8zM19 5v14"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>'};
 const EMI={'🔒':'lock','🔓':'unlock','⭐':'star','⏱':'timer','🖼':'image','🎞':'film','⚡':'zap','🏆':'trophy','🎲':'grid','▶':'play','⏸':'pause','⏹':'stop','🎮':'game','🔊':'vol','📺':'monitor','🗑':'trash','🎯':'target','✏':'pencil','🏷':'tag','⚙':'gear','🎛':'sliders','⬇':'down','✅':'checkbox','☑':'checkbox','🧩':'puzzle','⚔':'swords','🚫':'ban','👥':'users','❓':'help','🏁':'flag','🎨':'palette','📋':'clip','📦':'box','☁':'cloud','💬':'msg','🔘':'radio','⚖':'scale','💡':'bulb','📉':'tdown','💾':'save','🛒':'cart','📥':'inbox','🥇':'medal m1','🥈':'medal m2','🥉':'medal m3','📜':'list','📝':'file','🔗':'link','📍':'pin','🎬':'clap','⬛':'empty','📰':'news','⛔':'oct','👤':'user','⏳':'hour','⚠':'alert','✔':'check','✓':'check','✘':'x','✕':'x'};
 const EMRE=new RegExp('(?:⬛🟥|🕵️?|🔴)\\s?|('+Object.keys(EMI).join('|')+')\\uFE0F?','gu'),EMT=new RegExp('[\\u2600-\\u27BF\\u2B00-\\u2BFF\\u23E9-\\u23FA\\u25B6]|[\\uD83C-\\uD83E][\\uDC00-\\uDFFF]');
 const svi=n=>{const[k,c]=n.split(' ');return `<svg class="svi${c?' '+c:''}" viewBox="0 0 24 24" aria-hidden="true">${ICP[k]||''}</svg>`};
@@ -1438,7 +1450,7 @@ function gfxRead(f,cb){if(!f)return;if(!/^image\//.test(f.type)){toast('ใส�
 function gfxUpload(iid,inp){const f=inp.files[0];gfxRead(f,d=>{const id='g'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);A[id]=d;
  if(R){toast('กำลังอัปโหลดรูป…');fetch(aqs(R.db.replace(/\/+$/,'')+'/rooms/'+encodeURIComponent(R.room+'-gfx')+'/'+id+'.json'),{method:'PUT',body:JSON.stringify({d,n:f.name})}).then(r=>toast(r.ok?'✓ อัปโหลดรูปแล้ว':'อัปโหลดไม่ได้ ('+r.status+')')).catch(()=>toast('อัปโหลดไม่ได้ — เช็กเน็ต'))}
  else{try{localStorage.setItem('quiz-gfx:'+id,d)}catch(e){toast('รูปใหญ่เกินเก็บในเครื่อง — เชื่อมห้องก่อน หรือใช้ลิงก์ไฟล์')}}
- const old=(itemOf(iid)||{}).src;commitL(()=>{itemOf(iid).src='a:'+id},'ใส่รูปแล้ว');if(old)dropAsset(old)})}
+ const old=(itemOf(iid)||{}).src;if(!itemOf(iid))return;commitL(()=>{itemOf(iid).src='a:'+id},'ใส่รูปแล้ว');if(old&&!srcShared(old,iid))dropAsset(old)})}
 function dropAsset(s){if(!s||!s.startsWith('a:'))return;const id=s.slice(2);delete A[id];try{localStorage.removeItem('quiz-gfx:'+id)}catch(e){}
  if(R)fetch(aqs(R.db.replace(/\/+$/,'')+'/rooms/'+encodeURIComponent(R.room+'-gfx')+'/'+id+'.json'),{method:'DELETE'}).catch(()=>{})}
 // ---- การสั่งงาน ----
@@ -1449,7 +1461,8 @@ function lvTk(){commitL(()=>{L.pvw.tk=L.pvw.tk!=null?null:(L.tkText||'')})}
 const sameStack=(a,b)=>['src','lt','logo','tk'].every(k=>(a[k]??null)===(b[k]??null));
 function take(){if(sameStack(L.pvw,L.pgm))return;commitL(()=>{const prev=L.pgm,n={...L.pvw};const it=itemOf(n.src);
  n.cdEnd=it&&it.k==='break'&&+it.min>0?(prev.src===n.src&&prev.cdEnd?prev.cdEnd:Date.now()+(+it.min)*60000):null;
- n.vt=it&&it.k==='video'?(prev.src===n.src&&prev.vt?prev.vt:Date.now()):null;n.tr=prev.src===n.src?{t:'cut',ms:0}:{...(L.tr||{t:'fade',ms:500})};L.pgm=n},'TAKE ขึ้นจอแล้ว')}
+ n.vt=it&&it.k==='video'?(prev.src===n.src&&prev.vt?prev.vt:Date.now()):null;n.tr=prev.src===n.src?{t:'cut',ms:0}:{...(L.tr||{t:'fade',ms:500})};L.pgm=n;
+ if(L.autoNext){const ids=baseList().map(x=>x.id),i=ids.indexOf(n.src);if(i>=0&&i+1<ids.length)L.pvw={...n,src:ids[i+1]}}},'TAKE ขึ้นจอแล้ว')}
 function lvRestart(){commitL(()=>{L.pgm={...L.pgm,vt:Date.now(),tr:{t:'cut',ms:0}}},'เล่นวิดีโอใหม่')}
 function lvTr(v){commitL(()=>{const[t,id]=v.split(':');L.tr={...(L.tr||{}),t,id:id||null,ms:(L.tr&&L.tr.ms)||500}})}
 function lvTrMs(v){commitL(()=>{L.tr={...(L.tr||{t:'fade'}),ms:+v}})}
@@ -1457,11 +1470,66 @@ function auPlay(id){commitL(()=>{L.au=L.au||{};if(L.au[id])delete L.au[id];else 
 function auStopAll(){commitL(()=>{L.au={}},'หยุดเสียงทั้งหมดแล้ว')}
 function lvPanic(){commitL(()=>{L.pgm={...L.pgm,lt:null,logo:null,tk:null};L.pvw={...L.pvw,lt:null,logo:null,tk:null}},'เอากราฟิกซ้อนลงทั้งหมดแล้ว')}
 function lvAddMin(m){commitL(()=>{L.pgm.cdEnd=Math.max(Date.now(),L.pgm.cdEnd||Date.now())+m*60000})}
-function lvNew(k){const id='i'+Date.now().toString(36);commitL(()=>{L.items.push({id,k,name:{video:'วิดีโอ',audio:'เสียง',slide:'สไลด์',break:'จอพัก',lt:'แถบชื่อ',logo:'โลโก้'}[k]+' '+(L.items.filter(x=>x.k===k).length+1),src:'',t1:k==='break'?'เริ่มเร็วๆ นี้':'',t2:'',min:k==='break'?5:0,pos:'tr',size:12,tx:6,ty:74,sty:'block',vol:100,loop:false,mute:false,fit:'contain',cut:0.5})});lvEdit=id;render()}
+function lvBlank(k,id){return {id,k,name:{video:'วิดีโอ',audio:'เสียง',slide:'สไลด์',break:'จอพัก',lt:'แถบชื่อ',logo:'โลโก้'}[k]+' '+(L.items.filter(x=>x.k===k).length+1),src:'',t1:k==='break'?'เริ่มเร็วๆ นี้':'',t2:'',min:k==='break'?5:0,pos:'tr',size:12,tx:6,ty:74,sty:'block',vol:100,loop:false,mute:false,fit:'contain',cut:0.5}}
+function lvNew(k){const id='i'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);commitL(()=>{L.items.push(lvBlank(k,id))});lvEdit=id;render()}
 function lvSet(id,k,v){const it=itemOf(id);if(!it)return;it[k]=['min','size','tx','ty','vol','cut'].includes(k)?+v:v;saveL()}
 function lvDel(id){if(lvArm!==id){lvArm=id;render();setTimeout(()=>{if(lvArm===id){lvArm='';render()}},3000);return}
- const it=itemOf(id);commitL(()=>{L.items=L.items.filter(x=>x!==it);['pgm','pvw'].forEach(b=>['src','lt','logo'].forEach(k=>{if(L[b][k]===id)L[b][k]=k==='src'?'none':null}));if(L.au)delete L.au[id];if(L.tr&&L.tr.id===id)L.tr={t:'fade',ms:500}},'ลบกราฟิกแล้ว');dropAsset(it&&it.src);lvArm=''}
-function lvMove(id,d){const i=L.items.findIndex(x=>x.id===id),j=i+d;if(j<0||j>=L.items.length)return;commitL(()=>{const a=L.items;[a[i],a[j]]=[a[j],a[i]]})}
+ const it=itemOf(id);commitL(()=>{L.items=L.items.filter(x=>x!==it);['pgm','pvw'].forEach(b=>['src','lt','logo'].forEach(k=>{if(L[b][k]===id)L[b][k]=k==='src'?'none':null}));if(L.au)delete L.au[id];if(L.tr&&L.tr.id===id)L.tr={t:'fade',ms:500}},'ลบแล้ว');if(it&&!srcShared(it.src,it.id))dropAsset(it.src);lvArm=''}
+// ---- ลำดับการ์ด (ลากสลับตำแหน่ง) · กลุ่ม base=จอหลัก ov=กราฟิกซ้อน au=เสียง ----
+const GRP=k=>k==='lt'||k==='logo'?'ov':k==='audio'?'au':'base';
+function ordBy(g,arr){const o=(L.ord&&L.ord[g])||[],ix=id=>{const i=o.indexOf(id);return i<0?1e6:i};return arr.map((x,i)=>[x,i]).sort((a,b)=>ix(a[0].id)-ix(b[0].id)||a[1]-b[1]).map(a=>a[0])}
+function baseList(){return ordBy('base',[...BASES.map(([id,ic,n,s])=>({id,ic,n,s,sys:1})),...L.items.filter(x=>GRP(x.k)==='base').map(x=>({id:x.id,it:x}))])}
+function grpList(g){return g==='base'?baseList():ordBy(g,L.items.filter(x=>GRP(x.k)===g).map(x=>({id:x.id,it:x})))}
+function lvOrdSet(g,ids){commitL(()=>{L.ord={...(L.ord||{}),[g]:ids}},'ย้ายตำแหน่งแล้ว')}
+function lvNudge(g,id,d){const ids=grpList(g).map(x=>x.id),i=ids.indexOf(id),j=i+d;if(i<0||j<0||j>=ids.length)return;[ids[i],ids[j]]=[ids[j],ids[i]];lvOrdSet(g,ids)}
+function lvMove(id,d){const it=itemOf(id);if(it)lvNudge(GRP(it.k),id,d)}
+function srcShared(s,id){return !!s&&L.items.some(x=>x.id!==id&&x.src===s)}
+function lvDup(id){const it=itemOf(id);if(!it)return;const n={...JSON.parse(JSON.stringify(it)),id:'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:it.name+' (สำเนา)'},g=GRP(it.k),ids=grpList(g).map(x=>x.id);ids.splice(ids.indexOf(id)+1,0,n.id);commitL(()=>{L.items.push(n);L.ord={...(L.ord||{}),[g]:ids}},'ทำสำเนาแล้ว')}
+function lvAutoT(){commitL(()=>{L.autoNext=!L.autoNext},L.autoNext?'ปิดเลื่อนคิวอัตโนมัติ':'เปิดเลื่อนคิวอัตโนมัติ — หลัง TAKE จะเลือกจอถัดไปให้')}
+// ลากไฟล์จากเครื่อง / เลือกหลายไฟล์ → สร้างช่องและอัปโหลดให้เลย
+function lvAddFiles(files,g){let n=0;[...files].forEach((f,i)=>{const t=f.type||'',k=/^video\//.test(t)?'video':/^audio\//.test(t)?'audio':/^image\//.test(t)?(g==='ov'?'logo':'slide'):'';
+ if(!k){toast('ข้าม '+f.name+' — ไม่ใช่ไฟล์ภาพ วิดีโอ หรือเสียง');return}
+ const id='i'+Date.now().toString(36)+i,it=lvBlank(k,id);it.name=f.name.replace(/\.[^.]+$/,'').slice(0,40);commitL(()=>{L.items.push(it)});n++;
+ if(k==='video'||k==='audio')stUpload(id,{files:[f]});else gfxUpload(id,{files:[f]})});if(n>1)toast('เพิ่ม '+n+' ไฟล์ — กำลังอัปโหลด')}
+// สถานะความพร้อมของแต่ละสื่อ (เช็กก่อนไลฟ์)
+var BAD={},PROBED={};
+function itState(it){if(upPct[it.id]!=null)return['up','อัปโหลด '+upPct[it.id]+'%'];
+ if(!it.src)return it.k==='break'||(it.k==='lt'&&(it.t1||it.t2))?['ok','พร้อม']:['miss',it.k==='lt'?'ยังไม่มีข้อความ':'ยังไม่มีไฟล์'];
+ if(BAD[it.id]===it.src)return['bad','เปิดไฟล์ไม่ได้'];if(it.src.startsWith('a:')&&!A[it.src.slice(2)])return['chk','กำลังโหลด…'];return['ok','พร้อม']}
+function probe(it,force){const u=srcUrl(it.src);if(!u)return;const key=it.id+'|'+it.src;if(PROBED[key]&&!force)return;PROBED[key]=1;const src=it.src;
+ const bad=()=>{BAD[it.id]=src;render()},ok=()=>{if(BAD[it.id]){delete BAD[it.id];render()}};
+ if(/^(video|audio)$/.test(it.k)){const m=document.createElement(it.k==='audio'?'audio':'video');m.preload='metadata';m.muted=true;m.onerror=bad;
+  m.onloadedmetadata=()=>{ok();if(isFinite(m.duration)){const d=Math.round(m.duration*10)/10;if(d!==it.dur){it.dur=d;saveL()}}};m.src=u}
+ else{const im=new Image();im.onload=ok;im.onerror=bad;im.src=u}}
+function probeAll(f){L.items.forEach(it=>probe(it,f));if(f)toast('กำลังตรวจไฟล์ทั้งหมด…')}
+// ---- ลากการ์ดสลับตำแหน่ง (เมาส์: กดค้างแล้วลาก · จอสัมผัส: แตะค้างครู่หนึ่งแล้วลาก หรือจับที่ไอคอนจุด) ----
+var DG=null,DGend=0,lvLock=(()=>{try{return localStorage.getItem('quiz-lvlock')==='1'}catch(e){return false}})();
+function lvLockT(){lvLock=!lvLock;try{localStorage.setItem('quiz-lvlock',lvLock?'1':'0')}catch(e){}toast(lvLock?'ล็อกตำแหน่งการ์ดแล้ว — ลากไม่ได้จนกว่าจะปลดล็อก':'ปลดล็อก — ลากการ์ดสลับตำแหน่งได้');render()}
+function dgStart(){const r=DG.t.getBoundingClientRect(),gh=DG.t.cloneNode(true);gh.classList.add('dggh');gh.classList.remove('dgph');Object.assign(gh.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+ document.body.appendChild(gh);DG.gh=gh;DG.on=true;DG.t.classList.add('dgph');document.body.classList.add('dragging')}
+function dgEnd(ok){if(!DG)return;clearTimeout(DG.tm);const d=DG;DG=null;if(!d.on)return;d.gh.remove();d.t.classList.remove('dgph');document.body.classList.remove('dragging');DGend=Date.now();
+ if(ok){const g=d.g.dataset.g,ids=[...d.g.children].map(x=>x.dataset.id).filter(Boolean),cur=grpList(g).map(x=>x.id);if(ids.length===cur.length&&ids.join()!==cur.join()){lvOrdSet(g,ids);return}}render()}
+document.addEventListener('pointerdown',e=>{if(e.button||view!=='live'||DG)return;const t=e.target.closest&&e.target.closest('[data-g]>[data-id]');if(!t)return;
+ const g=t.parentElement,hd=g.dataset.handle==='1',grip=!!e.target.closest('.grip');if(hd&&!grip||!hd&&lvLock||e.target.closest('input,select,textarea,label'))return;
+ DG={t,g,x:e.clientX,y:e.clientY,on:false,pid:e.pointerId,lp:e.pointerType!=='mouse'&&!grip};
+ if(DG.lp)DG.tm=setTimeout(()=>{if(DG&&!DG.on&&DG.t.isConnected){dgStart();try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}}},380)});
+document.addEventListener('pointermove',e=>{if(!DG||e.pointerId!==DG.pid)return;const dx=e.clientX-DG.x,dy=e.clientY-DG.y;
+ if(!DG.on){if(!DG.t.isConnected){DG=null;return}if(DG.lp){if(Math.hypot(dx,dy)>10){clearTimeout(DG.tm);DG=null}return}if(Math.hypot(dx,dy)<6)return;dgStart()}
+ e.preventDefault();DG.gh.style.transform=`translate(${dx}px,${dy}px)`;
+ const el=document.elementFromPoint(e.clientX,e.clientY),o=el&&el.closest&&el.closest('[data-id]');
+ if(o&&o!==DG.t&&o.parentElement===DG.g){const k=[...DG.g.children],a=k.indexOf(DG.t),b=k.indexOf(o);DG.g.insertBefore(DG.t,a<b?o.nextSibling:o)}
+ if(e.clientY<60&&e.movementY<0)scrollBy(0,-14);else if(e.clientY>innerHeight-60&&e.movementY>0)scrollBy(0,14)},{passive:false});
+document.addEventListener('pointerup',e=>{if(DG&&e.pointerId===DG.pid)dgEnd(1)});
+document.addEventListener('pointercancel',e=>{if(DG&&e.pointerId===DG.pid)dgEnd(0)});
+document.addEventListener('click',e=>{if(Date.now()-DGend<350){e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener('touchmove',e=>{if(DG&&DG.on)e.preventDefault()},{passive:false});
+document.addEventListener('contextmenu',e=>{if(DG)e.preventDefault()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&DG&&DG.on){e.preventDefault();e.stopImmediatePropagation();dgEnd(0)}},true);
+// วางไฟล์จากคอม (กันเบราว์เซอร์เปิดไฟล์ทับหน้าคุมไลฟ์ด้วย)
+const hasF=e=>e.dataTransfer&&[...(e.dataTransfer.types||[])].includes('Files');
+document.addEventListener('dragover',e=>{if(view!=='live'||!hasF(e))return;e.preventDefault();const z=e.target.closest&&e.target.closest('[data-drop]');document.querySelectorAll('.dov').forEach(x=>x!==z&&x.classList.remove('dov'));z&&z.classList.add('dov')});
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.querySelectorAll('.dov').forEach(x=>x.classList.remove('dov'))});
+document.addEventListener('drop',e=>{if(view!=='live'||!hasF(e))return;e.preventDefault();const z=e.target.closest&&e.target.closest('[data-drop]');document.querySelectorAll('.dov').forEach(x=>x.classList.remove('dov'));if(e.dataTransfer.files.length)lvAddFiles(e.dataTransfer.files,z?z.dataset.drop:'base')});
 // ---- จอ PROGRAM (สิ่งที่ OBS เห็น) ----
 let PG={src:null,html:'',force:0};
 function baseHtml(st){const s=st.src||'none';
@@ -1541,8 +1609,7 @@ function stUpload(iid,inp){const f=inp.files[0];inp.value='';if(!f)return;const 
    commitL(()=>{it.src=u;it.fn=f.name;it.mb=+(f.size/1048576).toFixed(1)},'✓ อัปโหลดแล้ว');medProbe(it);toast('✓ อัปโหลด '+f.name+' แล้ว')}
   else toast(x.status===401||x.status===403?'อัปโหลดไม่ได้ — Rules ของ Storage ไม่อนุญาต':x.status===404||x.status===400?'อัปโหลดไม่ได้ — ยังไม่ได้เปิด Firebase Storage (ใช้โฟลเดอร์ media แทนได้)':'อัปโหลดไม่ได้ ('+x.status+')');render()};
  x.onerror=()=>{delete upPct[iid];toast('อัปโหลดไม่ได้ — เช็กเน็ต หรือยังไม่ได้เปิด Storage');render()};upPct[iid]=0;x.send(f);render()}
-function medProbe(it){const u=srcUrl(it.src);if(!u||!/^(video|audio)$/.test(it.k))return;const m=document.createElement(it.k==='audio'?'audio':'video');m.preload='metadata';m.muted=true;
- m.onloadedmetadata=()=>{if(isFinite(m.duration)){it.dur=Math.round(m.duration*10)/10;saveL()}};m.src=u}
+function medProbe(it){if(it)probe(it,1)}
 // ไฟล์ในโฟลเดอร์ public/media ของเว็บ (สร้างรายการอัตโนมัติตอน firebase deploy)
 var MF=null;function mfLoad(){MF=MF||[];fetch('/media/index.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(v=>{MF=Array.isArray(v)?v:[];render()}).catch(()=>{MF=[];render()})}
 const TRS=[['cut','ตัดทันที'],['fade','จาง'],['dip','จางผ่านโปร่งใส'],['slide','สไลด์ซ้าย'],['up','สไลด์ขึ้น'],['wipe','ปาด'],['bar','ปาดแถบแดง'],['zoom','ซูม'],['blur','เบลอ']];
@@ -1560,9 +1627,9 @@ window.addEventListener('resize',fitMons);
 // ---- หน้าคุมไลฟ์ ----
 function lvGameLine(){const c=S.cur,g=c&&G(c.gid),q=c&&curQ();if(!c)return `🎮 เกม: ${S.show&&G(S.show)?esc(G(S.show).name)+' · หน้ากระดาน':'ยังไม่ขึ้นคำถาม'}`;
  const ph={shown:'ขึ้นคำถาม',answering:'กำลังตอบ',steal:'เปิดแย่ง',result:'แสดงผล'}[c.phase]||c.phase;return `🎮 เกม: ${esc(g?g.name:'')} · ข้อ ${esc(q?.tileLabel||'')} · ${ph}`}
-function lvTile(kind,id,ico,name,sub,thumb,kn){const inPv=kind==='base'?L.pvw.src===id:L.pvw[kind]===id,inPg=kind==='base'?L.pgm.src===id:L.pgm[kind]===id;
+function lvTile(kind,id,ico,name,sub,thumb,kn,st){const inPv=kind==='base'?L.pvw.src===id:L.pvw[kind]===id,inPg=kind==='base'?L.pgm.src===id:L.pgm[kind]===id;
  const fn=kind==='base'?`lvBase('${id}')`:`lvOv('${kind}','${id}')`;
- return `<button class="lvt ${inPv?'pv':''} ${inPg?'pg':''}" onclick="${fn}" title="${esc(sub||name)}">${thumb?`<span class="th" style="background-image:url('${esc(thumb)}')"></span>`:`<span class="ic">${ico}</span>`}<b>${esc(name)}</b>${sub?`<small>${esc(sub)}</small>`:''}${kn?`<span class="kn">${kn}</span>`:''}<span class="tl">${inPg?'<i class="tpg">ON AIR</i>':''}${inPv?'<i class="tpv">ถัดไป</i>':''}</span></button>`}
+ return `<button class="lvt ${inPv?'pv':''} ${inPg?'pg':''} ${st==='miss'?'nf':st==='bad'?'nf bad':''}" data-id="${esc(id)}" onclick="${fn}" title="${esc(sub||name)}">${thumb?`<span class="th" style="background-image:url('${esc(thumb)}')"></span>`:`<span class="ic">${ico}</span>`}<b>${esc(name)}</b>${sub?`<small>${esc(sub)}</small>`:''}${kn?`<span class="kn">${kn}</span>`:''}<span class="tl">${inPg?'<i class="tpg">ON AIR</i>':''}${inPv?'<i class="tpv">ถัดไป</i>':''}</span></button>`}
 function lvEditor(it){const on=['src','lt','logo'].some(k=>L.pgm[k]===it.id)||!!(L.au&&L.au[it.id]);const u=srcUrl(it.src),isM=it.k==='video'||it.k==='audio';
  const num=(k,lab,min,max)=>`<label class="numf"><span>${lab}</span><input type="number" min="${min}" max="${max}" value="${it[k]}" onchange="lvSet('${it.id}','${k}',this.value)"></label>`;
  return `<div class="lved">${on?'<div class="warnline">● กราฟิกนี้ออนแอร์อยู่ — แก้แล้วจะเปลี่ยนบนไลฟ์ทันที</div>':''}
@@ -1573,7 +1640,7 @@ function lvEditor(it){const on=['src','lt','logo'].some(k=>L.pgm[k]===it.id)||!!
  <div class="row" style="align-items:center"><label class="ck"><input type="checkbox" ${it.loop?'checked':''} onchange="lvSet('${it.id}','loop',this.checked)"> วนซ้ำ</label>${it.k==='video'?`<label class="ck"><input type="checkbox" ${it.mute?'checked':''} onchange="lvSet('${it.id}','mute',this.checked)"> ปิดเสียงวิดีโอ</label><label class="numf" style="min-width:150px"><span>การวางภาพ</span><select onchange="lvSet('${it.id}','fit',this.value)"><option value="contain" ${it.fit!=='cover'?'selected':''}>พอดีจอ (เห็นครบ)</option><option value="cover" ${it.fit==='cover'?'selected':''}>เต็มจอ (ตัดขอบ)</option></select></label>`:''}<label class="numf" style="min-width:180px"><span>ระดับเสียง ${it.vol!=null?+it.vol:100}%</span><input type="range" min="0" max="100" step="5" value="${it.vol!=null?+it.vol:100}" onchange="lvSet('${it.id}','vol',this.value);render()"></label></div>
  ${it.k==='video'?`<details><summary>ใช้เป็นภาพเปลี่ยนฉาก (Stinger)</summary><div style="font-size:13px;color:var(--mute)">เลือก “🎞 Stinger: ${esc(it.name)}” ที่ช่องเอฟเฟกต์ใต้ปุ่ม TAKE · วิดีโอนี้จะเล่นทับจอ แล้วตัดเปลี่ยนจอตอนวินาทีที่กำหนด · ควรเป็น WebM/MOV ที่มีพื้นโปร่งใส</div><div class="row">${num('cut','ตัดเปลี่ยนจอที่วินาที',0,30)}</div></details>`:''}
  <div style="font-size:12px;color:var(--mute)">รองรับ MP4 (H.264) · WebM · MP3 · WAV · M4A — ใน OBS เสียงจะออกผ่าน Browser Source (ติ๊ก “Control audio via OBS” เพื่อปรับใน Audio Mixer)</div>`:`<div class="row" style="align-items:center">${u?`<img class="lvprev" src="${esc(u)}" alt="">`:''}<label class="upl sm">🖼 ${u?'เปลี่ยนรูป':'ใส่รูป'} (PNG โปร่งใสได้ · แนะนำ 1920×1080)<input type="file" accept="image/*" hidden onchange="gfxUpload('${it.id}',this)"></label></div>
- <label class="numf"><span>หรือใช้ลิงก์ไฟล์ (เช่น /media/lower1.png ในโฟลเดอร์ media ของเว็บ)</span><input value="${it.src&&!it.src.startsWith('a:')?esc(it.src):''}" placeholder="https://… หรือ /media/ชื่อไฟล์.png" onchange="const o=itemOf('${it.id}').src;lvSet('${it.id}','src',this.value.trim());dropAsset(o)"></label>`}
+ <label class="numf"><span>หรือใช้ลิงก์ไฟล์ (เช่น /media/lower1.png ในโฟลเดอร์ media ของเว็บ)</span><input value="${it.src&&!it.src.startsWith('a:')?esc(it.src):''}" placeholder="https://… หรือ /media/ชื่อไฟล์.png" onchange="const o=itemOf('${it.id}').src;lvSet('${it.id}','src',this.value.trim());srcShared(o,'${it.id}')||dropAsset(o)"></label>`}
  ${it.k==='lt'||it.k==='break'?`<div class="row"><label class="numf" style="flex:1"><span>${it.k==='lt'?'บรรทัด 1 (ชื่อ)':'หัวข้อ'}</span><input value="${esc(it.t1)}" onchange="lvSet('${it.id}','t1',this.value)"></label><label class="numf" style="flex:1"><span>${it.k==='lt'?'บรรทัด 2 (ตำแหน่ง/คำอธิบาย)':'ข้อความรอง'}</span><input value="${esc(it.t2)}" onchange="lvSet('${it.id}','t2',this.value)"></label></div><small style="color:var(--mute)">ถ้ารูปมีตัวหนังสืออยู่แล้ว เว้นว่างได้</small>`:''}
  ${it.k==='break'?`<div class="row">${num('min','นับถอยหลัง (นาที) · 0 = ไม่นับ',0,240)}</div>`:''}
  ${it.k==='lt'?`<div class="lbl">รูปแบบแถบชื่อ (ใช้เมื่อพิมพ์ข้อความ)</div><div class="ltpick">${LTS.map(([k,n])=>`<button class="${(it.sty||'block')===k?'on':''}" onclick="lvSet('${it.id}','sty','${k}');render()"><span class="pvw">${lt3Html({sty:k,t1:it.t1||'ชื่อ นามสกุล',t2:it.t2||'ตำแหน่ง หน้าที่'},6,16)}</span><b>${n}</b></button>`).join('')}</div>`:''}
@@ -1596,26 +1663,41 @@ function renderLive(){const root=$('v-live');if(!root)return;
  const ae=document.activeElement?.id,aSel=ae&&$(ae)&&'selectionStart' in $(ae)?$(ae).selectionStart:null;
  const by=k=>L.items.filter(x=>x.k===k);
  const sec=(t,h)=>`<section class="card lvsec"><h3>${t}</h3>${h}</section>`;
- const bl=[...BASES.map(([id,ic,n,s])=>[id,ic,n,s,null]),...by('video').map(it=>[it.id,'🎞',it.name,'วิดีโอ'+(it.dur?' · '+fmtDur(it.dur):'')+(it.loop?' · วน':'')+(it.src?'':' · ยังไม่มีไฟล์'),null]),...by('slide').concat(by('break')).map(it=>[it.id,it.k==='break'?'⏸':'🖼',it.name,it.k==='break'?(+it.min?`นับถอยหลัง ${it.min} นาที`:'จอพัก'):'สไลด์',srcUrl(it.src)])];
- LVKEYS=bl.slice(0,9).map(x=>x[0]);
- const baseTiles=bl.map(([id,ic,n,sb,th],i)=>lvTile('base',id,ic,n,sb,th,i<9?i+1:0)).join('');
- const ovT=by('lt').map(it=>lvTile('lt',it.id,'🏷',it.name,[it.t1,it.t2].filter(Boolean).join(' · ')||'แถบชื่อ',srcUrl(it.src))).join('')+by('logo').map(it=>lvTile('logo',it.id,'⭐',it.name,'โลโก้',srcUrl(it.src))).join('');
+ const tag=(st,t)=>st[0]==='ok'?t:t+' · '+st[1];
+ const bl=baseList();LVKEYS=bl.slice(0,9).map(x=>x.id);
+ const baseTiles=bl.map((x,i)=>{const kn=i<9?i+1:0;if(x.sys)return lvTile('base',x.id,x.ic,x.n,x.s,null,kn);const it=x.it,st=itState(it);
+  return lvTile('base',it.id,it.k==='video'?'🎞':it.k==='break'?'⏸':'🖼',it.name,tag(st,it.k==='video'?'วิดีโอ'+(it.dur?' · '+fmtDur(it.dur):'')+(it.loop?' · วน':''):it.k==='break'?(+it.min?`นับถอยหลัง ${it.min} นาที`:'จอพัก'):'สไลด์'),it.k==='video'?null:srcUrl(it.src),kn,st[0])}).join('');
+ const ovT=grpList('ov').map(({it})=>{const st=itState(it);return lvTile(it.k,it.id,it.k==='lt'?'🏷':'⭐',it.name,tag(st,it.k==='lt'?[it.t1,it.t2].filter(Boolean).join(' · ')||'แถบชื่อ':'โลโก้'),srcUrl(it.src),0,st[0])}).join('');
+ probeAll();
  const tkOnPv=L.pvw.tk!=null,tkOnPg=L.pgm.tk!=null;
  const pgIt=itemOf(L.pgm.src);
  const modeBar=`<div class="lvmode"><button class="${lvMode==='live'?'on':''}" onclick="setLvMode('live')">● ไลฟ์</button><button class="${lvMode==='prep'?'on':''}" onclick="setLvMode('prep')">เตรียมสื่อและลิงก์</button><div class="lvstatus"><span>${lvGameLine()}</span><span class="net-s">${R?(netState==='ok'?'<b style="color:var(--good)">● เชื่อมห้อง '+esc(R.room)+'</b>':'<b style="color:var(--bad)">● '+esc(netState||'กำลังเชื่อมต่อ…')+'</b>'):'<b style="color:var(--warn)">● ยังไม่เชื่อมห้อง</b>'}</span></div></div>`;
- $('lvBody').innerHTML=lvMode==='prep'?`${modeBar} ${sec('เพิ่ม / แก้สื่อและกราฟิก <small>วิดีโอ เสียง รูป แถบชื่อ โลโก้</small>',`<div class="row">${Object.entries(LK).map(([k,n])=>`<button onclick="lvNew('${k}')">＋ ${n}</button>`).join('')}</div>
-  <div class="lvlist">${L.items.map(it=>`<div class="lvrow ${lvEdit===it.id?'open':''}"><div class="row" style="align-items:center"><span class="lvk">${LK[it.k].split(' ')[0]}</span>${it.k==='video'||it.k==='audio'?`<span class="lvmini none">${it.src?(it.dur?fmtDur(it.dur):'มีไฟล์'):'ไม่มีไฟล์'}</span>`:srcUrl(it.src)?`<img class="lvmini" src="${esc(srcUrl(it.src))}" alt="">`:'<span class="lvmini none">ไม่มีรูป</span>'}<b style="flex:1">${esc(it.name)}</b><button onclick="lvEdit=lvEdit==='${it.id}'?'':'${it.id}';render()">${lvEdit===it.id?'ปิด':'✏️ แก้ไข'}</button></div>${lvEdit===it.id?lvEditor(it):''}</div>`).join('')||'<div class="empty">ยังไม่มีสื่อหรือกราฟิก — กดปุ่ม ＋ ด้านบนเพื่อเพิ่มช่อง แล้วใส่ไฟล์ทีหลังได้</div>'}</div>`)}
- ${sec('ลิงก์สำหรับ OBS / vMix / เครื่องอื่น',lvLinks())}`:`${modeBar}${lvGuide?`<section class="card lvguide"><div class="row"><h3 style="margin-right:auto">เริ่มใช้ใน 3 ขั้น</h3><button onclick="hideGuide()">ไม่ต้องแสดงอีก</button></div><ol class="gsteps"><li><b>เพิ่มสื่อ</b><span>โหมด <a href="#" onclick="setLvMode('prep');return false">เตรียมสื่อ</a> › เพิ่มวิดีโอ เสียง รูป แถบชื่อ</span></li><li><b>เลือกจอ</b><span>แตะการ์ด หรือกดเลข 1–9 → ขึ้นกรอบขาว PREVIEW</span></li><li><b>กด TAKE</b><span>หรือ Enter → ขึ้นกรอบแดง PROGRAM (ออนแอร์)</span></li></ol></section>`:''}<div class="lvcols"><div> ${sec('จอหลัก <small>แตะหรือกดเลข 1–9 → PREVIEW → TAKE</small>',`<div class="lvgrid">${baseTiles}</div>`)}
+ if(DG&&DG.on){fitMons();feedMons();return}
+ $('lvBody').innerHTML=lvMode==='prep'?`${modeBar}${prepTop()}<div class="lvcols"><div>${prepSec('base')}</div><div>${prepSec('ov')}${prepSec('au')}</div></div>
+ ${sec('ลิงก์สำหรับ OBS / vMix / เครื่องอื่น',lvLinks())}`:`${modeBar}${lvGuide?`<section class="card lvguide"><div class="row"><h3 style="margin-right:auto">เริ่มใช้ใน 3 ขั้น</h3><button onclick="hideGuide()">ไม่ต้องแสดงอีก</button></div><ol class="gsteps"><li><b>เพิ่มสื่อ</b><span>โหมด <a href="#" onclick="setLvMode('prep');return false">เตรียมสื่อ</a> › เพิ่มวิดีโอ เสียง รูป แถบชื่อ</span></li><li><b>เลือกจอ</b><span>แตะการ์ด หรือกดเลข 1–9 → ขึ้นกรอบขาว PREVIEW</span></li><li><b>กด TAKE</b><span>หรือ Enter → ขึ้นกรอบแดง PROGRAM (ออนแอร์)</span></li></ol></section>`:''}<div class="lvcols"><div> ${sec('จอหลัก <small>แตะหรือกดเลข 1–9 → PREVIEW → TAKE · ลากการ์ดเพื่อสลับตำแหน่ง</small>',`<div class="lvopts"><button class="chip ${lvLock?'on':''}" onclick="lvLockT()" title="กันเผลอลากการ์ดระหว่างไลฟ์">${svi(lvLock?'lock':'unlock')} ${lvLock?'ล็อกตำแหน่งอยู่':'ล็อกตำแหน่ง'}</button><button class="chip ${L.autoNext?'on':''}" onclick="lvAutoT()" title="หลังกด TAKE จะเลือกการ์ดถัดไปเข้า PREVIEW ให้ (เหมือนคิวรันโชว์)">${svi('skip')} เลื่อนคิวอัตโนมัติ${L.autoNext?' · เปิด':''}</button></div><div class="lvgrid" data-g="base" data-drop="base" data-lock="${lvLock?1:0}">${baseTiles}</div>`)}
  ${sec('ฉุกเฉิน',`<div class="row"><button class="no big" onclick="lvPanic()">⛔ เอากราฟิกซ้อนลงทั้งหมด (Esc)</button>${pgIt&&pgIt.k==='video'?`<button onclick="lvRestart()">⟲ เล่นวิดีโอใหม่ตั้งแต่ต้น</button>`:''}${pgIt&&pgIt.k==='break'&&L.pgm.cdEnd?`<button onclick="lvAddMin(1)">⏱ +1 นาที</button><button onclick="lvAddMin(-1)">−1 นาที</button>`:''}</div><div style="font-size:13px;color:var(--mute)">ปุ่มนี้ไม่ผ่าน PREVIEW · ใช้ตอนกราฟิกค้างหรือขึ้นผิด · คีย์ลัด: 1–9 เลือกจอ · Enter = TAKE · Esc = เอากราฟิกซ้อนลง</div>`)}
-</div><div> ${sec('กราฟิกซ้อน <small>แตะเพื่อใส่/เอาออก · ขึ้นพร้อม TAKE</small>',`<div class="lvgrid">${ovT||'<div class="empty">ยังไม่มีแถบชื่อหรือโลโก้ — เพิ่มที่โหมด เตรียมสื่อ</div>'}</div>
+</div><div> ${sec('กราฟิกซ้อน <small>แตะเพื่อใส่/เอาออก · ขึ้นพร้อม TAKE</small>',`<div class="lvgrid" data-g="ov" data-drop="ov" data-lock="${lvLock?1:0}">${ovT||'<div class="empty">ยังไม่มีแถบชื่อหรือโลโก้ — เพิ่มที่โหมด เตรียมสื่อ</div>'}</div>
   <div class="row tkrow"><button class="lvt sm ${tkOnPv?'pv':''} ${tkOnPg?'pg':''}" onclick="lvTk()"><span class="ic">📰</span><b>ตัววิ่ง</b><span class="tl">${tkOnPg?'<i class="tpg">ON AIR</i>':''}${tkOnPv?'<i class="tpv">ถัดไป</i>':''}</span></button><input id="lvTkLab" style="width:9em" value="${esc(L.tkLabel||'')}" placeholder="ป้ายหน้า เช่น FT20" oninput="L.tkLabel=this.value;clearTimeout(window._tkT);window._tkT=setTimeout(saveL,400)"><input id="lvTkText" style="flex:1" value="${esc(L.tkText)}" placeholder="ข้อความตัววิ่ง เช่น ขอบคุณผู้สนับสนุน…" oninput="L.tkText=this.value;if(L.pvw.tk!=null)L.pvw.tk=this.value;clearTimeout(window._tkT);window._tkT=setTimeout(saveL,400)"></div>`)}
 
- ${sec('เสียง <small>แตะ = เล่นทันที · แตะซ้ำ = หยุด</small>',`<div class="lvgrid">${by('audio').map(it=>{const o=(L.au||{})[it.id];return `<button class="lvt aupad ${o?'pg':''}" ${o?`data-at="${o.at}" data-dur="${+it.dur||0}"`:''} onclick="auPlay('${it.id}')" ${it.src?'':'disabled'}><span class="ic">${o?'⏹':'▶'}</span><b>${esc(it.name)}</b><small>${it.src?(it.dur?fmtDur(it.dur):'')+(it.loop?' · วน':'')+' · '+(it.vol!=null?+it.vol:100)+'%':'ยังไม่มีไฟล์'}</small><span class="tl">${o?'<i class="tpg">กำลังเล่น</i>':''}</span>${o&&!it.loop&&it.dur?'<span class="aup"><i></i></span>':''}</button>`}).join('')||'<div class="empty">ยังไม่มีเสียง — เพิ่มที่โหมด เตรียมสื่อ</div>'}</div>${Object.keys(L.au||{}).length?`<div class="row"><button class="no" onclick="auStopAll()">⏹ หยุดเสียงทั้งหมด</button></div>`:''}`)}
+ ${sec('เสียง <small>แตะ = เล่นทันที · แตะซ้ำ = หยุด</small>',`<div class="lvgrid" data-g="au" data-drop="au" data-lock="${lvLock?1:0}">${grpList('au').map(({it})=>{const o=(L.au||{})[it.id];return `<button class="lvt aupad ${o?'pg':''}" data-id="${esc(it.id)}" ${o?`data-at="${o.at}" data-dur="${+it.dur||0}"`:''} onclick="auPlay('${it.id}')" ${it.src?'':'disabled'}><span class="ic">${o?'⏹':'▶'}</span><b>${esc(it.name)}</b><small>${it.src?(it.dur?fmtDur(it.dur):'')+(it.loop?' · วน':'')+' · '+(it.vol!=null?+it.vol:100)+'%':'ยังไม่มีไฟล์'}</small><span class="tl">${o?'<i class="tpg">กำลังเล่น</i>':''}</span>${o&&!it.loop&&it.dur?'<span class="aup"><i></i></span>':''}</button>`}).join('')||'<div class="empty">ยังไม่มีเสียง — เพิ่มที่โหมด เตรียมสื่อ</div>'}</div>${Object.keys(L.au||{}).length?`<div class="row"><button class="no" onclick="auStopAll()">⏹ หยุดเสียงทั้งหมด</button></div>`:''}`)}
 </div></div>`;
  if(ae&&$(ae)&&ae!=='takeBtn'){$(ae).focus();try{if(aSel!=null)$(ae).setSelectionRange(aSel,aSel)}catch(e){}}
  fitMons();feedMons()}
 document.addEventListener('keydown',e=>{if(view!=='live'||e.ctrlKey||e.metaKey||e.altKey)return;const tg=e.target;if(tg&&/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))return;if(e.key==='Enter'){e.preventDefault();take()}else if(/^[1-9]$/.test(e.key)&&LVKEYS[+e.key-1]){e.preventDefault();lvBase(LVKEYS[+e.key-1])}else if(e.key==='Escape'){e.preventDefault();lvPanic()}});
 var LVKEYS=[],lvMode=(()=>{try{return localStorage.getItem('quiz-lvmode')||'live'}catch(e){return 'live'}})(),lvGuide=(()=>{try{return localStorage.getItem('quiz-lvguide')!=='0'}catch(e){return true}})();
+function prepTop(){const sts=L.items.map(itState),c=k=>sts.filter(s=>s[0]===k).length,nm=c('miss'),nb=c('bad'),nu=c('up'),tot=L.items.length;
+ const sum=!tot?'ยังไม่มีสื่อ — ลากไฟล์จากคอมมาวาง หรือกดปุ่ม ＋ ในแต่ละกลุ่ม':`<b>พร้อมใช้ ${c('ok')}/${tot}</b>${nm?` · <span class="w">ยังไม่มีไฟล์ ${nm}</span>`:''}${nb?` · <span class="b">เปิดไฟล์ไม่ได้ ${nb}</span>`:''}${nu?` · กำลังอัปโหลด ${nu}`:''}${!nm&&!nb&&!nu?' · ทุกอย่างพร้อมขึ้นจอ':''}`;
+ return `<section class="card prepbar ${nb?'bad':nm?'warn':tot?'ok':''}"><div class="psum">${sum}</div><div class="row" style="align-items:center"><label class="upl">${svi('upload')} เพิ่มไฟล์จากเครื่อง (เลือกหลายไฟล์ได้)<input type="file" multiple accept="image/*,video/*,audio/*" hidden onchange="lvAddFiles(this.files);this.value=''"></label><button onclick="probeAll(1)">${svi('check')} ตรวจไฟล์ทั้งหมดอีกครั้ง</button><span class="phint">หรือลากไฟล์ภาพ/วิดีโอ/เสียงจากคอมมาวางในกลุ่มที่ต้องการ · ลาก ${svi('grip')} เพื่อเรียงลำดับ — ลำดับนี้คือลำดับการ์ดและเลขคีย์ลัดในหน้าไลฟ์</span></div></section>`}
+function prepSec(g){const T={base:['จอหลัก','วิดีโอ สไลด์ จอพัก · เลข 1–9 คือคีย์ลัด',['video','slide','break']],ov:['กราฟิกซ้อน','แถบชื่อ โลโก้ · วางรูปตรงนี้ = โลโก้',['lt','logo']],au:['เสียง','เพลง เอฟเฟกต์เสียง',['audio']]}[g];
+ const rows=grpList(g).map((x,i)=>prepRow(x,i,g)).join('');
+ return `<section class="card lvsec"><h3>${T[0]} <small>${T[1]}</small></h3><div class="row">${T[2].map(k=>`<button onclick="lvNew('${k}')">＋ ${LK[k].split(' ').slice(1).join(' ').replace(/\s*\(.*\)/,'')}</button>`).join('')}</div>
+ <div class="lvlist" data-g="${g}" data-handle="1" data-drop="${g}">${rows||`<div class="empty dropz">ลากไฟล์มาวางที่นี่ หรือกดปุ่ม ＋ ด้านบน</div>`}</div></section>`}
+function prepRow(x,i,g){const kn=g==='base'&&i<9?i+1:'',grip=`<span class="grip" title="ลากเพื่อย้ายตำแหน่ง">${svi('grip')}</span>`,nb=`<span class="pkn">${kn}</span>`;
+ if(x.sys)return `<div class="lvrow sys" data-id="${x.id}"><div class="row prow">${grip}${nb}<span class="lvk">${x.ic}</span><b class="pnm">${esc(x.n)}<small>${esc(x.s)}</small></b><span class="st sys">ในระบบ</span></div></div>`;
+ const it=x.it,st=itState(it),u=srcUrl(it.src),isM=it.k==='video'||it.k==='audio';
+ const th=isM?`<span class="lvmini none">${it.dur?fmtDur(it.dur):it.k==='video'?'VIDEO':'AUDIO'}</span>`:u?`<img class="lvmini" src="${esc(u)}" alt="" draggable="false">`:`<span class="lvmini none">${it.k==='lt'||it.k==='break'?'TEXT':'—'}</span>`;
+ const meta=[LK[it.k].split(' ').slice(1).join(' ').replace(/\s*\(.*\)/,''),it.fn||'',it.mb?it.mb+' MB':'',it.k==='lt'?[it.t1,it.t2].filter(Boolean).join(' · '):'',it.loop?'วนซ้ำ':''].filter(Boolean).join(' · ');
+ return `<div class="lvrow ${lvEdit===it.id?'open':''}" data-id="${it.id}"><div class="row prow">${grip}${nb}<span class="lvk">${LK[it.k].split(' ')[0]}</span>${th}<b class="pnm">${esc(it.name)}<small>${esc(meta)}</small></b><span class="st ${st[0]}">${st[1]}</span><button class="ib" title="ทำสำเนา" onclick="lvDup('${it.id}')">${svi('copy')}</button><button onclick="lvEdit=lvEdit==='${it.id}'?'':'${it.id}';render()">${lvEdit===it.id?'ปิด':'✏️ แก้ไข'}</button></div>${lvEdit===it.id?lvEditor(it):''}</div>`}
 function setLvMode(m){lvMode=m;try{localStorage.setItem('quiz-lvmode',m)}catch(e){}render();scrollTo(0,0)}
 function hideGuide(){lvGuide=false;try{localStorage.setItem('quiz-lvguide','0')}catch(e){}render()}
 const TQ=[['cut','ตัด'],['fade','จาง'],['wipe','ปาด'],['bar','แถบแดง'],['slide','สไลด์'],['zoom','ซูม']];
