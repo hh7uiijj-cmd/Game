@@ -1148,7 +1148,7 @@ function ftRosterApply(){if(S.cur){toast('จบคำถามที่กำ�
  const yr=ftYear(evCur().name);if(yr){commit(()=>ftTeams(S,yr),'ใส่รายชื่อผู้เข้าแข่งขันปี '+yr);n++}
  toast(n?'✓ ใส่รายชื่อแล้ว '+n+' รายการ':'ไม่พบรายการชื่อ “ปีที่ 1 / ปีที่ 2”');render()}
 function ftRosterAuto(){const yr=ftYear(evCur().name);if(!yr||S.cur)return;if(S.teams.length&&S.teams.every(t=>/^ผู้แข่งขัน \d+$/.test(t.name))&&ftTeams(S,yr))tileSave()}
-function agentTag(t,i,cls){if(!t)return '';return `<span class="agt ${i%2?'r':'k'} ${cls||''}">${t.code?`<span class="agc"><i>AGENT ${esc(t.code)}</i></span>`:''}<span class="agn"><i>${esc(t.name)}</i></span>${t.full?`<span class="agf">${esc(t.full)}</span>`:''}</span>`}
+function agentTag(t,i,cls){if(!t)return '';const yr=ftYear(evCur().name),c=yr===1?'r':yr===2?'k':(i%2?'r':'k');return `<span class="agt ${c} ${cls||''}">${t.code?`<span class="agc"><i>AGENT ${esc(t.code)}</i></span>`:''}<span class="agn"><i>${esc(t.name)}</i></span>${t.full?`<span class="agf">${esc(t.full)}</span>`:''}</span>`}
 setTimeout(()=>{try{if(!MON&&!(R&&R.viewer)){const b=S.teams.map(t=>t.name).join();ftRosterAuto();if(S.teams.map(t=>t.name).join()!==b)render()}}catch(e){}},0);
 function teamSet(id,k,v){const t=T(id);if(!t)return;v=String(v).trim();if(k==='name'&&!v)return render();commit(()=>t[k]=v,'แก้ข้อมูลผู้เข้าแข่งขัน')}
 
