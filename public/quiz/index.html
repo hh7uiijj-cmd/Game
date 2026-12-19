@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>เกมตอบคำถามแย่งคะแนน</title>
+<script>try{const q=new URLSearchParams(location.search);if(!(q.has('mon')||(q.get('db')&&['program','board','stage','scene'].includes(q.get('view'))))&&sessionStorage.getItem('quiz-gate')!=='7cbe54dc4d6607d63b454709e5f78cfef92a921e903f1721d1ce1a9830b63fda')document.documentElement.classList.add('locked')}catch(e){document.documentElement.classList.add('locked')}</script>
 <meta name="claude:search" content="Game-show quiz controller with an admin panel, transparent OBS game screen, scoreboard and a live stream control page with preview, take and program monitors. Operators run question rounds, award points and put lower thirds, logos, tickers and break countdowns on air. Broadcast look in black, red and white.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;600&family=Sarabun:wght@400;600&family=Kanit:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Prompt:wght@400;600&family=Pridi:wght@400;600&family=Chakra+Petch:wght@400;600&family=Itim&family=Mali:wght@400;600&family=Special+Elite&family=Open+Sans:wght@400;600;700&family=Bai+Jamjuree:wght@400;600;700&display=swap">
 <style>
@@ -406,7 +407,6 @@ html.locked body>*:not(#gate){display:none!important}
 <button id="t-scene" onclick="go('scene')">ฉากรวม OBS</button>
 <button id="t-design" onclick="go('design')">ออกแบบ</button>
 <button id="t-live" onclick="go('live')" class="livetab">● คุมไลฟ์</button>
-<button onclick="gateLock()" title="ล็อกหน้าจอ (ต้องใส่รหัสใหม่)" aria-label="ล็อกหน้าจอ">🔒</button>
 <span id="net" style="font-size:13px"></span>
 <button id="t-clear" onclick="setClear(true)" title="ซ่อนเมนูและทำพื้นหลังโปร่งใส">พื้นหลังโปร่งใส</button>
 </nav>
@@ -1492,15 +1492,16 @@ function lockCard(){const uid=AU&&AU.uid;
 
 // ---- รหัสผ่านเข้าเว็บ (หน้าแอดมิน / ออกแบบ / คุมไลฟ์) · ลิงก์จอ OBS ไม่ต้องใส่ ----
 const GATE_H='7cbe54dc4d6607d63b454709e5f78cfef92a921e903f1721d1ce1a9830b63fda';
-var gateOk=false;try{gateOk=sessionStorage.getItem('quiz-gate')===GATE_H||localStorage.getItem('quiz-gate')===GATE_H}catch(e){}
+var gateOk=false;try{gateOk=sessionStorage.getItem('quiz-gate')===GATE_H;localStorage.removeItem('quiz-gate')}catch(e){}
 async function sha(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return ''}}
-function gateNeed(){return !gateOk&&['admin','design','live'].includes(view)&&!(typeof MON!=='undefined'&&MON)}
+function gateFree(){const q=new URLSearchParams(location.search);return q.has('mon')||(q.get('db')&&['program','board','stage','scene'].includes(q.get('view')))}
+function gateNeed(){return !gateOk&&!gateFree()}
 function gateDraw(){let g=$('gate');if(!gateNeed()){if(g)g.remove();document.documentElement.classList.remove('locked');return}
  document.documentElement.classList.add('locked');if(g)return;
- g=document.createElement('div');g.id='gate';g.innerHTML=`<form class="gbox" onsubmit="event.preventDefault();gateTry()"><div class="gbrand"><i>QUIZ</i><span>CONTROL</span></div><label for="gatePw">ใส่รหัสผ่านเพื่อเข้าใช้งาน</label><input id="gatePw" type="password" autocomplete="current-password" autofocus><label class="grem"><input id="gateRem" type="checkbox"> จำเครื่องนี้ไว้</label><button class="pri" type="submit">เข้าสู่ระบบ</button><div id="gateMsg" role="alert"></div></form>`;
+ g=document.createElement('div');g.id='gate';g.innerHTML=`<form class="gbox" onsubmit="event.preventDefault();gateTry()"><div class="gbrand"><i>QUIZ</i><span>CONTROL</span></div><label for="gatePw">ใส่รหัสผ่าน</label><input id="gatePw" type="password" autocomplete="current-password" autofocus><button class="pri" type="submit">เข้าเว็บ</button><div id="gateMsg" role="alert"></div></form>`;
  document.body.appendChild(g);setTimeout(()=>{const i=$('gatePw');i&&i.focus()},50)}
 async function gateTry(){const i=$('gatePw'),m=$('gateMsg');const h=await sha(i.value);
- if(h===GATE_H){gateOk=true;try{sessionStorage.setItem('quiz-gate',h);if($('gateRem').checked)localStorage.setItem('quiz-gate',h)}catch(e){}gateDraw();render()}
+ if(h===GATE_H){gateOk=true;try{sessionStorage.setItem('quiz-gate',h)}catch(e){}gateDraw();render()}
  else{m.textContent=h?'รหัสผ่านไม่ถูกต้อง':'เบราว์เซอร์นี้ตรวจรหัสไม่ได้ — เปิดผ่าน https';i.value='';i.focus()}}
 function gateLock(){gateOk=false;try{sessionStorage.removeItem('quiz-gate');localStorage.removeItem('quiz-gate')}catch(e){}gateDraw()}
 // ---- สำรองข้อมูลขึ้นคลาวด์อัตโนมัติ (backups/{ห้อง}/ev/{รายการ}) ----
