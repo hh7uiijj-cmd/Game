@@ -85,6 +85,19 @@ html.gamefull #v-stage>.scene-wrap{position:relative;width:min(100vw,calc(100vh*
 html.gamefull.gmouse #v-stage{cursor:default}
 .gbar{position:fixed;top:10px;right:10px;z-index:50;display:none;gap:6px;opacity:0;transition:opacity .25s}html.gamefull .gbar{display:flex}html.gamefull.gmouse .gbar{opacity:1}
 html.viewer .gbar{display:none!important}
+.rdstrip{flex-direction:row!important;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:14px;border-top-color:#e11d2a!important}.rdstrip .rdk{font-family:'Chakra Petch',sans-serif;letter-spacing:.08em;color:#e11d2a}.rdstrip small{width:100%;color:var(--mute);font-size:12px}.rdstrip .rdnx{color:var(--mute)}.rdpend{display:inline-flex;gap:8px;align-items:center;background:#3a2a00;border:1px solid #c90;padding:4px 8px;border-radius:8px}
+.rdgo{display:grid!important;grid-template-columns:1fr 1.3fr auto;gap:14px;align-items:stretch}.rdnow{display:flex;flex-direction:column;gap:4px;min-width:0;border-left:4px solid #e11d2a;padding-left:12px}.rdnow .lab{color:#e11d2a;font-size:12px;font-weight:700;letter-spacing:.08em}.rdnow b{font-size:22px;line-height:1.25}.rdnow>span{color:var(--mute);font-size:14px}
+.rdgo .rdnext{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;text-align:left;background:#1d6b2f!important;border:2px solid #39d36a!important;color:#fff!important;padding:14px 18px!important;border-radius:12px;min-height:110px;min-width:0}.rdgo .rdnext:hover:not(:disabled){background:#238a3b!important}.rdnext small{font-size:12px;letter-spacing:.08em;opacity:.85}.rdnext b{font-size:24px;line-height:1.25}.rdnext span{font-size:14px;opacity:.85}.rdgo .rdnext:disabled{background:#222!important;border-color:#444!important;opacity:.6}
+.rdside{display:flex;flex-direction:column;gap:6px}.rdbar{height:6px;background:#333;border-radius:3px;overflow:hidden;margin-top:4px}.rdbar i{display:block;height:100%;background:#e11d2a;width:0;animation:rdbar linear forwards}@keyframes rdbar{to{width:100%}}
+.rdlist{display:flex;flex-direction:column;gap:6px}.rdrow{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02)}.rdrow.on{border-color:#e11d2a;background:rgba(225,29,42,.14)}.rdrow.nx{border-color:#39d36a;background:rgba(57,211,106,.08)}.rdrow.warn .rdt small{color:var(--warn)}
+.rdn{width:28px;text-align:center;font-family:'Chakra Petch',sans-serif;flex:none}.rdic{flex:none;opacity:.8;display:inline-flex}.rdt{flex:1;display:flex;flex-direction:column;min-width:0}.rdt small{color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rdjump{font-size:12px;padding:5px 10px;flex:none;opacity:.7}.rdrow:hover .rdjump{opacity:1}
+.rdsubs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.rdsubs button{font-size:11px;padding:2px 7px;min-width:26px}.rdsubs button.on{background:#e11d2a;border-color:#e11d2a;color:#fff}
+.rdrow.ed{flex-direction:column;align-items:stretch}.rdh{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.rdchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.rdchip{display:inline-flex;align-items:center;gap:2px;background:#222;border:1px solid var(--line);border-radius:8px;padding:2px 4px 2px 8px;font-size:13px}.rdchip.bad{border-color:var(--bad)}.rdchip button{padding:1px 6px;font-size:12px}
+.rdoff{color:var(--mute);font-size:13px}.rdonair{color:#ff4d5a;font-weight:700;font-size:13px}
+.rdempty p{color:var(--mute);max-width:60em}.w{color:var(--warn)}
+@media(max-width:900px){.rdgo{grid-template-columns:1fr}.rdside{flex-direction:row;flex-wrap:wrap}}
+.lvtop .take.rdtop{display:none!important}.lvtop.rdm #takeBtn{display:none!important}.lvtop.rdm .take.rdtop{display:flex!important}
+.rdrow .tpg,.rdrow .tpv{font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;flex:none}.rdrow .tpg{background:#e11d2a;color:#fff}.rdrow .tpv{background:#39d36a;color:#06210f}
 .gbar button{background:rgba(0,0,0,.65);color:#fff;border:1px solid rgba(255,255,255,.3);font-size:13px;padding:7px 12px;border-radius:8px}
 .skin-cv{position:absolute;inset:0;overflow:hidden;background:#111}.skbg{position:absolute;inset:0;background-size:100% 100%;display:flex;align-items:center;justify-content:center}.skload{font:600 34px Kanit,sans-serif;color:#777}
 .ske{position:absolute;display:flex;align-items:center;box-sizing:border-box;padding:6px 18px;line-height:1.32;overflow:hidden;overflow-wrap:anywhere;white-space:pre-wrap;letter-spacing:0}
@@ -375,6 +388,7 @@ html:not(.viewer):not(.clear) .mlab{font-family:'Kanit';font-weight:700;letter-s
 html:not(.viewer):not(.clear) .take{background:#e1121e!important;color:#fff!important;font-family:'Kanit';font-weight:800;font-size:38px;border:0!important}
 html:not(.viewer):not(.clear) .take:hover:not(:disabled){background:#fff!important;color:#e1121e!important}
 html:not(.viewer):not(.clear) .take:disabled{background:#1a1a1a!important;color:#555!important}
+html:not(.viewer):not(.clear) .rdgo .rdnext{background:#e1121e!important;border:0!important;color:#fff!important}html:not(.viewer):not(.clear) .rdgo .rdnext:hover:not(:disabled){background:#fff!important;color:#e1121e!important}html:not(.viewer):not(.clear) .rdgo .rdnext:disabled{background:#1a1a1a!important;color:#666!important}
 html:not(.viewer):not(.clear) .lvt{border:2px solid #262626!important;background:#111!important}
 html:not(.viewer):not(.clear) .lvt:hover:not(:disabled){background:#1b1b1b!important;color:#fff!important;border-color:#555!important}
 html:not(.viewer):not(.clear) .lvt.pv{border-color:#fff!important;background:#141414!important}
@@ -546,10 +560,10 @@ try{const r=JSON.parse(localStorage.getItem(RKEY));if(r){cDb=r.db;cRoom=r.room}}
 const rUrl=()=>R.db.replace(/\/+$/,'')+'/rooms/'+encodeURIComponent(R.room)+'.json';
 function setNet(s){netState=s;const el=$('net');if(el){el.textContent=s==='ok'?'● ออนไลน์':s?'● '+s:'';el.style.color=s==='ok'?'var(--good)':'var(--bad)'}}
 function pushRemote(){if(!R||R.viewer)return;clearTimeout(pushT);pushT=setTimeout(()=>{
- hbPT=Date.now();fetch(aqs(rUrl()),{method:'PUT',body:JSON.stringify({s:JSON.stringify(S),by:myId,t:hbPT})})
+ hbPT=Date.now();fetch(aqs(rUrl()),{method:'PUT',body:JSON.stringify({s:JSON.stringify(S),by:myId,t:hbPT,cat:evCatalog(),ev:EV.cur})})
  .then(r=>setNet(r.ok?'ok':r.status===401||r.status===403?'ถูกปฏิเสธ — เช็ก Rules ของฐานข้อมูล':'บันทึกไม่ได้ ('+r.status+') เช็ก Rules')).catch(()=>setNet('ส่งข้อมูลไม่ได้'))},120)}
 function pull(){fetch(rUrl()).then(r=>r.json()).then(apply).catch(()=>{})}
-function apply(v){if(v&&v.t)hbGT=v.t;if(!v||!v.s){if(R&&!R.viewer)pushRemote();return}if(v.by===myId)return;
+function apply(v){if(v&&v.t)hbGT=v.t;if(v&&v.cat)RCAT=v.cat;if(!v||!v.s){if(R&&!R.viewer)pushRemote();return}if(v.by===myId)return;
  try{S=JSON.parse(v.s);try{localStorage.setItem(KEY,v.s)}catch(e){}render()}catch(e){}}
 function listen(){try{es&&es.close()}catch(e){}
  try{es=new EventSource(rUrl())}catch(e){setNet('เชื่อมต่อไม่ได้');return}
@@ -822,7 +836,7 @@ try{EV=JSON.parse(localStorage.getItem(EKEY))||EV}catch(e){}
 if(!EV.list.length){EV={list:[{id:'e1',name:S.evName||'รายการที่ 1'}],cur:'e1'}}
 const evSaveMeta=()=>{try{localStorage.setItem(EKEY,JSON.stringify(EV))}catch(e){}};evSaveMeta();
 const evCur=()=>EV.list.find(e=>e.id===EV.cur)||EV.list[0];
-function evStash(){try{localStorage.setItem('quiz-ev:'+EV.cur,JSON.stringify(S));localStorage.setItem('quiz-board:'+EV.cur,JSON.stringify({...BD,sbG:BD.sbG,sbT:BD.sbT}))}catch(e){}}
+function evStash(){delete ECAT[EV.cur];try{localStorage.setItem('quiz-ev:'+EV.cur,JSON.stringify(S));localStorage.setItem('quiz-board:'+EV.cur,JSON.stringify({...BD,sbG:BD.sbG,sbT:BD.sbT}))}catch(e){}}
 function evLoad(id,data){EV.cur=id;evSaveMeta();
  let n=data;if(!n){try{n=JSON.parse(localStorage.getItem('quiz-ev:'+id))}catch(e){}}
  S=n||seed();S.evName=evCur().name;
@@ -1062,7 +1076,7 @@ function renderAdmin(){
   const col=(...a)=>`<div style="display:flex;flex-direction:column;gap:16px;min-width:0">${a.join('')}</div>`;
   const tabs=`<div class="row" style="margin-bottom:14px">${[['play','🎮 คุมเกม'],['prep','📝 เตรียมเกม (คำถาม/ทีม)'],['skin','🖼 หน้าจอ Canva'],['conn','🔗 เชื่อมต่อ / ลิงก์ OBS']].map(([k,n])=>`<button ${atab===k?'class="pri"':''} style="font-size:16px;padding:10px 18px" onclick="setAtab('${k}')">${n}</button>`).join('')}</div>`;
   const body=atab==='prep'?prepBody():atab==='skin'?skinEditor():atab==='conn'?`<div style="max-width:760px;display:flex;flex-direction:column;gap:16px">${obsCard()}</div>`:`<div class="grid">${col(preflight(),skPlayCard(),admScreen())}${col(scoreCard,logCard)}</div>`;
-  $('v-admin').innerHTML=auBar()+evBar()+evDash()+tabs+body;
+  $('v-admin').innerHTML=auBar()+rdStrip()+evBar()+evDash()+tabs+body;
  }
 let admMode=false;
 function stageContent(){const c=S.cur,q=curQ();let h;
@@ -1608,10 +1622,10 @@ try{bcL=new BroadcastChannel(LKEY);bcL.onmessage=e=>applyLobj(e.data)}catch(e){}
 const LK={video:'🎞 วิดีโอ',audio:'🔊 เสียง',slide:'🖼 สไลด์/อินโฟกราฟิกเต็มจอ',break:'⏸ จอพัก/เริ่มเร็วๆ นี้ (นับถอยหลัง)',lt:'🏷 แถบชื่อด้านล่าง (Lower third)',logo:'⭐ โลโก้/สปอนเซอร์'};
 const lUrl=p=>R.db.replace(/\/+$/,'')+'/rooms/'+encodeURIComponent(R.room+p)+'.json';
 const itemOf=id=>L.items.find(x=>x.id===id);
-function saveL(){L.t=Date.now();try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}try{bcL&&bcL.postMessage(L)}catch(e){}pushL();render()}
+function saveL(){L.t=Date.now();setTimeout(rdCueCheck);try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}try{bcL&&bcL.postMessage(L)}catch(e){}pushL();render()}
 function commitL(fn,msg){fn();if(msg)lvMsg=msg;saveL()}
 function pushL(){if(!R||MON)return;fetch(aqs(lUrl('-live')),{method:'PUT',body:JSON.stringify({s:JSON.stringify(L),by:myId,t:Date.now()})}).then(r=>{if(!r.ok)setNet(r.status===401||r.status===403?'ถูกปฏิเสธ — เช็ก Rules ของฐานข้อมูล':'ส่งไลฟ์ไม่ได้ ('+r.status+')');else if(netState!=='ok')setNet('ok')}).catch(()=>setNet('ส่งข้อมูลไลฟ์ไม่ได้'))}
-function applyLobj(o,keep){if(!o||!o.pgm)return;if(!keep&&o.t&&L.t&&o.t<L.t)return;L=Object.assign(LDEF(),o);if(keep&&!MON){try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}}render()}
+function applyLobj(o,keep){if(!o||!o.pgm)return;if(!keep&&o.t&&L.t&&o.t<L.t)return;L=Object.assign(LDEF(),o);if(keep&&!MON){try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}}rdCueCheck();render()}
 function applyL(v){if(!v||!v.s){if(view==='live')pushL();return}if(v.by===myId)return;try{applyLobj(JSON.parse(v.s),1)}catch(e){}}
 function pullL(){if(!R)return;fetch(lUrl('-live')).then(r=>r.json()).then(applyL).catch(()=>{})}
 function listenL(){if(!R||MON)return;try{esL&&esL.close()}catch(e){}
@@ -1831,15 +1845,113 @@ function lvLinks(){if(!R)return `<div class="warnline">ยังไม่เช�
  const Ls=[['lkP','📺 จอไลฟ์ Program · โปร่งใส — ใส่ใน OBS อันเดียว (1920×1080)','program',1],['lkB','🏆 เฉพาะบอร์ดคะแนน · โปร่งใส','board',1],['lkC','🎛 หน้าคุมไลฟ์ (เปิดบนเครื่องคนคุมไลฟ์)','live',0]];
  return Ls.map(([id,n,v,c])=>`<label class="lbl" for="${id}">${n}</label><div class="row"><input id="${id}" readonly value="${esc(linkFor(v,c))}" style="flex:1" onclick="this.select()"><button id="${id}-b" onclick="copyLink('${id}')">คัดลอก</button></div>`).join('')+
  `<div style="font-size:13px;color:var(--mute);line-height:1.6"><b>OBS:</b> Browser Source → วางลิงก์ Program → Width 1920 · Height 1080 · ติ๊ก “Control audio via OBS” (ให้เสียงวิดีโอ/เสียงเข้า Mixer) · ปิด “Shutdown source when not visible” และ “Refresh browser when scene becomes active”<br><b>vMix:</b> Add Input → Web Browser → วางลิงก์ Program → 1920×1080 · เสียงจะเข้า Audio Mixer ของ input นั้น</div>`}
+// ===================== คิวงาน (Rundown) — ไล่ตามกำหนดการ กด "ถัดไป" ทีละขั้น =====================
+// ข้อมูลอยู่ใน L.rd (ซิงก์ผ่าน rooms/{room}-live) · ขั้นแบบ "เกม" ส่งคิว L.cue ให้เครื่องคุมเกมสลับรายการ/เกมเอง
+const RD=()=>L.rd||(L.rd={steps:[],at:-1,sub:0,subAt:0});
+let rdEdit=false,RCAT=null,rdArm='';
+const ECAT={};
+function evCatalog(){return EV.list.map(e=>{let gs;if(e.id===EV.cur)gs=(S.games||[]).map(g=>({id:g.id,name:g.name}));
+ else{if(!ECAT[e.id]){let d=null;try{d=JSON.parse(localStorage.getItem('quiz-ev:'+e.id))}catch(_){}ECAT[e.id]=(d&&d.games||[]).map(g=>({id:g.id,name:g.name}))}gs=ECAT[e.id]}
+ return {id:e.id,name:e.name,games:gs}})}
+const rdCat=()=>(R&&R.viewer)?(RCAT||[]):evCatalog();
+const rdSrc=([at,sub])=>{const st=RD().steps[at];return !st?null:st.k==='game'?'game':(st.items||[])[sub]||null};
+function rdNextPos(at,sub){const s=RD().steps;if(at<0)return s.length?[0,0]:null;const st=s[at];
+ if(st&&st.k==='media'&&sub<(st.items||[]).length-1)return [at,sub+1];return at+1<s.length?[at+1,0]:null}
+function rdPrevPos(at,sub){if(at<0)return null;if(sub>0)return [at,sub-1];return at>0?[at-1,0]:null}
+function rdInfo(st){if(st.k==='game'){const c=rdCat(),e=c.find(x=>x.id===st.ev),g=e&&e.games.find(x=>x.id===st.gid);
+  return {ok:!!g,txt:g?`${g.name} · ${e.name}`:e?`เลือกเกมของ “${e.name}”`:'ยังไม่ได้เลือกรายการ/เกม'}}
+ const its=(st.items||[]).map(itemOf).filter(Boolean),bad=its.filter(it=>itState(it)[0]!=='ok').length;
+ return {ok:its.length>0&&!bad,txt:its.length?(its.length===1?its[0].name:`${its.length} ชิ้น`)+(bad?` · ยังไม่พร้อม ${bad}`:''):'ยังไม่ได้เลือกสื่อ'}}
+// ขึ้นจอทันที (ไม่ผ่าน TAKE) — ใช้การเปลี่ยนภาพที่ตั้งไว้
+function lvPut(src){const prev=L.pgm,n={...prev,src},it=itemOf(src);
+ n.cdEnd=it&&it.k==='break'&&+it.min>0?(prev.src===src&&prev.cdEnd?prev.cdEnd:Date.now()+(+it.min)*60000):null;
+ n.vt=it&&it.k==='video'?Date.now():null;n.tr=prev.src===src?{t:'cut',ms:0}:{...(L.tr||{t:'fade',ms:500})};L.pgm=n}
+function rdGo(at,sub,auto){const r=RD(),st=r.steps[at];if(!st)return;const src=rdSrc([at,sub]);
+ if(!src||(st.k==='media'&&!itemOf(src))){toast('ขั้นที่ '+(at+1)+' ยังไม่ได้เลือกสื่อ — กด “แก้คิวงาน”');return}
+ if(st.k==='game'&&!rdInfo(st).ok){toast('ขั้นที่ '+(at+1)+' ยังไม่ได้เลือกรายการ/เกม — กด “แก้คิวงาน”');return}
+ commitL(()=>{r.at=at;r.sub=sub;r.subAt=Date.now();lvPut(src);
+  if(st.k==='game')L.cue={ev:st.ev,gid:st.gid,t:Date.now(),n:at+1,name:st.name};
+  const nx=rdNextPos(at,sub),ns=nx&&rdSrc(nx);L.pvw={...L.pgm,src:ns&&(ns==='game'||itemOf(ns))?ns:L.pgm.src}},(auto?'':'▶ ')+'ขั้นที่ '+(at+1)+' · '+st.name)}
+function rdNext(){const r=RD(),n=rdNextPos(r.at,r.sub);if(n)rdGo(n[0],n[1]);else toast('จบคิวงานแล้ว')}
+function rdBack(){const r=RD(),p=rdPrevPos(r.at,r.sub);if(p)rdGo(p[0],p[1])}
+function rdReset(){if(rdArm!=='reset'){rdArm='reset';render();setTimeout(()=>{if(rdArm==='reset'){rdArm='';render()}},3000);return}rdArm='';commitL(()=>{const r=RD();r.at=-1;r.sub=0;const s=rdSrc([0,0]);if(s)L.pvw={...L.pvw,src:s}},'เริ่มคิวงานใหม่ (ยังไม่ขึ้นจอ)')}
+// รูปเลื่อนเองตามเวลา (เฉพาะเครื่องที่เปิดหน้าคุมไลฟ์)
+setInterval(()=>{if(view!=='live'||MON||lvMode!=='rd')return;const r=L.rd;if(!r||r.at<0)return;const st=r.steps[r.at];
+ if(!st||st.k!=='media'||!(+st.sec>0)||r.sub>=(st.items||[]).length-1)return;const it=itemOf(st.items[r.sub]);if(!it||it.k!=='slide')return;
+ if(Date.now()-r.subAt>=st.sec*1000)rdGo(r.at,r.sub+1,1)},250);
+// ---- แก้คิวงาน ----
+function rdMut(fn,msg){commitL(()=>fn(RD()),msg)}
+function rdAdd(k){rdMut(r=>r.steps.push(k==='game'?{id:'s'+Date.now().toString(36),k,name:'เกม',ev:'',gid:''}:{id:'s'+Date.now().toString(36),k,name:'สื่อ',items:[],sec:0}))}
+function rdSet(i,k,v){const st=RD().steps[i];if(!st)return;st[k]=k==='sec'?Math.max(0,+v||0):v;if(k==='ev'){const e=rdCat().find(x=>x.id===v);st.gid=e&&e.games[0]?e.games[0].id:''}
+ if(k==='name'){clearTimeout(window._rdT);window._rdT=setTimeout(saveL,400);return}saveL()}
+function rdMove(i,d){rdMut(r=>{const j=i+d;if(j<0||j>=r.steps.length)return;const[x]=r.steps.splice(i,1);r.steps.splice(j,0,x);if(r.at===i)r.at=j;else if(r.at===j)r.at=i})}
+function rdDel(i){const id='d'+i;if(rdArm!==id){rdArm=id;render();setTimeout(()=>{if(rdArm===id){rdArm='';render()}},3000);return}rdArm='';rdMut(r=>{r.steps.splice(i,1);if(r.at>=r.steps.length)r.at=r.steps.length-1;else if(r.at>i)r.at--})}
+function rdItemAdd(i,id){if(!id)return;rdMut(r=>{const st=r.steps[i];(st.items=st.items||[]).push(id)})}
+function rdItemDel(i,j){rdMut(r=>{r.steps[i].items.splice(j,1)})}
+function rdItemMove(i,j,d){rdMut(r=>{const a=r.steps[i].items,k=j+d;if(k<0||k>=a.length)return;[a[j],a[k]]=[a[k],a[j]]})}
+// ---- แม่แบบ FT20 ตามกำหนดการ ----
+function rdTemplate(){const r=RD();if(r.steps.length&&!confirm('แทนที่คิวงานเดิมด้วยกำหนดการ FT20 (18 ขั้น)?\nสื่อที่มีอยู่ไม่ถูกลบ'))return;
+ commitL(()=>{const byName=n=>L.items.find(x=>x.name===n);
+  const mk=(k,n)=>{let it=byName(n);if(!it){const id='i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);it=lvBlank(k,id);it.name=n;L.items.push(it)}return it.id};
+  const bd=mk('slide','แบล็คดรอป'),vtr=[1,2,3].map(i=>mk('video','VTR '+i)),ph=[1,2].flatMap(y=>[1,2,3,4,5,6].map(i=>mk('slide',`ปี ${y} · ผู้แข่งขัน ${i}`))),
+   sus=[1,2,3,4].map(i=>mk('video','คลิปผู้ต้องสงสัย '+i)),rev=mk('video','คลิปเฉลยคนร้าย');
+  const cat=rdCat(),yr=n=>cat.find(e=>new RegExp('(ปี|year)\\s*(ที่)?\\s*'+n).test(e.name))||null,y1=yr(1),y2=yr(2);
+  const gm=(e,k)=>{if(!e||!e.games.length)return '';const gs=e.games;return (k==='fin'?(gs.find(g=>/ไฟนอล|final/i.test(g.name))||gs[gs.length-1]):gs[k]||'').id||''};
+  let n=0;const M=(name,items,sec)=>({id:'s'+(++n)+Date.now().toString(36),k:'media',name,items,sec:sec||0}),
+   Gm=(name,e,k)=>({id:'s'+(++n)+Date.now().toString(36),k:'game',name,ev:e?e.id:'',gid:gm(e,k)});
+  r.steps=[M('แบล็คดรอป',[bd]),M('คลิป VTR (3 คลิป)',vtr),M('แนะนำผู้เข้าแข่งขัน ปี 1 และ ปี 2',ph,5),
+   Gm('เกมที่ 1 · ปี 1',y1,0),Gm('เกมที่ 1 · ปี 2',y2,0),M('คลิปสั้นผู้ต้องสงสัย 1',[sus[0]]),
+   Gm('เกมที่ 2 · ปี 1',y1,1),Gm('เกมที่ 2 · ปี 2',y2,1),M('คลิปสั้นผู้ต้องสงสัย 2',[sus[1]]),M('แบล็คดรอป',[bd]),
+   Gm('เกมที่ 3 · ปี 1',y1,2),Gm('เกมที่ 3 · ปี 2',y2,2),M('คลิปสั้นผู้ต้องสงสัย 3',[sus[2]]),
+   Gm('ไฟนอล · ปี 1',y1,'fin'),M('คลิปสั้นผู้ต้องสงสัย 4',[sus[3]]),Gm('ไฟนอล · ปี 2',y2,'fin'),M('คลิปเฉลยคนร้าย',[rev]),M('แบล็คดรอป',[bd])];
+  r.at=-1;r.sub=0;L.pvw={...L.pvw,src:bd}},'สร้างคิวงานตามกำหนดการ FT20 แล้ว — ใส่ไฟล์ที่ “เตรียมสื่อ”');rdEdit=false;render()}
+// ---- เครื่องคุมเกม: รับคิวแล้วสลับรายการ/เกมให้เอง ----
+let cueDone=(()=>{try{return +localStorage.getItem('quiz-cue')||0}catch(e){return 0}})(),cuePend=null;
+function rdCueCheck(){if(MON||(R&&R.viewer))return;const c=L.cue;try{cueDone=Math.max(cueDone,+localStorage.getItem('quiz-cue')||0)}catch(e){}if(!c||!c.t||c.t<=cueDone)return;
+ if(!EV.list.find(e=>e.id===c.ev)){cueDone=c.t;return}
+ if(S.cur&&(c.ev!==EV.cur||c.gid!==S.cur.gid)){if(!cuePend||cuePend.t!==c.t){cuePend=c;toast('คิวงาน: ขั้นถัดไปคือ “'+(c.name||'')+'” — จบคำถามนี้แล้วกดสลับ')}return}
+ cueApply(c)}
+function cueApply(c){c=c||cuePend;if(!c)return;cueDone=c.t;try{localStorage.setItem('quiz-cue',String(c.t))}catch(e){}cuePend=null;
+ if(c.ev!==EV.cur&&EV.list.find(e=>e.id===c.ev))evSwitch(c.ev);const g=G(c.gid);if(!g){render();return}selGame=g.id;
+ if(S.cur&&S.cur.gid===g.id){render();return}
+ commit(()=>{S.cur=null;S.show=g.id;S.page=skOn()&&SKS[skFam(g)+'.title']?{gid:g.id,k:'title'}:null},'คิวงาน: ขึ้น '+g.name);atab='play'}
+function rdStrip(){const r=L.rd;if(!r||!r.steps||!r.steps.length)return '';const cur=r.steps[r.at],nx=rdNextPos(r.at,r.sub),ns=nx&&r.steps[nx[0]];
+ const pend=cuePend?`<span class="rdpend">ถัดไปต้องขึ้น <b>${esc(cuePend.name||'')}</b> ${S.cur?'— จบคำถามนี้ก่อน แล้วกด':''}<button class="pri" onclick="cueApply()" ${S.cur?'disabled':''}>สลับไปเลย</button></span>`:'';
+ return `<section class="card rdstrip"><b class="rdk">คิวงาน</b><span>ตอนนี้ <b>${cur?`${r.at+1}. ${esc(cur.name)}`:'ยังไม่เริ่ม'}</b></span><span class="rdnx">ถัดไป ${ns?`${nx[0]+1}. ${esc(ns.name)}`:'—'}</span>${pend}${L.pgm&&L.pgm.src!=='game'?'<span class="rdoff">จอเกมยังไม่ออกอากาศ — เตรียมได้เลย</span>':'<span class="rdonair">● จอเกมกำลังออกอากาศ</span>'}<small>เครื่องคุมไลฟ์กด “ถัดไป” แล้วเครื่องนี้จะสลับรายการ/เกมให้เอง</small></section>`}
+// ---- หน้าจอคิวงาน (โหมดในหน้าคุมไลฟ์) ----
+const RDIC={video:'film',slide:'monitor',break:'pause'};
+function rdBody(){const r=RD(),s=r.steps;
+ if(!s.length)return `<section class="card rdempty"><h3>ยังไม่มีคิวงาน</h3><p>คิวงานคือรายการขั้นตอนตามกำหนดการ กด “ถัดไป” (Space) ทีละขั้น ระบบขึ้นจอให้เอง ทั้งคลิป รูป และเกม — ขั้นที่เป็นเกม เครื่องคุมเกมจะสลับไปปี/เกมนั้นให้อัตโนมัติ</p>
+  <div class="row"><button class="pri big" onclick="rdTemplate()">สร้างตามกำหนดการ FT20 (18 ขั้น)</button><button onclick="rdAdd('media')">+ ขั้นสื่อ</button><button onclick="rdAdd('game')">+ ขั้นเกม</button></div></section>`;
+ const cur=s[r.at],nx=rdNextPos(r.at,r.sub),ns=nx&&s[nx[0]],srcN=n=>{const st=s[n[0]];if(!st)return '';if(st.k==='game')return rdInfo(st).txt;const it=itemOf(st.items[n[1]]);return it?it.name:''};
+ const subTxt=(st,j)=>st&&st.k==='media'&&st.items.length>1?` <small>(${j+1}/${st.items.length})</small>`:'';
+ const photoBar=cur&&cur.k==='media'&&+cur.sec>0&&r.sub<cur.items.length-1&&(itemOf(cur.items[r.sub])||{}).k==='slide'?`<div class="rdbar"><i style="animation-duration:${cur.sec}s" data-k="${r.subAt}"></i></div><small>รูปเลื่อนเองทุก ${cur.sec} วิ</small>`:'';
+ const go=`<section class="card rdgo"><div class="rdnow"><span class="lab">● ออนแอร์ตอนนี้</span><b>${cur?`${r.at+1}. ${esc(cur.name)}${subTxt(cur,r.sub)}`:'ยังไม่เริ่ม'}</b><span>${cur?esc(srcN([r.at,r.sub])):'กด ถัดไป เพื่อขึ้นขั้นที่ 1'}</span>${photoBar}</div>
+  <button class="rdnext" onclick="rdNext()" ${nx?'':'disabled'}><small>ถัดไป · Space</small><b>${ns?`${nx[0]+1}. ${esc(ns.name)}${subTxt(ns,nx[1])}`:'จบคิวงาน'}</b><span>${ns?esc(srcN(nx)):''}</span></button>
+  <div class="rdside"><button onclick="rdBack()" ${rdPrevPos(r.at,r.sub)?'':'disabled'}>◀ ย้อนกลับ</button><button onclick="rdEdit=!rdEdit;render()" class="${rdEdit?'pri':''}">${rdEdit?'เสร็จสิ้นการแก้':'แก้คิวงาน'}</button><button onclick="rdReset()" class="${rdArm==='reset'?'no':''}">${rdArm==='reset'?'กดอีกครั้งเพื่อยืนยัน':'เริ่มใหม่'}</button></div></section>`;
+ const evs=rdCat(),items=L.items.filter(x=>GRP(x.k)==='base');
+ const rows=s.map((st,i)=>{const on=i===r.at,next=nx&&nx[0]===i&&!on,inf=rdInfo(st);
+  if(rdEdit){const head=`<div class="rdh"><b class="rdn">${i+1}</b><select onchange="rdSet(${i},'k',this.value);const st=RD().steps[${i}];if(this.value==='media'){st.items=st.items||[];st.sec=st.sec||0}saveL()" aria-label="ชนิดขั้น"><option value="media" ${st.k==='media'?'selected':''}>สื่อ</option><option value="game" ${st.k==='game'?'selected':''}>เกม</option></select><input value="${esc(st.name)}" oninput="rdSet(${i},'name',this.value)" style="flex:1;min-width:10em" aria-label="ชื่อขั้น"><button onclick="rdMove(${i},-1)" ${i?'':'disabled'} aria-label="เลื่อนขึ้น">↑</button><button onclick="rdMove(${i},1)" ${i<s.length-1?'':'disabled'} aria-label="เลื่อนลง">↓</button><button class="${rdArm==='d'+i?'no':''}" onclick="rdDel(${i})">${rdArm==='d'+i?'ยืนยันลบ':'ลบ'}</button></div>`;
+   const body=st.k==='game'?`<div class="row"><label class="fld" style="flex:1">รายการ (ปี)<select onchange="rdSet(${i},'ev',this.value)"><option value="">— เลือก —</option>${evs.map(e=>`<option value="${e.id}" ${e.id===st.ev?'selected':''}>${esc(e.name)}</option>`).join('')}</select></label><label class="fld" style="flex:2">เกม<select onchange="rdSet(${i},'gid',this.value)"><option value="">— เลือก —</option>${((evs.find(e=>e.id===st.ev)||{}).games||[]).map(g=>`<option value="${g.id}" ${g.id===st.gid?'selected':''}>${esc(g.name)}</option>`).join('')}</select></label></div>${evs.length?'':'<small class="w">ยังไม่เห็นรายการจากเครื่องคุมเกม — เปิดหน้าแอดมินที่เครื่องคุมเกมและเชื่อมห้องเดียวกัน</small>'}`
+    :`<div class="rdchips">${(st.items||[]).map((id,j)=>{const it=itemOf(id);return `<span class="rdchip${it?'':' bad'}">${j+1}. ${esc(it?it.name:'(ถูกลบ)')}<button onclick="rdItemMove(${i},${j},-1)" ${j?'':'disabled'} aria-label="เลื่อนซ้าย">‹</button><button onclick="rdItemMove(${i},${j},1)" ${j<st.items.length-1?'':'disabled'} aria-label="เลื่อนขวา">›</button><button onclick="rdItemDel(${i},${j})" aria-label="เอาออก">✕</button></span>`}).join('')}
+     <select onchange="rdItemAdd(${i},this.value)" aria-label="เพิ่มสื่อ"><option value="">+ เพิ่มสื่อในขั้นนี้</option>${items.map(it=>`<option value="${it.id}">${esc(it.name)}</option>`).join('')}</select></div>
+     ${(st.items||[]).length>1?`<label class="row" style="align-items:center;font-size:13px">รูปเลื่อนเองทุก <input type="number" min="0" style="width:5em" value="${+st.sec||0}" onchange="rdSet(${i},'sec',this.value)"> วินาที <small style="color:var(--mute)">(0 = กดถัดไปเอง · คลิปวิดีโอจะค้างรอกดเสมอ)</small></label>`:''}`;
+   return `<div class="rdrow ed">${head}${body}</div>`}
+  const subs=st.k==='media'&&st.items.length>1?`<div class="rdsubs">${st.items.map((id,j)=>{const it=itemOf(id);return `<button class="${on&&r.sub===j?'on':''}" onclick="rdGo(${i},${j})" title="ขึ้นจอชิ้นนี้">${j+1}</button>`}).join('')}</div>`:'';
+  return `<div class="rdrow${on?' on':''}${next?' nx':''}${inf.ok?'':' warn'}"><b class="rdn">${i+1}</b><span class="rdic">${st.k==='game'?svi('game'):svi(RDIC[(itemOf((st.items||[])[0])||{}).k]||'monitor')}</span><div class="rdt"><b>${esc(st.name)}</b><small>${esc(inf.txt)}</small>${subs}</div>${on?'<i class="tpg">ON AIR</i>':next?'<i class="tpv">ถัดไป</i>':''}<button class="rdjump" onclick="rdGo(${i},0)">ขึ้นจอ</button></div>`}).join('');
+ const add=rdEdit?`<div class="row"><button onclick="rdAdd('media')">+ ขั้นสื่อ</button><button onclick="rdAdd('game')">+ ขั้นเกม</button><button onclick="rdTemplate()">สร้างใหม่ตามกำหนดการ FT20</button></div>`:'';
+ const miss=s.filter(st=>!rdInfo(st).ok).length;
+ return go+`<section class="card lvsec"><h3>คิวงาน ${s.length} ขั้น ${miss?`<small class="w">ยังไม่พร้อม ${miss} ขั้น — ${rdEdit?'เลือกสื่อ/เกมให้ครบ':'กด “แก้คิวงาน” หรือใส่ไฟล์ที่ “เตรียมสื่อ”'}</small>`:'<small style="color:var(--good)">พร้อมทุกขั้น</small>'}</h3><div class="rdlist">${rows}</div>${add}</section>`}
+
 function renderLive(){const root=$('v-live');if(!root)return;
  if(!$('lvTop')){const base=location.href.split(/[?#]/)[0];monSent={};
   root.innerHTML=`<div id="lvTop" class="lvtop"><div class="mon mpv"><div class="mlab">PREVIEW · ถัดไป</div><div class="scr"><iframe id="monPvw" src="${base}?view=program&mon=pvw" title="preview" onload="monReload();feedMons()"></iframe></div></div>
-  <div class="lvtake"><button id="takeBtn" class="take" onclick="take()">TAKE<small>Enter</small></button><div id="takeHint" class="takehint"></div></div>
+  <div class="lvtake"><button id="takeBtn" class="take" onclick="take()">TAKE<small>Enter</small></button><button id="rdTop" class="take rdtop" onclick="rdNext()">ถัดไป<small>Space</small></button><div id="takeHint" class="takehint"></div></div>
   <div class="mon mpg"><div class="mlab">● PROGRAM · ออนแอร์</div><div class="scr"><iframe id="monPgm" src="${base}?view=program&mon=pgm" title="program" onload="monReload();feedMons()"></iframe></div></div><div id="trBox"></div></div><div id="lvBody"></div>`;
   setTimeout(fitMons)}
- $('lvTop').classList.toggle('nostick',lvMode==='prep');
+ $('lvTop').classList.toggle('nostick',lvMode==='prep');$('lvTop').classList.toggle('rdm',lvMode==='rd');{const rt=$('rdTop');if(rt){const r=RD(),n=rdNextPos(r.at,r.sub);rt.disabled=!n}}
  {const tb=$('trBox');if(tb&&document.activeElement?.id!=='trMore'){const h=trBox();if(tb.dataset.h!==h){tb.innerHTML=h;tb.dataset.h=h}}}
- const same=sameStack(L.pvw,L.pgm),tb=$('takeBtn');tb.disabled=same;$('takeHint').textContent=same?'ตรงกับที่ออนแอร์':'PREVIEW → ไลฟ์';
+ const same=sameStack(L.pvw,L.pgm),tb=$('takeBtn');tb.disabled=same;$('takeHint').textContent=lvMode==='rd'?'PREVIEW = ขั้นถัดไป':same?'ตรงกับที่ออนแอร์':'PREVIEW → ไลฟ์';
  const ae=document.activeElement?.id,aSel=ae&&$(ae)&&'selectionStart' in $(ae)?$(ae).selectionStart:null;
  const by=k=>L.items.filter(x=>x.k===k);
  const sec=(t,h)=>`<section class="card lvsec"><h3>${t}</h3>${h}</section>`;
@@ -1851,9 +1963,9 @@ function renderLive(){const root=$('v-live');if(!root)return;
  probeAll();
  const tkOnPv=L.pvw.tk!=null,tkOnPg=L.pgm.tk!=null;
  const pgIt=itemOf(L.pgm.src);
- const modeBar=`<div class="lvmode"><button class="${lvMode==='live'?'on':''}" onclick="setLvMode('live')">● ไลฟ์</button><button class="${lvMode==='prep'?'on':''}" onclick="setLvMode('prep')">เตรียมสื่อและลิงก์</button><div class="lvstatus"><span>${lvGameLine()}</span><span class="net-s">${R?(netState==='ok'?'<b style="color:var(--good)">● เชื่อมห้อง '+esc(R.room)+'</b>':'<b style="color:var(--bad)">● '+esc(netState||'กำลังเชื่อมต่อ…')+'</b>'):'<b style="color:var(--warn)">● ยังไม่เชื่อมห้อง</b>'}</span></div></div>`;
+ const modeBar=`<div class="lvmode"><button class="${lvMode==='rd'?'on':''}" onclick="setLvMode('rd')">▶ คิวงาน</button><button class="${lvMode==='live'?'on':''}" onclick="setLvMode('live')">สลับเอง</button><button class="${lvMode==='prep'?'on':''}" onclick="setLvMode('prep')">เตรียมสื่อและลิงก์</button><div class="lvstatus"><span>${lvGameLine()}</span><span class="net-s">${R?(netState==='ok'?'<b style="color:var(--good)">● เชื่อมห้อง '+esc(R.room)+'</b>':'<b style="color:var(--bad)">● '+esc(netState||'กำลังเชื่อมต่อ…')+'</b>'):'<b style="color:var(--warn)">● ยังไม่เชื่อมห้อง</b>'}</span></div></div>`;
  if(DG&&DG.on){fitMons();feedMons();return}
- $('lvBody').innerHTML=lvMode==='prep'?`${modeBar}${prepTop()}<div class="lvcols"><div>${prepSec('base')}</div><div>${prepSec('ov')}${prepSec('au')}</div></div>
+ $('lvBody').innerHTML=lvMode==='rd'?modeBar+rdBody():lvMode==='prep'?`${modeBar}${prepTop()}<div class="lvcols"><div>${prepSec('base')}</div><div>${prepSec('ov')}${prepSec('au')}</div></div>
  ${sec('ลิงก์สำหรับ OBS / vMix / เครื่องอื่น',lvLinks())}`:`${modeBar}${lvGuide?`<section class="card lvguide"><div class="row"><h3 style="margin-right:auto">เริ่มใช้ใน 3 ขั้น</h3><button onclick="hideGuide()">ไม่ต้องแสดงอีก</button></div><ol class="gsteps"><li><b>เพิ่มสื่อ</b><span>โหมด <a href="#" onclick="setLvMode('prep');return false">เตรียมสื่อ</a> › เพิ่มวิดีโอ เสียง รูป แถบชื่อ</span></li><li><b>เลือกจอ</b><span>แตะการ์ด หรือกดเลข 1–9 → ขึ้นกรอบขาว PREVIEW</span></li><li><b>กด TAKE</b><span>หรือ Enter → ขึ้นกรอบแดง PROGRAM (ออนแอร์)</span></li></ol></section>`:''}<div class="lvcols"><div> ${sec('จอหลัก <small>แตะหรือกดเลข 1–9 → PREVIEW → TAKE · ลากการ์ดเพื่อสลับตำแหน่ง</small>',`<div class="lvopts"><button class="chip ${lvLock?'on':''}" onclick="lvLockT()" title="กันเผลอลากการ์ดระหว่างไลฟ์">${svi(lvLock?'lock':'unlock')} ${lvLock?'ล็อกตำแหน่งอยู่':'ล็อกตำแหน่ง'}</button><button class="chip ${L.autoNext?'on':''}" onclick="lvAutoT()" title="หลังกด TAKE จะเลือกการ์ดถัดไปเข้า PREVIEW ให้ (เหมือนคิวรันโชว์)">${svi('skip')} เลื่อนคิวอัตโนมัติ${L.autoNext?' · เปิด':''}</button></div><div class="lvgrid" data-g="base" data-drop="base" data-lock="${lvLock?1:0}">${baseTiles}</div>`)}
  ${sec('ฉุกเฉิน',`<div class="row"><button class="no big" onclick="lvPanic()">⛔ เอากราฟิกซ้อนลงทั้งหมด (Esc)</button>${pgIt&&pgIt.k==='video'?`<button onclick="lvRestart()">⟲ เล่นวิดีโอใหม่ตั้งแต่ต้น</button>`:''}${pgIt&&pgIt.k==='break'&&L.pgm.cdEnd?`<button onclick="lvAddMin(1)">⏱ +1 นาที</button><button onclick="lvAddMin(-1)">−1 นาที</button>`:''}</div><div style="font-size:13px;color:var(--mute)">ปุ่มนี้ไม่ผ่าน PREVIEW · ใช้ตอนกราฟิกค้างหรือขึ้นผิด · คีย์ลัด: 1–9 เลือกจอ · Enter = TAKE · Esc = เอากราฟิกซ้อนลง</div>`)}
 </div><div> ${sec('กราฟิกซ้อน <small>แตะเพื่อใส่/เอาออก · ขึ้นพร้อม TAKE</small>',`<div class="lvgrid" data-g="ov" data-drop="ov" data-lock="${lvLock?1:0}">${ovT||'<div class="empty">ยังไม่มีแถบชื่อหรือโลโก้ — เพิ่มที่โหมด เตรียมสื่อ</div>'}</div>
@@ -1863,8 +1975,8 @@ function renderLive(){const root=$('v-live');if(!root)return;
 </div></div>`;
  if(ae&&$(ae)&&ae!=='takeBtn'){$(ae).focus();try{if(aSel!=null)$(ae).setSelectionRange(aSel,aSel)}catch(e){}}
  fitMons();feedMons()}
-document.addEventListener('keydown',e=>{if(view!=='live'||e.ctrlKey||e.metaKey||e.altKey)return;const tg=e.target;if(tg&&/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))return;if(e.key==='Enter'){e.preventDefault();take()}else if(/^[1-9]$/.test(e.key)&&LVKEYS[+e.key-1]){e.preventDefault();lvBase(LVKEYS[+e.key-1])}else if(e.key==='Escape'){e.preventDefault();lvPanic()}});
-var LVKEYS=[],lvMode=(()=>{try{return localStorage.getItem('quiz-lvmode')||'live'}catch(e){return 'live'}})(),lvGuide=(()=>{try{return localStorage.getItem('quiz-lvguide')!=='0'}catch(e){return true}})();
+document.addEventListener('keydown',e=>{if(view!=='live'||e.ctrlKey||e.metaKey||e.altKey)return;const tg=e.target;if(tg&&/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))return;if(e.key===' '&&lvMode==='rd'&&!e.repeat){e.preventDefault();e.shiftKey?rdBack():rdNext()}else if(e.key==='Enter'){e.preventDefault();take()}else if(/^[1-9]$/.test(e.key)&&LVKEYS[+e.key-1]){e.preventDefault();lvBase(LVKEYS[+e.key-1])}else if(e.key==='Escape'){e.preventDefault();lvPanic()}});
+var LVKEYS=[],lvMode=(()=>{try{return localStorage.getItem('quiz-lvmode')||'rd'}catch(e){return 'live'}})(),lvGuide=(()=>{try{return localStorage.getItem('quiz-lvguide')!=='0'}catch(e){return true}})();
 function prepTop(){const sts=L.items.map(itState),c=k=>sts.filter(s=>s[0]===k).length,nm=c('miss'),nb=c('bad'),nu=c('up'),tot=L.items.length;
  const sum=!tot?'ยังไม่มีสื่อ — ลากไฟล์จากคอมมาวาง หรือกดปุ่ม ＋ ในแต่ละกลุ่ม':`<b>พร้อมใช้ ${c('ok')}/${tot}</b>${nm?` · <span class="w">ยังไม่มีไฟล์ ${nm}</span>`:''}${nb?` · <span class="b">เปิดไฟล์ไม่ได้ ${nb}</span>`:''}${nu?` · กำลังอัปโหลด ${nu}`:''}${!nm&&!nb&&!nu?' · ทุกอย่างพร้อมขึ้นจอ':''}`;
  return `<section class="card prepbar ${nb?'bad':nm?'warn':tot?'ok':''}"><div class="psum">${sum}</div><div class="row" style="align-items:center"><label class="upl">${svi('upload')} เพิ่มไฟล์จากเครื่อง (เลือกหลายไฟล์ได้)<input type="file" multiple accept="image/*,video/*,audio/*" hidden onchange="lvAddFiles(this.files);this.value=''"></label><button onclick="probeAll(1)">${svi('check')} ตรวจไฟล์ทั้งหมดอีกครั้ง</button><span class="phint">หรือลากไฟล์ภาพ/วิดีโอ/เสียงจากคอมมาวางในกลุ่มที่ต้องการ · ลาก ${svi('grip')} เพื่อเรียงลำดับ — ลำดับนี้คือลำดับการ์ดและเลขคีย์ลัดในหน้าไลฟ์</span></div></section>`}
