@@ -78,6 +78,13 @@ html.viewer .scene-wrap,html.clear .scene-wrap{position:fixed;inset:0;width:100v
 html.viewer #v-scene.themed,html.clear #v-scene.themed{padding:0;min-height:0}
 .scene-cv{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
 #v-stage>.scene-wrap{width:min(100%,calc((100vh - 96px)*16/9));margin:0 auto}
+html.gamefull,html.gamefull body{background:#000!important;overflow:hidden}html.gamefull body{padding:0}html.gamefull nav{display:none}
+html.gamefull #v-stage{position:fixed;inset:0;padding:0!important;min-height:0;display:flex;align-items:center;justify-content:center;background:#000!important;cursor:none}
+html.gamefull #v-stage>.scene-wrap{position:relative;width:min(100vw,calc(100vh*16/9));height:auto;aspect-ratio:16/9;margin:0}
+html.gamefull.gmouse #v-stage{cursor:default}
+.gbar{position:fixed;top:10px;right:10px;z-index:50;display:none;gap:6px;opacity:0;transition:opacity .25s}html.gamefull .gbar{display:flex}html.gamefull.gmouse .gbar{opacity:1}
+html.viewer .gbar{display:none!important}
+.gbar button{background:rgba(0,0,0,.65);color:#fff;border:1px solid rgba(255,255,255,.3);font-size:13px;padding:7px 12px;border-radius:8px}
 .skin-cv{position:absolute;inset:0;overflow:hidden;background:#111}.skbg{position:absolute;inset:0;background-size:100% 100%;display:flex;align-items:center;justify-content:center}.skload{font:600 34px Kanit,sans-serif;color:#777}
 .ske{position:absolute;display:flex;align-items:center;box-sizing:border-box;padding:6px 18px;line-height:1.32;overflow:hidden;overflow-wrap:anywhere;white-space:pre-wrap;letter-spacing:0}
 .ske .skt{display:block;width:100%}.ske.sktile{padding:0;overflow:visible}.ske.sktile .skt{line-height:1}
@@ -504,6 +511,7 @@ svg.svi.m1{color:#f5c542}svg.svi.m2{color:#cfd4dc}svg.svi.m3{color:#d38b4a}
 <button class="exitclear" id="exitClear" hidden onclick="setClear(false)">ออกจากโหมดโปร่งใส (Esc)</button>
 <main id="v-admin"></main>
 <main id="v-stage" class="themed" hidden></main>
+<div class="gbar" id="gbar"><button onclick="gFull()">⛶ เต็มจอ (F)</button><button onclick="go('admin')">✕ กลับหน้าแอดมิน</button></div>
 <main id="v-board" class="themed" hidden></main>
 <main id="v-scene" class="themed" hidden></main>
 <main id="v-design" hidden></main>
@@ -713,7 +721,7 @@ const G=id=>S.games.find(g=>g.id===id), T=id=>S.teams.find(t=>t.id===id);
 const curQ=()=>S.cur&&G(S.cur.gid).questions.find(q=>q.id===S.cur.qid);
 let view='admin',selGame='g1',confirmReset=null,confirmAll=false;
 function pulse(id,c,ms){const e=$(id);if(!e)return;e.classList.remove(c);void e.offsetWidth;e.classList.add(c);clearTimeout(e._pt);e._pt=setTimeout(()=>e.classList.remove(c),ms)}
-function go(v){view=v;setTimeout(()=>pulse('v-'+v,'anim',700));['admin','stage','board','scene','design','live','program'].forEach(x=>{$('v-'+x).hidden=x!==v;$('t-'+x)?.classList.toggle('on',x===v)});render()}
+function go(v){view=v;if(v!=='stage')gMode(false);setTimeout(()=>pulse('v-'+v,'anim',700));['admin','stage','board','scene','design','live','program'].forEach(x=>{$('v-'+x).hidden=x!==v;$('t-'+x)?.classList.toggle('on',x===v)});render()}
 
 function award(tid,pts,why){const t=T(tid);t.score+=pts;
  S.history.push({gid:S.cur.gid,qid:S.cur.qid,tid,pts,why,at:Date.now()})}
@@ -1069,7 +1077,7 @@ function stageContent(){const c=S.cur,q=curQ();let h;
  return {kind:c?'q':(S.show==='shop'||(S.show&&G(S.show)&&G(S.show).tiles)?'tiles':'idle'),html:h}}
 let lastRev={};function revKey(){const c=S.cur;return c?'q'+c.qid:'s'+(S.show||'')}
 function revCheck(id){const k=revKey();if(lastRev[id]!==k){lastRev[id]=k;setTimeout(()=>pulse(id,'reveal',1600))}}
-function renderStage(){revCheck('v-stage');const lv=skOn()&&skLive();if(lv){const h=skWrap(lv.scr,lv.ctx);if($('v-stage').dataset.h!==h){$('v-stage').innerHTML=h;$('v-stage').dataset.h=h;fitScene();skFit()}return}$('v-stage').dataset.h='';$('v-stage').innerHTML=`<div class="stage">${stageContent().html}</div>`}
+function renderStage(){revCheck('v-stage');const lv=skOn()&&skLive();gMode(!!lv);if(lv){const h=skWrap(lv.scr,lv.ctx);if($('v-stage').dataset.h!==h){$('v-stage').innerHTML=h;$('v-stage').dataset.h=h;fitScene();skFit()}return}$('v-stage').dataset.h='';$('v-stage').innerHTML=`<div class="stage">${stageContent().html}</div>`}
 // ================= ระบบธีม / ออกแบบหน้าตา (ปรับได้ทีละเกม/ทีละข้อ) =================
 const FONTS=['Mitr','Sarabun','Kanit','Prompt','Pridi','Chakra Petch','Bai Jamjuree','Special Elite','Itim','Mali'];
 const TH0={fd:'Prompt',fb:'Prompt',text:'#ffffff',bg:'#0b1020',bgImg:'',accent:'#7dd3fc',panel:'#0b1020',panelA:62,line:'#6b7794',good:'#22a35a',bad:'#d9534f',size:1,shadow:true,
@@ -1393,6 +1401,11 @@ function tick(){const c=S.cur;if(!c||(!c.timerEnd&&c.paused==null))return;const 
  document.querySelectorAll(view==='admin'?'#admTimer,#stTimer,.sk-timer':'#stTimer,.sk-timer').forEach(el=>{el.textContent=c.timerEnd?(s>0?s+' วิ':'หมดเวลา'):'⏸ '+s+' วิ';el.style.color=s<=5?'var(--bad)':''})}
 setInterval(tick,250);
 window.addEventListener('storage',e=>{if(e.key===KEY){try{S=JSON.parse(e.newValue);render()}catch(_){}}});
+function gMode(on){document.documentElement.classList.toggle('gamefull',on&&view==='stage')}
+function gFull(){const d=document;if(d.fullscreenElement)d.exitFullscreen();else d.documentElement.requestFullscreen?.().catch(()=>{})}
+let gMT;addEventListener('mousemove',()=>{if(!document.documentElement.classList.contains('gamefull'))return;document.documentElement.classList.add('gmouse');clearTimeout(gMT);gMT=setTimeout(()=>document.documentElement.classList.remove('gmouse'),2000)});
+document.addEventListener('keydown',e=>{if(view!=='stage'||!document.documentElement.classList.contains('gamefull'))return;const tg=e.target;if(tg&&/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))return;if(e.key==='f'||e.key==='F'){e.preventDefault();gFull()}});
+addEventListener('resize',()=>{if(view==='stage'&&skOn())requestAnimationFrame(()=>{fitScene();skFit()})});
 function setClear(on){if(on&&view==='admin')go('stage');document.documentElement.classList.toggle('clear',on);$('exitClear').hidden=!on}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setClear(false)});
 // ===================== ไอคอนเส้น (SVG) แทนอิโมจิ — แปลงอัตโนมัติหลังวาดหน้าจอ =====================
@@ -1463,8 +1476,8 @@ const SKE={
  'fin.ans':{ans:ske(300,230,1260,470,{fs:70}),st:ske(300,760,1260,200,{fs:56,c:'#9f1717'})}};
 const SKN={meta:'ป้ายข้อ/คะแนน',timer:'เวลา',q:'คำถาม',c0:'ตัวเลือก 1',c1:'ตัวเลือก 2',c2:'ตัวเลือก 3',c3:'ตัวเลือก 4',st:'สถานะ / ผู้ได้คะแนน',ans:'เฉลย',img:'รูป',parts:'ส่วนที่ตอบ',pts:'คะแนน/คำใบ้',f0:'ผู้เข้ารอบ 1',f1:'ผู้เข้ารอบ 2'};
 const skN=(scr,k)=>/^t\d+$/.test(k)?'ช่อง '+(+k.slice(1)+1):scr==='g2.q'&&/^c\d$/.test(k)?'คำใบ้ '+(+k.slice(1)+1):SKN[k]||k;
-function skS(){return S.skin||(S.skin={on:false,map:{},bg:{},L:{},fth:'Sarabun',fnum:'League Spartan'})}
-const skOn=()=>!!(S.skin&&S.skin.on);
+function skS(){return S.skin||(S.skin={on:true,map:{},bg:{},L:{},fth:'Sarabun',fnum:'League Spartan'})}
+const skOn=()=>!(S.skin&&S.skin.on===false);
 function skFam(g){if(!g)return '';const m=(S.skin&&S.skin.map||{})[g.id];if(m!=null)return m==='none'?'':m;
  const ty=g.questions.map(qType);return ty.includes('clue')?'g2':ty.includes('parts')?'g3':g.tiles?'g1':'fin'}
 function skEff(scr,k){const d=(SKE[scr]||{})[k];const o=((skS().L||{})[scr]||{})[k];return d?Object.assign({},d,o||{}):null}
