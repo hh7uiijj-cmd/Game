@@ -3,6 +3,7 @@
 <title>เกมตอบคำถามแย่งคะแนน</title>
 <script>try{const q=new URLSearchParams(location.search);if(!(q.has('mon')||(q.get('db')&&['program','board','stage','scene'].includes(q.get('view'))))&&sessionStorage.getItem('quiz-gate')!=='7cbe54dc4d6607d63b454709e5f78cfef92a921e903f1721d1ce1a9830b63fda')document.documentElement.classList.add('locked')}catch(e){document.documentElement.classList.add('locked')}</script>
 <meta name="claude:search" content="Game-show quiz controller with an admin panel, transparent OBS game screen, scoreboard and a live stream control page with preview, take and program monitors. Operators run question rounds, award points and put lower thirds, logos, tickers and break countdowns on air. Broadcast look in black, red and white.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Sarabun:wght@700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;600&family=Sarabun:wght@400;600&family=Kanit:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Prompt:wght@400;600&family=Pridi:wght@400;600&family=Chakra+Petch:wght@400;600&family=Itim&family=Mali:wght@400;600&family=Special+Elite&family=Open+Sans:wght@400;600;700&family=Bai+Jamjuree:wght@400;600;700&display=swap">
 <style>
 /* Layout: แท็บด้านบน (แอดมิน / จอเกม / บอร์ดคะแนน) · แอดมินเป็นแผงควบคุมสองคอลัมน์ */
@@ -76,6 +77,25 @@ html.viewer .themed,html.clear .themed{min-height:100vh;padding:0 16px}
 html.viewer .scene-wrap,html.clear .scene-wrap{position:fixed;inset:0;width:100vw;height:100vh;aspect-ratio:auto}
 html.viewer #v-scene.themed,html.clear #v-scene.themed{padding:0;min-height:0}
 .scene-cv{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#v-stage>.scene-wrap{width:min(100%,calc((100vh - 96px)*16/9));margin:0 auto}
+.skin-cv{position:absolute;inset:0;overflow:hidden;background:#111}.skbg{position:absolute;inset:0;background-size:100% 100%;display:flex;align-items:center;justify-content:center}.skload{font:600 34px Kanit,sans-serif;color:#777}
+.ske{position:absolute;display:flex;align-items:center;box-sizing:border-box;padding:6px 18px;line-height:1.32;overflow:hidden;overflow-wrap:anywhere;white-space:pre-wrap;letter-spacing:0}
+.ske .skt{display:block;width:100%}.ske.sktile{padding:0;overflow:visible}.ske.sktile .skt{line-height:1}
+.ske.sktile.done{background:rgba(0,0,0,.55)}.ske.sktile.done .skt,.ske.sktile.done .skcirc{opacity:.3}.ske.sktile.done .skimg{filter:grayscale(1) brightness(.45)}
+.stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);border:7px solid #e1121e;color:#e1121e;font:900 58px 'League Spartan',sans-serif;line-height:1;padding:10px 20px 4px;letter-spacing:.06em;background:rgba(255,255,255,.9);border-radius:10px;font-style:normal;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.skimg{position:absolute;inset:0;background-size:cover;background-position:center;border-radius:inherit}.skimg.none{background:#2b2b2b;display:flex;align-items:center;justify-content:center;color:#bbb;font:600 30px Kanit,sans-serif;text-align:center;padding:20px}
+.skcirc{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-size:inherit;line-height:1;padding-top:.08em;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.ske.wrong .skt{text-decoration:line-through;text-decoration-color:#e1121e;text-decoration-thickness:7px;opacity:.4}.skl{color:#9f1717;margin-right:.35em}
+.ske.shut .sknum{font-family:var(--sknum);font-weight:800;font-size:1.9em;line-height:1}
+.skparts{display:flex;gap:14px;width:100%;justify-content:center}.skparts span{border:3px solid #111;border-radius:40px;padding:2px 22px;background:#fff}.skparts span.ok{background:#1f8f3a;border-color:#1f8f3a;color:#fff}.skparts span.no{opacity:.45;text-decoration:line-through}
+.skal{width:100%;display:flex;flex-direction:column;gap:.25em}.skal b{color:#9f1717}
+.skfn{display:block;font-size:1.05em}.skfs{display:block;font-size:.8em;opacity:.9}
+.ske.ed{outline:3px dashed rgba(225,18,30,.9);outline-offset:-3px;cursor:move;touch-action:none}.ske.ed.sel{outline:4px solid #e1121e;box-shadow:0 0 0 9999px rgba(0,0,0,.18)}.ske.ed.empty::after{content:attr(data-n);color:#e1121e;font:700 26px Kanit,sans-serif;background:rgba(255,255,255,.85);padding:2px 10px}
+.skh{position:absolute;right:0;bottom:0;width:30px;height:30px;background:#e1121e;cursor:nwse-resize;z-index:2}
+.skin-ed{display:flex;flex-direction:column;gap:16px}.skin-main{display:grid;grid-template-columns:200px minmax(0,1fr) 300px;gap:14px;align-items:start}@media(max-width:1200px){.skin-main{grid-template-columns:170px minmax(0,1fr)}.skin-main>.skin-insp{grid-column:1/-1}}.skin-list{display:flex;flex-direction:column;gap:10px;max-height:78vh;overflow:auto;padding-right:4px}
+.skin-main .scene-wrap{border:1px solid #333}.skin-insp{display:flex;flex-direction:column;gap:10px}.skin-insp h4{margin:0;font-size:18px}.skgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.skgrid label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mute)}.skgrid input,.skgrid select{width:100%}
+.skgrp{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}.skgrp>b{font-size:14px}.skscrs{display:flex;flex-direction:column;gap:6px}.skscrs button{display:flex;align-items:center;gap:8px;padding:4px!important;font-size:13px!important;width:100%;text-align:left}.skscrs button.on{outline:3px solid #e1121e}
+.skth{display:block;flex:none;width:72px;height:40px;background:#222 center/cover}
 .sc-el{position:absolute;background:none!important}
 .sc-el .stage{min-height:0!important;padding:0!important}
 .sc-el .board{margin:0;max-width:none}
@@ -698,7 +718,7 @@ function go(v){view=v;setTimeout(()=>pulse('v-'+v,'anim',700));['admin','stage',
 function award(tid,pts,why){const t=T(tid);t.score+=pts;
  S.history.push({gid:S.cur.gid,qid:S.cur.qid,tid,pts,why,at:Date.now()})}
 // ---------- flow actions ----------
-function startQ(gid,qid){commit(()=>{atab='play';const g=G(gid);g.status='play';S.show=gid;
+function startQ(gid,qid){commit(()=>{atab='play';S.page=null;const g=G(gid);g.status='play';S.show=gid;
  S.cur={gid,qid,phase:g.buzz?'steal':'shown',answerer:null,buzz:[],stealer:null,result:null,timerEnd:null,clues:(qType(G(gid).questions.find(z=>z.id===qid)||{})==='clue'?0:1),wrong:[]}},`ขึ้นคำถาม ${qid} (${G(gid).name})`)}
 const timeFor=q=>{const c=S.cur;if(c&&c.timeLen!=null&&c.qid===q.id)return +c.timeLen;if(q.time!=null&&q.time!=='')return Math.max(0,+q.time||0);const g=S.games.find(x=>x.questions.some(z=>z.id===q.id));return g&&+g.time>0?+g.time:0};
 function timerAdd(n){if(!S.cur)return;commit(()=>{const c=S.cur;if(c.timerEnd)c.timerEnd+=n*1000;else if(c.paused!=null)c.paused=Math.max(0,c.paused+n*1000)},`ปรับเวลา ${n>0?'+':''}${n} วิ`)}
@@ -741,7 +761,7 @@ function noSteal(){commit(()=>{const a=S.cur.awards||[];S.cur.result=a.length?{t
 function endRound(){if(!S.cur||!curQ()){commit(()=>{S.cur=null},'จบรอบ');return}commit(()=>{const g=G(S.cur.gid);const qq=curQ();qq.done=true;qq.winner=(S.cur.result&&S.cur.result.tid)||null;
  if(g.questions.every(q=>q.done)){g.status='lock';log(`ล็อก ${g.name} (เล่นครบทุกข้อ)`)}else g.status='free';S.cur=null},'จบรอบ')}
 function setTiles(gid,on){commit(()=>{G(gid).tiles=on;if(on&&!S.cur)S.show=gid},`${on?'เปิด':'ปิด'}โหมดแผ่นป้าย ${G(gid).name}`)}
-function showBoard(gid){commit(()=>{S.show=gid},`ขึ้นกระดานแผ่นป้าย ${G(gid).name}`)}
+function showBoard(gid){commit(()=>{S.show=gid;S.page=null},`ขึ้นกระดานแผ่นป้าย ${G(gid).name}`)}
 function lockNow(gid){commit(()=>{G(gid).status='lock';if(S.cur&&S.cur.gid===gid)S.cur=null},`ล็อก ${G(gid).name}`)}
 function resetGame(gid,clear){commit(()=>{const g=G(gid);g.status='free';g.questions.forEach(q=>{q.done=false;delete q.winner});
  if(clear){S.history.filter(h=>h.gid===gid).forEach(h=>T(h.tid).score-=h.pts);S.history=S.history.filter(h=>h.gid!==gid)}confirmReset=null},
@@ -1027,8 +1047,8 @@ function renderAdmin(){
     ${formErr?`<div style="color:var(--bad)">${esc(formErr)}</div>`:''}
     <div class="row"><button class="pri" onclick="saveDraft()">${editing?'บันทึกการแก้ไข':'เพิ่มคำถาม'}</button>${editing?'<button onclick="cancelEdit()">ยกเลิก</button>':''}</div></section>`:''}`;
   const col=(...a)=>`<div style="display:flex;flex-direction:column;gap:16px;min-width:0">${a.join('')}</div>`;
-  const tabs=`<div class="row" style="margin-bottom:14px">${[['play','🎮 คุมเกม'],['prep','📝 เตรียมเกม (คำถาม/ทีม)'],['conn','🔗 เชื่อมต่อ / ลิงก์ OBS']].map(([k,n])=>`<button ${atab===k?'class="pri"':''} style="font-size:16px;padding:10px 18px" onclick="setAtab('${k}')">${n}</button>`).join('')}</div>`;
-  const body=atab==='prep'?prepBody():atab==='conn'?`<div style="max-width:760px;display:flex;flex-direction:column;gap:16px">${obsCard()}</div>`:`<div class="grid">${col(preflight(),admScreen())}${col(scoreCard,logCard)}</div>`;
+  const tabs=`<div class="row" style="margin-bottom:14px">${[['play','🎮 คุมเกม'],['prep','📝 เตรียมเกม (คำถาม/ทีม)'],['skin','🖼 หน้าจอ Canva'],['conn','🔗 เชื่อมต่อ / ลิงก์ OBS']].map(([k,n])=>`<button ${atab===k?'class="pri"':''} style="font-size:16px;padding:10px 18px" onclick="setAtab('${k}')">${n}</button>`).join('')}</div>`;
+  const body=atab==='prep'?prepBody():atab==='skin'?skinEditor():atab==='conn'?`<div style="max-width:760px;display:flex;flex-direction:column;gap:16px">${obsCard()}</div>`:`<div class="grid">${col(preflight(),skPlayCard(),admScreen())}${col(scoreCard,logCard)}</div>`;
   $('v-admin').innerHTML=auBar()+evBar()+evDash()+tabs+body;
  }
 let admMode=false;
@@ -1049,7 +1069,7 @@ function stageContent(){const c=S.cur,q=curQ();let h;
  return {kind:c?'q':(S.show==='shop'||(S.show&&G(S.show)&&G(S.show).tiles)?'tiles':'idle'),html:h}}
 let lastRev={};function revKey(){const c=S.cur;return c?'q'+c.qid:'s'+(S.show||'')}
 function revCheck(id){const k=revKey();if(lastRev[id]!==k){lastRev[id]=k;setTimeout(()=>pulse(id,'reveal',1600))}}
-function renderStage(){revCheck('v-stage');$('v-stage').innerHTML=`<div class="stage">${stageContent().html}</div>`}
+function renderStage(){revCheck('v-stage');const lv=skOn()&&skLive();if(lv){const h=skWrap(lv.scr,lv.ctx);if($('v-stage').dataset.h!==h){$('v-stage').innerHTML=h;$('v-stage').dataset.h=h;fitScene();skFit()}return}$('v-stage').dataset.h='';$('v-stage').innerHTML=`<div class="stage">${stageContent().html}</div>`}
 // ================= ระบบธีม / ออกแบบหน้าตา (ปรับได้ทีละเกม/ทีละข้อ) =================
 const FONTS=['Mitr','Sarabun','Kanit','Prompt','Pridi','Chakra Petch','Bai Jamjuree','Special Elite','Itim','Mali'];
 const TH0={fd:'Prompt',fb:'Prompt',text:'#ffffff',bg:'#0b1020',bgImg:'',accent:'#7dd3fc',panel:'#0b1020',panelA:62,line:'#6b7794',good:'#22a35a',bad:'#d9534f',size:1,shadow:true,
@@ -1368,9 +1388,9 @@ document.addEventListener('pointermove',e=>{if(!drag)return;
 document.addEventListener('pointerup',()=>{if(!drag)return;const d=drag;drag=null;const r=v=>Math.round(v*2)/2;
  if(d.mode==='move'&&d.nx!=null){setTheme(d.k+'X',r(d.nx));setTheme(d.k+'Y',r(d.ny));renderDesign()}
  else if(d.mode==='size'&&d.nw!=null){setTheme(d.k+'W',r(d.nw));renderDesign()}});
-function render(){if(typeof gateDraw==='function')gateDraw();if(typeof gateNeed==='function'&&gateNeed())return;applyTheme();if(view==='admin'){const a=document.activeElement?.id;renderAdmin();if(a&&$(a))$(a).focus()}if(view==='stage')renderStage();if(view==='board')renderBoard();if(view==='scene')renderScene();if(view==='design')renderDesign();if(view==='program')renderProgram();if(view==='live')renderLive();tick();try{iconize(document.body)}catch(e){}}
+function render(){if(SKD)return;if(typeof gateDraw==='function')gateDraw();if(typeof gateNeed==='function'&&gateNeed())return;applyTheme();if(view==='admin'){const a=document.activeElement?.id;renderAdmin();if(a&&$(a))$(a).focus()}if(view==='stage')renderStage();if(view==='board')renderBoard();if(view==='scene')renderScene();if(view==='design')renderDesign();if(view==='program')renderProgram();if(view==='live')renderLive();tick();try{iconize(document.body)}catch(e){}if(view==='admin'&&atab==='skin'){fitScene();skFit()}}
 function tick(){const c=S.cur;if(!c||(!c.timerEnd&&c.paused==null))return;const s=c.timerEnd?Math.max(0,Math.ceil((c.timerEnd-Date.now())/1000)):Math.ceil(c.paused/1000);
- document.querySelectorAll(view==='admin'?'#admTimer,#stTimer':'#stTimer').forEach(el=>{el.textContent=c.timerEnd?(s>0?s+' วิ':'หมดเวลา'):'⏸ '+s+' วิ';el.style.color=s<=5?'var(--bad)':''})}
+ document.querySelectorAll(view==='admin'?'#admTimer,#stTimer,.sk-timer':'#stTimer,.sk-timer').forEach(el=>{el.textContent=c.timerEnd?(s>0?s+' วิ':'หมดเวลา'):'⏸ '+s+' วิ';el.style.color=s<=5?'var(--bad)':''})}
 setInterval(tick,250);
 window.addEventListener('storage',e=>{if(e.key===KEY){try{S=JSON.parse(e.newValue);render()}catch(_){}}});
 function setClear(on){if(on&&view==='admin')go('stage');document.documentElement.classList.toggle('clear',on);$('exitClear').hidden=!on}
@@ -1416,6 +1436,146 @@ function iconize(root){root=root||document.body;if(!root)return;
   const v=n.nodeValue;let h='',last=0;v.replace(EMRE,(m,e,i)=>{h+=esc(v.slice(last,i))+(e&&EMI[e]?svi(EMI[e]):'');last=i+m.length;return m});h+=esc(v.slice(last));
   if(h===esc(v))continue;const t=document.createElement('template');t.innerHTML=h;p.replaceChild(t.content,n)}
  root.querySelectorAll&&root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el=>['placeholder','title','aria-label'].forEach(a=>{const v=el.getAttribute(a);if(v&&EMT.test(v))el.setAttribute(a,v.replace(EMRE,'').trim())}))}
+
+// ===================== สกินหน้าจอ Canva (FT20 · ปฏิบัติการล่าจอมโจร) =====================
+// ภาพพื้นหลังเก็บใน Firebase rooms/_skin-ft20/{key}.d (webp) · ข้อความ/รูปของแต่ละข้อวาดทับตามตำแหน่งที่ปรับได้ (S.skin.L)
+const SKDB='https://game-f57a0-default-rtdb.asia-southeast1.firebasedatabase.app',SKPATH='/rooms/_skin-ft20/';
+const SKF={g1:'เกม 1 · เปิดรหัสลับ',g2:'เกม 2 · ใครคือผู้ต้องสงสัย',g3:'เกม 3 · ใครอยู่เบื้องหลังปริศนา',fin:'ไฟนอล · การสืบสวนครั้งสุดท้าย'};
+const SKS={'g1.title':['ชื่อเกม','p01'],'g1.rules':['กติกา','p02'],'g1.board':['กระดานแฟ้ม','p03'],'g1.q.mc':['คำถามมีตัวเลือก','p04'],'g1.q.open':['คำถามตอบสั้น','p05'],'g1.ans':['เฉลย','p06'],
+ 'g2.title':['ชื่อเกม','p07'],'g2.rules':['กติกา','p08'],'g2.board':['จอคำใบ้ก่อนเริ่ม','p09'],'g2.q':['เปิดคำใบ้','p10'],'g2.ans':['เฉลย (รูปในทีวี)','p11'],
+ 'g3.title':['ชื่อเกม','p12'],'g3.rules':['กติกา','p13'],'g3.board':['กระดานภาพ 1–6','p14'],'g3.q':['ภาพปริศนา','p15'],'g3.ans':['เฉลย','p16'],
+ 'fin.title':['ชื่อรอบ','p17'],'fin.q':['คำถามไฟนอล','p18'],'fin.ans':['เฉลยไฟนอล','p18']};
+const ske=(x,y,w,h,o)=>Object.assign({x,y,w,h,fs:56,c:'#111111',al:'center',ff:'th',fw:700,bg:'',r:0},o||{});
+const SKBOX={bg:'rgba(10,10,10,.78)',c:'#ffffff',r:18};
+const SKE={
+ 'g1.board':Object.fromEntries([[292,277],[641,279],[991,280],[1340,282],[292,553],[647,553],[1002,553],[1357,553],[281,829],[637,829],[1002,822],[1367,814]].map(([x,y],i)=>['t'+i,ske(x,y,276,218,{fs:120,ff:'num',fw:800,pt:46})])),
+ 'g1.q.mc':{meta:ske(176,52,620,104,{fs:44,c:'#ffffff',al:'left'}),timer:ske(1272,96,172,66,{fs:44,c:'#9f1717',ff:'num',fw:800}),q:ske(209,213,1511,401,{fs:64}),
+  c0:ske(205,692,706,156,{fs:62}),c1:ske(1018,690,706,156,{fs:62}),c2:ske(205,894,706,156,{fs:62}),c3:ske(1018,894,706,156,{fs:62})},
+ 'g1.q.open':{meta:ske(176,52,620,104,{fs:44,c:'#ffffff',al:'left'}),timer:ske(1272,96,172,66,{fs:44,c:'#9f1717',ff:'num',fw:800}),q:ske(209,213,1511,544,{fs:68}),st:ske(209,820,1511,188,{fs:58,c:'#9f1717'})},
+ 'g1.ans':{meta:ske(176,52,620,104,{fs:44,c:'#ffffff',al:'left'}),ans:ske(210,330,1500,420,{fs:84}),st:ske(210,780,1500,200,{fs:58,c:'#9f1717'})},
+ 'g2.q':{c0:ske(287,480,1321,113,{fs:54}),c1:ske(287,625,1321,116,{fs:54}),c2:ske(287,771,1321,112,{fs:54}),c3:ske(287,912,1321,113,{fs:54}),
+  pts:ske(36,36,470,104,Object.assign({fs:40},SKBOX)),timer:ske(1620,36,264,104,Object.assign({fs:56,ff:'num',fw:800},SKBOX)),st:ske(36,156,470,104,Object.assign({fs:40},SKBOX,{bg:'rgba(159,23,23,.94)'}))},
+ 'g2.ans':{img:ske(560,92,590,500,{r:28}),ans:ske(140,800,1630,220,{fs:78}),st:ske(36,36,560,104,Object.assign({fs:40},SKBOX,{bg:'rgba(159,23,23,.94)'}))},
+ 'g3.board':Object.fromEntries([[259,170],[780,166],[1300,162],[260,642],[780,642],[1299,642]].map(([x,y],i)=>['t'+i,ske(x+14,y+17,284,274,{fs:110,ff:'num',fw:800})])),
+ 'g3.q':{img:ske(287,251,1372,720),parts:ske(287,978,1372,76,{fs:36}),st:ske(287,876,1372,95,Object.assign({fs:42},SKBOX,{r:0})),timer:ske(1680,226,216,100,Object.assign({fs:56,ff:'num',fw:800},SKBOX))},
+ 'g3.ans':{img:ske(552,37,869,456),ans:ske(80,700,1760,340,{fs:48,al:'left'}),st:ske(1460,500,440,100,Object.assign({fs:36},SKBOX,{bg:'rgba(159,23,23,.94)'}))},
+ 'fin.q':{q:ske(300,200,1260,560,{fs:62}),f0:ske(330,800,560,170,{fs:44,c:'#ffffff',bg:'#9f1717',r:14}),f1:ske(1000,800,560,170,{fs:44,c:'#ffffff',bg:'#9f1717',r:14}),timer:ske(1620,60,264,104,Object.assign({fs:56,ff:'num',fw:800},SKBOX))},
+ 'fin.ans':{ans:ske(300,230,1260,470,{fs:70}),st:ske(300,760,1260,200,{fs:56,c:'#9f1717'})}};
+const SKN={meta:'ป้ายข้อ/คะแนน',timer:'เวลา',q:'คำถาม',c0:'ตัวเลือก 1',c1:'ตัวเลือก 2',c2:'ตัวเลือก 3',c3:'ตัวเลือก 4',st:'สถานะ / ผู้ได้คะแนน',ans:'เฉลย',img:'รูป',parts:'ส่วนที่ตอบ',pts:'คะแนน/คำใบ้',f0:'ผู้เข้ารอบ 1',f1:'ผู้เข้ารอบ 2'};
+const skN=(scr,k)=>/^t\d+$/.test(k)?'ช่อง '+(+k.slice(1)+1):scr==='g2.q'&&/^c\d$/.test(k)?'คำใบ้ '+(+k.slice(1)+1):SKN[k]||k;
+function skS(){return S.skin||(S.skin={on:false,map:{},bg:{},L:{},fth:'Sarabun',fnum:'League Spartan'})}
+const skOn=()=>!!(S.skin&&S.skin.on);
+function skFam(g){if(!g)return '';const m=(S.skin&&S.skin.map||{})[g.id];if(m!=null)return m==='none'?'':m;
+ const ty=g.questions.map(qType);return ty.includes('clue')?'g2':ty.includes('parts')?'g3':g.tiles?'g1':'fin'}
+function skEff(scr,k){const d=(SKE[scr]||{})[k];const o=((skS().L||{})[scr]||{})[k];return d?Object.assign({},d,o||{}):null}
+// ภาพพื้นหลัง: โหลดจาก Firebase ครั้งเดียว เก็บ cache ไว้ในเบราว์เซอร์ แล้วใช้เป็น blob: URL
+const SKI={},SKW={};
+function skBgKey(scr){return (skS().bg||{})[scr]||(SKS[scr]||[])[1]||''}
+function skUrl(key){if(!key)return '';if(/^(https?:|data:|blob:|\/)/.test(key))return key;if(SKI[key])return SKI[key];skLoad(key);return ''}
+async function skLoad(key){if(SKW[key])return;SKW[key]=1;const u=SKDB+SKPATH+encodeURIComponent(key)+'/d.json';let d=null;
+ try{let ca=null;try{ca=self.caches&&await caches.open('quiz-skin')}catch(e){}let r=ca&&await ca.match(u);
+  if(!r){r=await fetch(u);if(!r.ok)throw r.status;if(ca){try{await ca.put(u,r.clone())}catch(e){}}}d=await r.json()}catch(e){setTimeout(()=>{delete SKW[key]},8000);return}
+ if(!d)return;try{SKI[key]=URL.createObjectURL(await (await fetch(d)).blob())}catch(e){SKI[key]=d}PG.force=1;render()}
+let skPre=0;function skPreload(){if(skPre)return;skPre=1;const ks=[...new Set(Object.keys(SKS).map(skBgKey))];(async()=>{for(const k of ks){if(!SKI[k]){skLoad(k);await new Promise(r=>setTimeout(r,250))}}})()}
+// หน้าจอที่ควรแสดงตอนนี้
+function skScreen(){const c=S.cur;
+ if(c){const g=G(c.gid),q=curQ();const f=skFam(g);if(!g||!q||!f)return null;const res=c.phase==='result';
+  if(f==='g1')return res?'g1.ans':hasChoices(q)?'g1.q.mc':'g1.q.open';return f+(res?'.ans':'.q')}
+ if(S.page&&G(S.page.gid)){const f=skFam(G(S.page.gid));if(f&&SKS[f+'.'+S.page.k])return f+'.'+S.page.k}
+ if(S.show&&G(S.show)){const f=skFam(G(S.show));if(f)return SKS[f+'.board']?f+'.board':f+'.title'}
+ const g0=S.games.find(g=>skFam(g));return g0?skFam(g0)+'.title':null}
+function skPage(gid,k){commit(()=>{S.show=gid;S.page=k==='board'?null:{gid,k}},'ขึ้นหน้า'+({title:'ชื่อเกม',rules:'กติกา',board:'กระดาน'}[k]||k))}
+const skTm=c=>{if(!c||(!c.timerEnd&&c.paused==null))return '';const s=c.timerEnd?Math.max(0,Math.ceil((c.timerEnd-Date.now())/1000)):Math.ceil(c.paused/1000);return c.timerEnd?(s>0?s+' วิ':'หมดเวลา'):'⏸ '+s+' วิ'};
+const skPts=(q,c)=>qType(q)==='clue'?Math.max(0,q.pts-(q.clueStep||0)*(Math.max(1,(c&&c.clues)||0)-1)):q.pts;
+const skTn=id=>esc((T(id)||{}).name||'');
+function skStatus(g,q,c){if(!c)return '';const qq=(c.buzz||[]).length?' · คิว: '+c.buzz.map(skTn).join(' → '):'';
+ if(c.phase==='answering')return skTn(c.answerer)+' ตอบ';
+ if(c.phase==='steal'){if(qType(q)==='parts'){const left=ppTotal(q)-ppSum(q,c.pp);return 'เปิดให้แย่งส่วนที่เหลือ '+left+' คะแนน'+qq}
+  return (g.buzz?'กดปุ่มแย่งตอบ! '+skPts(q,c)+' คะแนน':'เปิดให้แย่งตอบ '+q.steal+' คะแนน')+qq}
+ return ''}
+function skWin(c){const r=c&&c.result;if(!r)return '';if(r.type==='none')return 'ไม่มีผู้ได้คะแนน';
+ if(r.type==='parts')return (r.awards||[]).map(a=>skTn(a.tid)+' +'+a.pts).join(' · ')||'ไม่มีผู้ได้คะแนน';
+ return skTn(r.tid)+(r.type==='steal'?' แย่งตอบถูก':' ตอบถูก')+' +'+r.pts}
+const skAns=q=>hasChoices(q)?(q.correct!=null&&q.choices?LET[q.correct]+'. ':'')+esc(ansText(q)||''):esc(ansText(q)||'');
+const skTop2=()=>[...S.teams].sort((a,b)=>b.score-a.score).slice(0,2);
+// เนื้อหาของแต่ละกล่อง: [key, html, คลาสเพิ่ม]
+function skBody(scr,g,q,c){const o=[],t=(k,h,cl)=>o.push([k,h,cl||'']);const qs=g?g.questions:[];
+ if(scr==='g1.board'||scr==='g3.board'){qs.slice(0,scr==='g1.board'?12:6).forEach((x,i)=>{const dn=x.done?' done':'',st=x.done?'<i class="stamp">CLOSED</i>':'';
+   if(scr==='g1.board')t('t'+i,`<span class="skt">${esc(x.pts)}</span>${st}`,'sktile'+dn);
+   else{const im=x.tileImg||x.img;t('t'+i,`<div class="skimg${im?'':' none'}" ${im?`style="background-image:url('${esc(im)}')"`:''}></div><b class="skcirc">${i+1}</b>${st}`,'sktile'+dn)}});return o}
+ if(!q)return o;const tm=g&&timeFor(q)>0||(c&&(c.timerEnd||c.paused!=null));
+ const timer=()=>{if(tm)t('timer',`<span class="sk-timer">${esc(skTm(c))}</span>`,'')};
+ if(scr==='g1.q.mc'||scr==='g1.q.open'||scr==='g1.ans')t('meta',`${q.tileLabel?esc(q.tileLabel)+' · ':''}${esc(skPts(q,c))} คะแนน`);
+ if(scr==='g1.q.mc'){timer();t('q',esc(q.text));(q.choices||[]).slice(0,4).forEach((ch,i)=>t('c'+i,`<span class="skt"><b class="skl">${LET[i]}.</b>${esc(ch)}</span>`,(c&&(c.wrong||[]).includes(i))?'wrong':''))}
+ if(scr==='g1.q.open'){timer();t('q',esc(q.text));t('st',skStatus(g,q,c))}
+ if(scr==='g1.ans'||scr==='g2.ans'||scr==='fin.ans'){t('ans',skAns(q));t('st',skWin(c))}
+ if(scr==='g2.q'){const n=(c&&c.clues)||0;(q.clues||[]).slice(0,4).forEach((cl,i)=>t('c'+i,i<n?`<span class="skt">${esc(cl)}</span>`:`<span class="skt sknum">${i+1}</span>`,i<n?'open':'shut'));
+  t('pts',n?`เปิด ${n} คำใบ้ · ${skPts(q,c)} คะแนน`:`พร้อมเปิดคำใบ้ · ${q.pts} คะแนน`);timer();t('st',skStatus(g,q,c))}
+ if(scr==='g2.ans'||scr==='g3.q'||scr==='g3.ans')t('img',q.img?`<div class="skimg" style="background-image:url('${esc(q.img)}')"></div>`:`<div class="skimg none">ยังไม่มีรูป — ใส่ที่ “ภาพประกอบคำถาม”</div>`);
+ if(scr==='g3.q'){const pp=(c&&c.pp)||[],dn=c&&(c.pj||c.phase==='result');t('parts',`<div class="skparts">${(q.parts||[]).map((x,i)=>`<span class="${pp[i]?'ok':dn?'no':''}">${pp[i]?'✔ ':''}${esc(String(x).replace(/\s*\(\d+\)\s*$/,''))}</span>`).join('')}</div>`);t('st',skStatus(g,q,c));timer()}
+ if(scr==='g3.ans'){t('ans',`<div class="skal">${(q.parts||[]).map((x,i)=>`<div><b>${esc(String(x).replace(/\s*\(\d+\)\s*$/,''))}:</b> ${esc((q.partAns||[])[i]||'')}</div>`).join('')}</div>`);t('st',skWin(c))}
+ if(scr==='fin.q'){t('q',esc(q.text));skTop2().forEach((tm2,i)=>t('f'+i,`<span class="skt"><span class="skfn">${esc(tm2.name)}</span><span class="skfs">${tm2.score} คะแนน</span></span>`));timer()}
+ return o}
+function skStyle(o){const al=o.al||'center';return `left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px;font-size:${o.fs}px;color:${o.c};text-align:${al};justify-content:${al==='left'?'flex-start':al==='right'?'flex-end':'center'};font-family:${o.ff==='num'?'var(--sknum)':o.ff==='th'?'var(--skth)':`'${o.ff}',sans-serif`};font-weight:${o.fw};${o.bg?'background:'+o.bg+';':''}${o.r?'border-radius:'+o.r+'px;':''}${o.pt?'padding-top:'+o.pt+'px;':''}`}
+function skinHtml(scr,ctx,edit){const s=skS(),bg=skUrl(skBgKey(scr)),{g,q,c}=ctx||{};const body=skBody(scr,g,q,c),have=new Set(body.map(b=>b[0]));
+ let h=body.map(([k,html,cl])=>{const o=skEff(scr,k);if(!o)return '';const empty=!String(html).replace(/<[^>]*>/g,'').trim()&&!/skimg|skcirc/.test(html);if(empty&&!edit)return '';
+  return `<div class="ske fit ${cl}${edit?' ed':''}${edit&&k===SKSEL?' sel':''}${empty?' empty':''}" data-k="${k}" data-n="${esc(skN(scr,k))}" data-fs="${o.fs}" style="${skStyle(o)}">${html}${edit?'<i class="skh"></i>':''}</div>`}).join('');
+ if(edit)h+=Object.keys(SKE[scr]||{}).filter(k=>!have.has(k)).map(k=>{const o=skEff(scr,k);return `<div class="ske ed empty${k===SKSEL?' sel':''}" data-k="${k}" data-n="${esc(skN(scr,k))}" style="${skStyle(o)}"><i class="skh"></i></div>`}).join('');
+ return `<div class="skin-cv" style="--skth:'${esc(s.fth||'Sarabun')}',sans-serif;--sknum:'${esc(s.fnum||'League Spartan')}',sans-serif"><div class="skbg" style="${bg?`background-image:url('${bg}')`:''}">${bg?'':'<span class="skload">กำลังโหลดภาพพื้นหลัง…</span>'}</div>${h}</div>`}
+function skLive(){const scr=skScreen();if(!scr)return null;const c=S.cur;let g=c?G(c.gid):S.page?G(S.page.gid):G(S.show);if(!g)g=S.games.find(x=>skFam(x)&&scr.startsWith(skFam(x)+'.'));return {scr,ctx:{g,q:c?curQ():null,c}}}
+function skWrap(scr,ctx,edit,id){return `<div class="scene-wrap${edit?' skedw':''}"${id?` id="${id}"`:''}><div class="scene-cv">${skinHtml(scr,ctx,edit)}</div></div>`}
+function skFit(){document.querySelectorAll('.ske.fit').forEach(el=>{const b=+el.dataset.fs||40;let f=b;el.style.fontSize=f+'px';let n=0;while(n++<60&&f>b*.4&&(el.scrollHeight>el.clientHeight+2||el.scrollWidth>el.clientWidth+2)){f-=Math.max(1,b*.04);el.style.fontSize=f+'px'}})}
+try{document.fonts&&document.fonts.ready.then(()=>setTimeout(skFit,50))}catch(e){}
+// ---- แผงในหน้าแอดมิน ----
+function skPlayCard(){if(!skOn())return '';const g=G(selGame);const f=skFam(g);if(!f)return '';
+ const cur=S.cur?'':S.page&&S.page.gid===g.id?S.page.k:S.show===g.id?'board':'';
+ const b=(k,n)=>`<button class="${cur===k?'pri':''}" ${S.cur?'disabled':''} onclick="skPage('${g.id}','${k}')">${n}</button>`;
+ return `<section class="card"><h3>หน้าจอ Canva · ${esc(SKF[f])}</h3><div class="row">${b('title','หน้าชื่อเกม')}${f!=='fin'?b('rules','หน้ากติกา'):''}${f!=='fin'?b('board',f==='g2'?'จอคำใบ้ (ก่อนเริ่ม)':'กระดานเลือกข้อ'):''}</div>
+ <div style="font-size:13px;color:var(--mute)">กดเพื่อขึ้นจอเกม/OBS ทันที · พอกด “ขึ้นจอ” คำถาม ระบบเปลี่ยนเป็นหน้าคำถาม แล้วเป็นหน้าเฉลยให้เอง · ปรับตำแหน่งตัวหนังสือได้ที่แท็บ “หน้าจอ Canva”</div></section>`}
+let SKSCR='g1.board',SKSEL='',SKD=null,skMsg='';
+function skSample(scr){const f=scr.split('.')[0],lv=skLive();if(lv&&lv.scr===scr&&(lv.ctx.q||/board|title|rules/.test(scr)))return lv.ctx;
+ const g=S.games.find(x=>skFam(x)===f)||{id:'',name:'',questions:[]};const qs=g.questions;
+ let q=scr==='g1.q.mc'?qs.find(hasChoices):scr==='g1.q.open'?qs.find(x=>!hasChoices(x)):qs[0];
+ const fake={id:'s',type:'open',text:'ตัวอย่างคำถาม — ข้อความจริงจะมาจากคำถามที่สร้างไว้ในเตรียมเกม',choices:['ตัวเลือก 1','ตัวเลือก 2','ตัวเลือก 3','ตัวเลือก 4'],correct:0,answer:'ตัวอย่างเฉลย',pts:100,steal:50,clues:['คำใบ้ที่ 1','คำใบ้ที่ 2','คำใบ้ที่ 3','คำใบ้ที่ 4'],clueStep:50,parts:['ชื่อทฤษฎี','ชื่อผู้คิดค้น','อธิบายหลักทฤษฎี'],partAns:['…','…','…']};
+ q=Object.assign({},fake,q||{});const t0=S.teams[0]&&S.teams[0].id;
+ const c={phase:/\.ans$/.test(scr)?'result':'answering',answerer:t0,clues:2,wrong:[],pp:[true,false,false],buzz:[],paused:20000,result:{type:'single',tid:t0,pts:q.pts}};
+ return {g,q,c}}
+function skSetEl(k,p){const s=skS();s.L=s.L||{};const L=s.L[SKSCR]=s.L[SKSCR]||{};L[k]=Object.assign(L[k]||{},p);tileSave()}
+function skSet(k,v){skS()[k]=v;tileSave();render()}
+function skMap(gid,v){const s=skS();s.map=s.map||{};if(v==='auto')delete s.map[gid];else s.map[gid]=v;tileSave();render()}
+function skResetEl(){const L=((skS().L||{})[SKSCR]||{});delete L[SKSEL];tileSave();render()}
+function skResetScr(){const s=skS();if(s.L)delete s.L[SKSCR];tileSave();render()}
+function skBgReset(){const s=skS();if(s.bg)delete s.bg[SKSCR];tileSave();render()}
+function skBgUpload(inp){const f=inp.files[0];inp.value='';if(!f||!/^image\//.test(f.type))return toast('เลือกไฟล์รูป');const fr=new FileReader();
+ fr.onload=()=>{const im=new Image();im.onload=()=>{const cv=document.createElement('canvas');cv.width=1920;cv.height=1080;const x=cv.getContext('2d'),sc=Math.max(1920/im.width,1080/im.height),w=im.width*sc,h=im.height*sc;x.drawImage(im,(1920-w)/2,(1080-h)/2,w,h);
+  const d=cv.toDataURL('image/webp',.86),key='c_'+SKSCR.replace(/\./g,'_')+'_'+Date.now().toString(36);toast('กำลังอัปโหลดพื้นหลัง…');
+  fetch(SKDB+SKPATH+key+'.json',{method:'PUT',body:JSON.stringify({d,t:Date.now()})}).then(r=>{if(!r.ok)throw r.status;SKI[key]=d;const s=skS();s.bg=s.bg||{};s.bg[SKSCR]=key;tileSave();toast('✓ เปลี่ยนพื้นหลังแล้ว');render()}).catch(e=>toast('อัปโหลดไม่ได้ ('+e+')'))};im.src=fr.result};fr.readAsDataURL(f)}
+function skinEditor(){const s=skS(),ctx=skSample(SKSCR),o=SKSEL&&skEff(SKSCR,SKSEL);skPreload();
+ const fams=['g1','g2','g3','fin'];const famOpt=v=>`<option value="auto">อัตโนมัติ (${esc(SKF[v]||'ไม่ใช้')})</option>`+fams.map(f=>`<option value="${f}">${esc(SKF[f])}</option>`).join('')+'<option value="none">ไม่ใช้สกินกับเกมนี้</option>';
+ const mapRows=S.games.map(g=>{const m=(s.map||{})[g.id],auto=(()=>{const x=s.map;const keep=x&&x[g.id];if(x)delete x[g.id];const r=skFam(g);if(keep!=null)x[g.id]=keep;return r})();
+  return `<div class="row"><span style="flex:1;min-width:0">${esc(g.name)}</span><select onchange="skMap('${g.id}',this.value)">${famOpt(auto).replace(`value="${m==null?'auto':m}"`,`value="${m==null?'auto':m}" selected`)}</select></div>`}).join('');
+ const scrList=fams.map(f=>`<div class="skgrp"><b>${esc(SKF[f])}</b><div class="skscrs">${Object.keys(SKS).filter(k=>k.startsWith(f+'.')).map(k=>{const u=skUrl(skBgKey(k));return `<button class="${k===SKSCR?'on':''}" onclick="SKSCR='${k}';SKSEL='';render()"><span class="skth" style="${u?`background-image:url('${u}')`:''}"></span>${esc(SKS[k][0])}</button>`}).join('')}</div></div>`).join('');
+ const fopt=(v,list)=>list.map(x=>`<option ${v===x?'selected':''}>${x}</option>`).join('');const FF=['Sarabun','League Spartan','Kanit','Prompt','Mitr','Chakra Petch','Bai Jamjuree','Itim'];
+ const insp=o?`<div class="skin-insp"><h4>${esc(skN(SKSCR,SKSEL))}</h4><div class="skgrid">${[['x','ซ้าย'],['y','บน'],['w','กว้าง'],['h','สูง'],['fs','ขนาดตัวอักษร']].map(([k,n])=>`<label>${n}<input type="number" value="${Math.round(o[k])}" onchange="skSetEl('${SKSEL}',{${k}:+this.value});render()"></label>`).join('')}
+  <label>สีตัวอักษร<input type="color" value="${/^#/.test(o.c)?o.c:'#111111'}" onchange="skSetEl('${SKSEL}',{c:this.value});render()"></label>
+  <label>จัดแนว<select onchange="skSetEl('${SKSEL}',{al:this.value});render()">${[['left','ซ้าย'],['center','กลาง'],['right','ขวา']].map(([v,n])=>`<option value="${v}" ${o.al===v?'selected':''}>${n}</option>`).join('')}</select></label>
+  <label>ฟอนต์<select onchange="skSetEl('${SKSEL}',{ff:this.value});render()"><option value="th" ${o.ff==='th'?'selected':''}>ฟอนต์ไทยหลัก</option><option value="num" ${o.ff==='num'?'selected':''}>ฟอนต์ตัวเลข</option>${FF.map(x=>`<option ${o.ff===x?'selected':''}>${x}</option>`).join('')}</select></label>
+  <label>ความหนา<select onchange="skSetEl('${SKSEL}',{fw:+this.value});render()">${[400,600,700,800].map(v=>`<option ${+o.fw===v?'selected':''}>${v}</option>`).join('')}</select></label>
+  <label>สีกล่อง<input value="${esc(o.bg||'')}" placeholder="ว่าง = โปร่งใส" onchange="skSetEl('${SKSEL}',{bg:this.value.trim()});render()"></label>
+  <label>มุมโค้ง<input type="number" value="${+o.r||0}" onchange="skSetEl('${SKSEL}',{r:+this.value});render()"></label></div>
+  <div class="row"><button onclick="skResetEl()">คืนค่าเดิมกล่องนี้</button><button onclick="SKSEL='';render()">เลิกเลือก</button></div></div>`:`<div class="skin-insp"><p style="color:var(--mute);font-size:14px;line-height:1.6">แตะกล่องเส้นประในภาพเพื่อเลือก · ลากเพื่อย้าย · ลากมุมแดงขวาล่างเพื่อปรับขนาด · ข้อความยาวจะย่อขนาดให้พอดีกล่องเอง</p></div>`;
+ const setCard=`<section class="card"><div class="row" style="align-items:center"><h3 style="margin-right:auto">ตั้งค่าหน้าจอ Canva</h3><label class="ck"><input type="checkbox" ${s.on?'checked':''} onchange="skSet('on',this.checked)"> ใช้กับจอเกมและ OBS</label></div>
+  <div style="font-size:13px;color:var(--mute);line-height:1.6">ภาพพื้นหลังมาจากไฟล์ Canva “ปฏิบัติการล่าจอมโจร” (สำเนาที่ลบข้อความตัวอย่างออกแล้ว) · คำถาม ตัวเลือก รูป คะแนน วาดทับจากข้อมูลในเตรียมเกม · เกม 2 ใช้ “ภาพประกอบคำถาม” เป็นรูปเฉลยในทีวี · เกม 3 ใช้ “รูปบนแผ่นป้าย” (ถ้าไม่มีใช้ภาพประกอบ) เป็นรูปบนกระดาน</div>
+  <details ${S.games.length?'':'open'}><summary>เกมไหนใช้หน้าจอชุดไหน</summary>${mapRows||'<p>ยังไม่มีเกม</p>'}</details>
+  <div class="row"><label>ฟอนต์ไทยหลัก<select onchange="skSet('fth',this.value)">${fopt(s.fth||'Sarabun',FF)}</select></label><label>ฟอนต์ตัวเลข<select onchange="skSet('fnum',this.value)">${fopt(s.fnum||'League Spartan',FF)}</select></label></div></section>`;
+ return `<div class="skin-ed"><section class="card"><div class="row" style="align-items:center"><label class="ck" style="margin-right:12px"><input type="checkbox" ${s.on?'checked':''} onchange="skSet('on',this.checked)"> <b>ใช้หน้าจอ Canva กับจอเกมและ OBS</b></label><h3 style="margin-right:auto">${esc(SKS[SKSCR][0])} <small style="color:var(--mute)">${esc(SKF[SKSCR.split('.')[0]])}</small></h3>
+  <label class="upl sm">เปลี่ยนภาพพื้นหลังหน้านี้<input type="file" accept="image/*" hidden onchange="skBgUpload(this)"></label>${(s.bg||{})[SKSCR]?'<button onclick="skBgReset()">ใช้ภาพจาก Canva เดิม</button>':''}<button onclick="skResetScr()">คืนตำแหน่งเดิมทั้งหน้า</button></div>
+  <div class="skin-main"><div class="skin-list">${scrList}</div><div>${skWrap(SKSCR,ctx,true,'skPrev')}<div style="font-size:12px;color:var(--mute);margin-top:6px">ตัวอย่างใช้ข้อมูลจริงของเกมที่ผูกกับหน้าจอชุดนี้ · ถ้าหน้านี้กำลังขึ้นจออยู่ จะแสดงสถานะจริง</div></div>${insp}</div></section>${setCard}</div>`}
+document.addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.closest('.ske.ed');if(!el)return;e.preventDefault();const w=el.closest('.scene-wrap'),k=el.dataset.k,o=skEff(SKSCR,k);if(!o)return;
+ document.querySelectorAll('.ske.sel').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');SKD={el,k,s:+(w&&w.dataset.s)||1,x:e.clientX,y:e.clientY,o,rs:!!e.target.closest('.skh'),n:null,pid:e.pointerId};try{el.setPointerCapture(e.pointerId)}catch(_){}});
+document.addEventListener('pointermove',e=>{if(!SKD||e.pointerId!==SKD.pid)return;const dx=(e.clientX-SKD.x)/SKD.s,dy=(e.clientY-SKD.y)/SKD.s,o=SKD.o,st=SKD.el.style;
+ if(SKD.rs){const w=Math.max(40,Math.round(o.w+dx)),h=Math.max(30,Math.round(o.h+dy));st.width=w+'px';st.height=h+'px';SKD.n={w,h}}else{const x=Math.round(o.x+dx),y=Math.round(o.y+dy);st.left=x+'px';st.top=y+'px';SKD.n={x,y}}});
+document.addEventListener('pointerup',e=>{if(!SKD||e.pointerId!==SKD.pid)return;const d=SKD;SKD=null;SKSEL=d.k;if(d.n)skSetEl(d.k,d.n);render()});
 
 // ===================== คุมไลฟ์ (Live Control) =====================
 // แยกข้อมูลจากเกม: เกมเขียน rooms/{room} · ไลฟ์เขียน rooms/{room}-live · รูปกราฟิกเก็บ rooms/{room}-gfx/{id}
@@ -1533,7 +1693,7 @@ document.addEventListener('drop',e=>{if(view!=='live'||!hasF(e))return;e.prevent
 // ---- จอ PROGRAM (สิ่งที่ OBS เห็น) ----
 let PG={src:null,html:'',force:0};
 function baseHtml(st){const s=st.src||'none';
- if(s==='game')return ['themed',`<div class="stage">${stageContent().html}</div>`];
+ if(s==='game'){const lv=skOn()&&skLive();if(lv)return ['',skWrap(lv.scr,lv.ctx)];return ['themed',`<div class="stage">${stageContent().html}</div>`]}
  if(s==='board')return ['themed pgcenter',boardHtml()];
  if(s==='scene'){const t=th(),sc=stageContent();let inner='';
   if((sc.kind==='tiles'&&t.tilesOn!==false)||(sc.kind==='q'&&t.qOn!==false))inner+=`<div class="sc-el" style="${scPos(t,sc.kind==='tiles'?'tiles':'q')}"><div class="stage">${sc.html}</div></div>`;
@@ -1572,7 +1732,7 @@ function renderProgram(){const root=$('v-program');if(!root)return;const st=(MON
  const f=PG.force;PG.force=0;
  [['ovLt','lt'],['ovLogo','logo']].forEach(([eid,k])=>{const el=$(eid);if(f&&el)el.dataset.h='';setOv(el,st[k]||'',st[k]?ovHtml(k,st[k]):'')});
  const tk=st.tk!=null&&st.tk!=='';setOv($('ovTk'),tk?'tk:'+st.tk+'|'+(L.tkLabel||''):'',tk?`<div class="tk-bar">${L.tkLabel?`<div class="tk-lab">${esc(L.tkLabel)}</div>`:''}<div class="tk-wrap"><div class="tk-run" style="animation-duration:${Math.max(12,String(st.tk).length*0.28)}s">${esc(st.tk)}</div></div></div>`:'');
- if(!MON)auSync();fitScene();cdTick()}
+ if(!MON)auSync();fitScene();cdTick();if(skOn())requestAnimationFrame(skFit)}
 function cdTick(){document.querySelectorAll('.cdv').forEach(el=>{const s=Math.max(0,Math.round((+el.dataset.end-Date.now())/1000));el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')})}
 setInterval(cdTick,500);
 
