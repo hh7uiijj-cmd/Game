@@ -123,6 +123,9 @@ html.viewer .gbar{display:none!important}
 .ske.sktile.empty{background:rgba(10,10,10,.72);border-radius:10px}
 .chk{padding:12px 16px!important;margin-bottom:12px;border-top-color:var(--good)!important}.chk.hasbad{border-top-color:#e1121e!important}.cb{display:inline-flex;align-items:center;gap:6px;font-size:14px;margin-right:12px}.cb.ok{color:var(--good)}.cb.bad{color:#ff4d5a}.cb.warn{color:var(--warn)}.cb.info{color:var(--mute);font-weight:400}
 .chkl{display:flex;flex-direction:column;gap:4px;margin-top:10px}.chkr{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.03);font-size:14px}.chkr i{width:8px;height:8px;border-radius:50%;flex:none;background:var(--mute)}.chkr.bad i{background:#ff4d5a}.chkr.warn i{background:var(--warn)}.chkr span{flex:1}.chkr button{font-size:12px!important;padding:4px 10px!important}
+.skctl.admframe .stage{zoom:.62}.skctl.admframe .stage button{font-size:1.5em!important;padding:.55em 1.1em!important}.skctl.admframe .stage .meta{font-size:1.5em}
+.clrg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.clrg button{display:flex!important;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:10px 12px!important}.clrg small{font-size:11px;color:var(--mute);font-weight:400;line-height:1.35}.clrg button.arm small{display:none}
+@media(max-width:1200px){.clrg{grid-template-columns:1fr}}
 .gbar button{background:rgba(0,0,0,.65);color:#fff;border:1px solid rgba(255,255,255,.3);font-size:13px;padding:7px 12px;border-radius:8px}
 .skin-cv{position:absolute;inset:0;overflow:hidden;background:#111}.skbg{position:absolute;inset:0;background-size:100% 100%;display:flex;align-items:center;justify-content:center}.skload{font:600 34px Kanit,sans-serif;color:#777}
 .ske{position:absolute;display:flex;align-items:center;box-sizing:border-box;padding:6px 18px;line-height:1.32;overflow:hidden;overflow-wrap:anywhere;white-space:pre-wrap;letter-spacing:0}
@@ -851,6 +854,7 @@ function saveDraft(){const g=G(selGame),d=JSON.parse(JSON.stringify(draft));if(d
 function editQ(qid){const q=G(selGame).questions.find(x=>x.id===qid);if(!q)return;draft={...newDraft(qType(q)),...JSON.parse(JSON.stringify(q))};editing=qid;qOpen=true;formErr='';render();setTimeout(()=>{const e=$('qform');e&&e.scrollIntoView({behavior:'smooth',block:'start'})},60)}
 function cancelEdit(){qOpen=false;editing=null;draft=newDraft(draft.type);formErr='';render()}
 function delQ(qid){const g=G(selGame);commit(()=>g.questions=g.questions.filter(q=>q.id!==qid),'ลบคำถาม')}
+function clearScores(){commit(()=>S.teams.forEach(t=>t.score=0),'ล้างคะแนนทุกคน')}
 function wipeAll(){commit(()=>{S.teams.forEach(t=>t.score=0);S.history=[];S.games.forEach(g=>{g.status='free';g.questions.forEach(q=>q.done=false)});S.cur=null;confirmAll=false},'ล้างคะแนนและสถานะทั้งหมด')}
 
 const stTxt={free:'ว่าง',play:'กำลังเล่น',lock:'ล็อก'};
@@ -886,7 +890,7 @@ function evDash(){if(EV.list.length<2)return '';return `<div class="evdash">${EV
 function evBar(){const c=evCur();return `<section class="card" style="margin-bottom:14px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px">
  <b style="font-family:'Chakra Petch',sans-serif;letter-spacing:.08em">รายการแข่งขัน</b>
  <div class="row" style="flex-wrap:wrap;flex:1">${EV.list.map(e=>`<button ${e.id===EV.cur?'class="pri"':''} onclick="evSwitch('${e.id}')" ${S.cur&&e.id!==EV.cur?'disabled title="จบคำถามที่กำลังเล่นก่อน"':''}>${esc(e.name)}</button>`).join('')}</div>
- ${evRename?`<input id="evRen" value="${esc(c.name)}" style="width:14em"><button class="pri" onclick="evRenameDo()">บันทึกชื่อ</button><button onclick="evRename=false;render()">ยกเลิก</button>`:
+ ${!(atab==='prep'&&prepOn)?`<small class="mute" style="margin-left:auto">เพิ่ม/เปลี่ยนชื่อรายการได้ในโหมดเตรียมเกม</small>`:evRename?`<input id="evRen" value="${esc(c.name)}" style="width:14em"><button class="pri" onclick="evRenameDo()">บันทึกชื่อ</button><button onclick="evRename=false;render()">ยกเลิก</button>`:
  `<input id="evName" placeholder="ชื่อรายการใหม่" style="width:12em"><button onclick="evNew(false)">+ รายการใหม่ (ว่าง)</button><button onclick="evNew(true)">ทำสำเนารายการนี้</button><button onclick="evRename=true;render()">เปลี่ยนชื่อ</button>
  ${EV.list.length>1?(evConfirm===c.id?`<span>ลบ “${esc(c.name)}” ถาวร?</span><button class="no" onclick="evDelete('${c.id}')">ยืนยันลบ</button><button onclick="evConfirm=null;render()">ยกเลิก</button>`:`<button onclick="evConfirm='${c.id}';render()">ลบรายการ</button>`):''}`}
  <div style="width:100%;font-size:12px;color:var(--mute)">แต่ละรายการแยกทีม เกม คำถาม คะแนน การออกแบบจอ และการจับคู่บอร์ดคะแนนเดิม · กดสลับแล้วจอเกม/OBS เปลี่ยนเป็นรายการนั้นทันที</div></section>`}
@@ -1179,7 +1183,7 @@ function admScreen(){admMode=true;let h;try{h=stageContent().html}finally{admMod
  const lv=skOn()&&skLive();if(lv){const brd=/\.board$/.test(lv.scr),g=lv.ctx.g;
   const pre=`<div class="skadm${brd&&!S.cur?' pick':''}" onclick="skAdmClick(event)" data-g="${g?g.id:''}">${skWrap(lv.scr,lv.ctx)}</div>`;
   const sg=G(selGame),same=brd&&g&&sg&&g.id===sg.id;
-  h=pre+(S.cur?`<div class="skctl themed admframe"><div class="stage">${h}</div></div>`:same?'<div class="meta" style="font-size:13px;margin-top:8px">กดแผ่นป้ายบนภาพเพื่อขึ้นคำถาม</div>':`<div class="skctl themed admframe"><div class="stage">${pickGrid(sg)}</div></div>`)}return `<section class="card admscreen"><div class="row"><b style="font-family:'Chakra Petch',sans-serif;letter-spacing:.06em">จอที่ผู้ชมเห็น · กดบนภาพได้เลย</b><span style="margin-left:auto" class="row"><button onclick="undo()" ${undoStack.length?'':'disabled'}>↶ ย้อนกลับ</button><button onclick="showBoard(selGame)" ${S.cur?'disabled':''}>กระดาน</button><button onclick="shopShow()" ${S.cur?'disabled':''}>🔓 ร้านคำใบ้</button><button class="${delArm==='clr:'+selGame?'arm no':''}" onclick="arm('clr:'+selGame,()=>resetGame(selGame,false))" ${S.cur||!(G(selGame)||{questions:[]}).questions.some(q=>q.done)&&(G(selGame)||{}).status!=='lock'?'disabled':''} title="เปิดป้ายที่เล่นแล้วกลับมาใหม่ทั้งหมด คะแนนยังอยู่">${delArm==='clr:'+selGame?'กดอีกครั้ง: ล้างกระดาน (คะแนนยังอยู่)':'ล้างกระดาน'}</button></span></div>
+  h=pre+(S.cur?`<div class="skctl themed admframe"><div class="stage">${h}</div></div>`:same?'<div class="meta" style="font-size:13px;margin-top:8px">กดแผ่นป้ายบนภาพเพื่อขึ้นคำถาม</div>':`<div class="skctl themed admframe"><div class="stage">${pickGrid(sg)}</div></div>`)}return `<section class="card admscreen"><div class="row"><b style="font-family:'Chakra Petch',sans-serif;letter-spacing:.06em">จอที่ผู้ชมเห็น · กดบนภาพได้เลย</b><span style="margin-left:auto" class="row"><button onclick="undo()" ${undoStack.length?'':'disabled'}>↶ ย้อนกลับ</button>${skOn()&&skLive()?skPageBtns():`<button onclick="showBoard(selGame)" ${S.cur?'disabled':''}>กระดาน</button>`}<button onclick="shopShow()" ${S.cur?'disabled':''}>🔓 ร้านคำใบ้</button></span></div>
  <div class="row" style="flex-wrap:wrap">${S.games.map(x=>`<button ${x.id===selGame?'class="pri"':''} onclick="selGame='${x.id}';if(!S.cur)S.show='${x.id}';save()">${esc(x.name)} <small>${x.questions.filter(q=>q.done).length}/${x.questions.length}</small></button>`).join('')}</div>
  ${lv?h:`<div class="themed admframe"><div class="stage">${h}</div></div>`}${S.cur?`<div style="font-size:13px;color:var(--mute)">เฉลย: ${esc(ansText(curQ())||'—')} <span id="admTimer" style="margin-left:12px"></span></div><div style="font-size:12px;color:var(--mute)">คีย์ลัด: 1–9 = เลือกทีมตามลำดับ · Y = ถูก · N = ผิด · Space = เปิดคำใบ้ถัดไป · Enter = จบรอบ</div>`:''}</section>`}
 let atab='play';function setAtab(v){if(v!=='prep'&&prepOn){prepSetOn(false);qOpen=false;editing=null}atab=v;render();pulse('v-admin','anim',700)}
@@ -1207,12 +1211,17 @@ function renderAdmin(){
   const g=G(selGame)||S.games[0];if(g)selGame=g.id;
   const liveCard=`<section class="card"><div class="row"><h2 style="margin-right:auto">กำลังเล่น</h2><button onclick="undo()" ${undoStack.length?'':'disabled'}>↶ ย้อนกลับ</button></div>${live}</section>`;
   const rk=[...S.teams].sort((a,b)=>b.score-a.score),mx=Math.max(1,...rk.map(t=>t.score)),medal=['🥇','🥈','🥉'];
-  const scoreCard=`<section class="card"><div class="row"><h3 style="margin-right:auto">🏆 คะแนน</h3><button onclick="undo();toast('↶ ย้อนการกระทำล่าสุดแล้ว')" ${undoStack.length?'':'disabled'}>↶ ย้อนกลับ</button></div>
+  const scoreCard=`<section class="card"><h3>🏆 คะแนน</h3>
    <div class="lb">${rk.map((t,r)=>{const i=S.teams.indexOf(t);return `<div class="lbr"><span class="rk">${medal[r]&&t.score>0?medal[r]:r+1}</span><span class="av sm" style="background:${tmcol(t,i)}">${esc([...t.name][0]||'?')}</span><div class="lbm"><b>${esc(t.name)}</b><span class="pbar"><i style="width:${Math.max(0,Math.round(t.score/mx*100))}%;background:${tmcol(t,i)}"></i></span></div><span class="sc">${t.score}</span><div class="adj"><button class="no" onclick="manual('${t.id}',-10)">−10</button><button onclick="manual('${t.id}',10)">+10</button><button onclick="manual('${t.id}',50)">+50</button></div></div>`}).join('')}</div>
    <div class="row" style="align-items:flex-end"><label class="numf" style="max-width:170px"><span>คะแนนอื่น ๆ (+/−)</span><input id="cust" type="number" placeholder="เช่น 25 หรือ −15"></label><label class="numf"><span>เหตุผล (บันทึกใน log)</span><input id="why" placeholder="เช่น กรรมการทบทวนคำตอบ"></label></div>
    <div class="row">${S.teams.map(t=>`<button onclick="const v=+$('cust').value;if(v)manual('${t.id}',v);else toast('ใส่ตัวเลขก่อน')">${esc(t.name)} ${'↵'}</button>`).join('')}</div></section>`;
   const logCard=`<section class="card"><details><summary><b>📜 ประวัติการทำงาน</b> <small style="color:var(--mute)">${S.logs.length} รายการ</small></summary><div class="log">${S.logs.slice(0,60).map(l=>`<div>${l.t} — ${esc(l.m)}</div>`).join('')||'—'}</div></details>
-   <details><summary style="color:var(--bad)">⚠ ล้างข้อมูลเริ่มงานใหม่</summary>${confirmAll?`<div class="confirm">ล้างคะแนน สถานะเกม และประวัติทั้งหมด? <div class="row"><button class="no" onclick="wipeAll()">ยืนยันล้าง</button><button onclick="confirmAll=false;render()">ยกเลิก</button></div></div>`:`<button onclick="confirmAll=true;render()">ล้างทั้งหมดเพื่อเริ่มงานใหม่</button>`}</details></section>`;
+</section>`;
+  const cg=G(selGame),cgDone=cg&&(cg.questions.some(q=>q.done)||cg.status==='lock'),anyScore=S.teams.some(t=>t.score),ab=(k,lab,armLab,fn,dis,tip)=>`<button class="${delArm===k?'arm no':''}" onclick="arm('${k}',${fn})" ${dis?'disabled':''} title="${tip}">${delArm===k?armLab:lab}</button>`;
+  const clearCard=`<section class="card clr"><h3>ล้าง / เริ่มใหม่ <small class="mute">กด 2 ครั้งเพื่อยืนยัน · กด “ย้อนกลับ” แก้ได้</small></h3><div class="clrg">
+   ${ab('clr:'+selGame,`ล้างกระดาน<small>${cg?esc(cg.name):''} · เปิดป้ายใหม่ คะแนนอยู่</small>`,'กดอีกครั้ง: ล้างกระดาน',`()=>resetGame('${selGame}',false)`,S.cur||!cgDone,'เปิดป้ายที่เล่นแล้วกลับมาใหม่ทั้งหมด')}
+   ${ab('clrsc',`ล้างคะแนน<small>ทุกคนกลับเป็น 0</small>`,'กดอีกครั้ง: ล้างคะแนน',`clearScores`,!!S.cur||!anyScore,'ตั้งคะแนนทุกคนเป็น 0 เกมยังอยู่')}
+   ${ab('clrall',`ล้างทั้งหมด<small>คะแนน+กระดานทุกเกม+ประวัติ</small>`,'กดอีกครั้ง: เริ่มงานใหม่',`wipeAll`,!!S.cur,'เริ่มงานใหม่ทั้งหมด คำถามยังอยู่')}</div></section>`;
   const teamsCard=`<section class="card"><h3>ทีม / ผู้เล่น</h3><div class="row"><button class="pri" onclick="qualifyTop2()">🏁 คัดเหลือ 2 คนคะแนนสูงสุดเข้ารอบตัดสิน</button></div>${(S.out||[]).length?`<div style="font-size:13px;color:var(--mute)">ตกรอบแล้ว: ${S.out.map(o=>esc(o.name)+' ('+o.score+')').join(', ')}</div>`:''}
    <div class="row"><input id="newTeam" placeholder="ชื่อทีม/ผู้เล่นใหม่"><button onclick="addTeam()">เพิ่ม</button></div>
    <div class="row" style="font-size:13px">${S.teams.map(t=>`<span>${esc(t.name)} <a href="#" onclick="delTeam('${t.id}');return false" style="color:var(--bad)">ลบ</a></span>`).join(' · ')}</div></section>`;
@@ -1261,7 +1270,7 @@ function renderAdmin(){
     <div class="row"><button class="pri" onclick="saveDraft()">${editing?'บันทึกการแก้ไข':'เพิ่มคำถาม'}</button>${editing?'<button onclick="cancelEdit()">ยกเลิก</button>':''}</div></section>`:''}`;
   const col=(...a)=>`<div style="display:flex;flex-direction:column;gap:16px;min-width:0">${a.join('')}</div>`;
   const tabs=`<div class="row" style="margin-bottom:14px">${[['play','🎮 คุมเกม'],['prep','📝 เตรียมเกม (คำถาม/ทีม)'],['skin','🖼 หน้าจอ Canva'],['conn','🔗 เชื่อมต่อ / ลิงก์ OBS']].map(([k,n])=>`<button ${atab===k?'class="pri"':''} style="font-size:16px;padding:10px 18px" onclick="setAtab('${k}')">${n}</button>`).join('')}</div>`;
-  const body=atab==='prep'?prepBody():atab==='skin'?skinEditor():atab==='conn'?`<div style="max-width:760px;display:flex;flex-direction:column;gap:16px">${obsCard()}</div>`:`<div class="grid">${col(preflight(),skPlayCard(),admScreen())}${col(scoreCard,logCard)}</div>`;
+  const body=atab==='prep'?prepBody():atab==='skin'?skinEditor():atab==='conn'?`<div style="max-width:760px;display:flex;flex-direction:column;gap:16px">${obsCard()}</div>`:`<div class="grid">${col(preflight(),admScreen())}${col(scoreCard,clearCard,logCard)}</div>`;
   $('v-admin').innerHTML=auBar()+rdStrip()+evBar()+evDash()+tabs+body;
  }
 let admMode=false;
@@ -1753,6 +1762,9 @@ function skPlayCard(){if(!skOn())return '';const g=G(selGame);const f=skFam(g);i
  const b=(k,n)=>`<button class="${cur===k?'pri':''}" ${S.cur?'disabled':''} onclick="skPage('${g.id}','${k}')">${n}</button>`;
  return `<section class="card"><h3>หน้าจอ Canva · ${esc(SKF[f])}</h3><div class="row">${b('title','หน้าชื่อเกม')}${f!=='fin'?b('rules','หน้ากติกา'):''}${f!=='fin'?b('board',f==='g2'?'จอคำใบ้ (ก่อนเริ่ม)':'กระดานเลือกข้อ'):''}</div>
  <div style="font-size:13px;color:var(--mute)">กดเพื่อขึ้นจอเกม/OBS ทันที · พอกด “ขึ้นจอ” คำถาม ระบบเปลี่ยนเป็นหน้าคำถาม แล้วเป็นหน้าเฉลยให้เอง · ปรับตำแหน่งตัวหนังสือได้ที่แท็บ “หน้าจอ Canva”</div></section>`}
+function skPageBtns(){const g=G(selGame),f=g&&skFam(g);if(!f)return '';const cur=S.cur?'':S.page&&S.page.gid===g.id?S.page.k:S.show===g.id?'board':'';
+ const b=(k,n)=>`<button class="${cur===k?'pri':''}" ${S.cur?'disabled':''} onclick="skPage('${g.id}','${k}')">${n}</button>`;
+ return b('title','หน้าชื่อเกม')+(f!=='fin'?b('rules','หน้ากติกา')+b('board',f==='g2'?'จอคำใบ้':'กระดาน'):'')}
 let SKSCR='g1.board',SKSEL='',SKD=null,skMsg='';
 function skSample(scr){const f=scr.split('.')[0],lv=skLive();if(lv&&lv.scr===scr&&(lv.ctx.q||/board|title|rules/.test(scr)))return lv.ctx;
  const g=S.games.find(x=>skFam(x)===f)||{id:'',name:'',questions:[]};const qs=g.questions;
