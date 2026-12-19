@@ -785,7 +785,7 @@ const ansText=q=>hasChoices(q)?(q.choices||[])[q.correct]:q.answer;
 const ptsNow=q=>qType(q)==='clue'?Math.max(0,q.pts-(q.clueStep||0)*(Math.max(1,S.cur?.clues||0)-1)):q.pts;
 const LET='กขคงจฉ';
 const PP=q=>{const n=q.parts.length;if(Array.isArray(q.partPts)&&q.partPts.length===n)return q.partPts.map(Number);if(n===3){const u=(+q.pts||0)/5;return[u,u,3*u]}return q.parts.map(()=>Math.round((+q.pts||0)/n))};
-const ppSum=(q,a,sk)=>PP(q).reduce((n,v,i)=>n+((a||[])[i]&&!(sk||[])[i]?v:0),0),ppAll=(q,a)=>q.parts.every((_,i)=>(a||[])[i]),ppTotal=q=>PP(q).reduce((a,b)=>a+b,0);
+const ppSum=(q,a,sk)=>PP(q).reduce((n,v,i)=>n+((a||[])[i]&&!(sk||[])[i]?v:0),0)+(!sk&&+q.bonus>0&&q.parts.every((_,i)=>(a||[])[i])?+q.bonus:0),ppAll=(q,a)=>q.parts.every((_,i)=>(a||[])[i]),ppTotal=q=>PP(q).reduce((a,b)=>a+b,0);
 const pend=c=>c.pd||c.pp||[];
 const stealBtns=(q,c,name)=>{const sm=ppSum(q,pend(c),c.ppDone);return `<button class="ok" ${sm?'':'disabled'} onclick="judgeSteal(true)">✔ ${esc(name)} ถูก +${sm}</button><button class="no" onclick="judgeSteal(false)">✘ ผิดเลย</button>`};
 function judgeParts(q,steal){const c=S.cur,tid=steal?c.buzz[0]:c.answerer,sp=ppSum(q,pend(c),steal?c.ppDone:null);
@@ -982,7 +982,7 @@ function prepGate(){const nq=S.games.reduce((n,x)=>n+x.questions.length,0);
  return `<section class="card prepgate"><div class="pgi">${svi('pencil')}</div><div style="flex:1"><h3>โหมดเตรียมเกม</h3><p>ใช้แก้คำถาม ทีม และเกม — ต้องกดเข้าโหมดก่อน เพื่อกันกดแก้ผิดระหว่างแข่ง<br><small>ตอนนี้มี ${S.games.length} เกม · ${nq} ข้อ · ${S.teams.length} ทีม · กลับไปแท็บ “คุมเกม” แล้วจะออกจากโหมดนี้ให้เอง</small></p></div>
  <button class="pri big" onclick="prepEnter()" ${S.cur?'disabled title="จบคำถามที่กำลังเล่นก่อน"':''}>${svi('pencil')} เข้าโหมดเตรียมเกม</button></section>`}
 const qBlank=q=>!String(q.text||'').trim()||/^ใส่คำถาม|\(ใส่คำถาม\)/.test(q.text);
-const qNoAns=q=>{const a=String(ansText(q)||'').trim();return !a||/^ใส่เฉลย|แนวคำตอบ$/.test(a)};
+const qNoAns=q=>{if(qType(q)==='parts')return (q.partAns||[]).some(x=>!String(x||'').trim()||/^ใส่เฉลย/.test(x));const a=String(ansText(q)||'').trim();return !a||/^ใส่เฉลย|แนวคำตอบ$/.test(a)};
 function prepTile(g,q,i){const ty=qType(q),bl=qBlank(q),na=qNoAns(q),th=q.tileImg||q.img;
  return `<button class="ptile ${q.done?'dn':''} ${bl||na?'todo':''}" style="--tc:${TYC[ty]}" onclick="editQ('${q.id}')"><span class="ptn">${esc(q.tileLabel||i+1)}</span><span class="ptp">${esc(q.pts)} คะแนน · ${typeShort[ty]}</span>
   ${th?`<span class="ptimg" style="background-image:url('${th}')"></span>`:''}<span class="ptq">${bl?'<i>ยังไม่ได้ใส่คำถาม</i>':esc(q.text)}</span>
@@ -1016,15 +1016,15 @@ const pmOf=g=>skFam(g);
 function pmNew(f){const b=newDraft(f==='g2'?'clue':f==='g3'?'parts':f==='g1'?'mc':'open');const d=JSON.parse(JSON.stringify(b));
  d.id='q'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);d.done=false;delete d.time;
  if(f==='g1'){d.choices=['','','',''];d.correct=0;d.pts=50;delete d.parts;delete d.partAns;delete d.partPts;delete d.clues;delete d.clueStep}
- else if(f==='g2'){d.text='ฉันคือใคร?';d.clues=['','',''];d.clueStep=50;d.pts=300;delete d.choices;delete d.parts;delete d.partAns;delete d.partPts}
- else if(f==='g3'){d.text='ภาพนี้คือใคร / อะไร?';d.parts=['ชื่อทฤษฎี','ชื่อเจ้าของทฤษฎี','อธิบายแนวคิด'];d.partAns=['','',''];d.partPts=[100,100,300];d.pts=500;delete d.choices;delete d.clues;delete d.clueStep}
+ else if(f==='g2'){d.text='นักจิตวิทยาคนนี้คือใคร?';d.clues=['','','',''];d.clueStep=50;d.pts=300;delete d.choices;delete d.parts;delete d.partAns;delete d.partPts}
+ else if(f==='g3'){d.text='จงบอกชื่อทฤษฎี ผู้คิดค้น พร้อมอธิบายหลักทฤษฎีให้ถูกต้อง';d.parts=['ชื่อทฤษฎี','ผู้คิดค้น','อธิบายหลักทฤษฎี'];d.partAns=['','',''];d.partPts=[100,100,200];d.bonus=100;d.pts=500;delete d.choices;delete d.clues;delete d.clueStep}
  else{d.pts=1000;delete d.choices;delete d.parts;delete d.partAns;delete d.partPts;delete d.clues;delete d.clueStep}
  return d}
 function pmFix(q){if(q.type==='mc'){q.choices=q.choices||[];if(q.correct>=q.choices.length)q.correct=0;q.answer=q.choices[q.correct]||''}
- if(q.type==='parts'){q.partPts=(q.parts||[]).map((_,i)=>Math.max(0,+(q.partPts||[])[i]||0));q.pts=q.partPts.reduce((a,b)=>a+b,0);q.answer=q.parts.map((x,i)=>x+': '+(((q.partAns||[])[i]||'').trim()||'-')).join(' | ')}}
+ if(q.type==='parts'){q.partPts=(q.parts||[]).map((_,i)=>Math.max(0,+(q.partPts||[])[i]||0));q.pts=q.partPts.reduce((a,b)=>a+b,0)+(+q.bonus||0);q.answer=q.parts.map((x,i)=>x+': '+(((q.partAns||[])[i]||'').trim()||'-')).join(' | ')}}
 const pmQ=id=>{for(const g of S.games){const q=g.questions.find(x=>x.id===id);if(q)return q}return null};
 // เปลี่ยนค่าในช่อง (บันทึกเมื่อออกจากช่อง) — ไม่ลบ undo
-function pv(id,k,v){const q=pmQ(id);if(!q)return;q[k]=['pts','clueStep','steal'].includes(k)?Math.max(0,+v||0):v;pmFix(q);tileSave();pmSaved()}
+function pv(id,k,v){const q=pmQ(id);if(!q)return;q[k]=['pts','clueStep','steal','bonus'].includes(k)?Math.max(0,+v||0):v;pmFix(q);tileSave();pmSaved()}
 function pva(id,k,i,v){const q=pmQ(id);if(!q)return;(q[k]=q[k]||[])[i]=k==='partPts'?Math.max(0,+v||0):v;pmFix(q);tileSave();pmSaved()}
 function pmSaved(){const e=$('pmSave');if(e){e.textContent='✓ บันทึกแล้ว';e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>{e.textContent='บันทึกอัตโนมัติ';e.classList.remove('on')},1500)}}
 // เปลี่ยนโครงสร้าง (เพิ่ม/ลบ) — มี undo
@@ -1063,7 +1063,7 @@ function pmCard(g,q,i,f){const id=q.id,inp=(k,ph,w)=>`<input value="${esc(q[k]??
  else if(f==='g3')body=pmField('รูปปริศนา (ขึ้นจอตอนถาม)',img('ใส่รูปปริศนา'))+pmField('คำถาม',inp('text','เช่น ภาพนี้คือทฤษฎีอะไร?'))
    +pmField('ส่วนที่ต้องตอบ · เฉลย · คะแนน',`${(q.parts||[]).map((x,j)=>`<div class="pmrow"><input value="${esc(x)}" placeholder="ชื่อส่วน" style="max-width:12em" onchange="pva('${id}','parts',${j},this.value)"><input value="${esc((q.partAns||[])[j]||'')}" placeholder="เฉลยส่วนนี้" onchange="pva('${id}','partAns',${j},this.value)"><input type="number" min="0" style="width:5.5em" value="${(q.partPts||[])[j]??100}" onchange="pva('${id}','partPts',${j},this.value)" aria-label="คะแนน">${q.parts.length>1?`<button onclick="pmArr('${id}','parts','del',${j})" aria-label="ลบส่วน">✕</button>`:''}</div>`).join('')}${(q.parts||[]).length<4?`<button onclick="pmArr('${id}','parts','add')">＋ เพิ่มส่วน</button>`:''}`,'wide');
  else body=pmField('คำถามยาว',ta('text','พิมพ์คำถามไฟนอล',5),'wide')+pmField('เฉลย / แนวคำตอบ',ta('answer','สำหรับกรรมการ',2),'wide');
- const pts=f==='g3'?`<span class="pmpts">${q.pts} คะแนน (รวมทุกส่วน)</span>`:`<label class="pmpts">คะแนน ${num('pts')}</label>${f==='g2'?`<label class="pmpts">ลดต่อคำใบ้ ${num('clueStep','5.5em')}</label>`:''}`;
+ const pts=f==='g3'?`<label class="pmpts">โบนัสตอบครบ 3 ส่วน ${num('bonus','5em')}</label><span class="pmpts">เต็ม ${q.pts} คะแนน</span>`:`<label class="pmpts">คะแนน ${num('pts')}</label>${f==='g2'?`<label class="pmpts">ลดต่อคำใบ้ ${num('clueStep','5.5em')}</label>`:''}`;
  const ok=!qBlank(q)&&!qNoAns(q)&&(f!=='g3'||q.img);
  return `<div class="pmq ${q.done?'dn':''}"><div class="pmh"><b class="pmn">${f==='fin'?'ข้อ':''}${i+1}</b>${pts}<span class="pmst ${ok?'ok':'w'}">${ok?'พร้อม':f==='g3'&&!q.img?'ยังไม่มีรูป':qBlank(q)?'ยังไม่ได้ใส่คำถาม':'ยังไม่มีเฉลย'}</span>${q.done?'<span class="pill s-lock">เล่นแล้ว</span>':''}<button class="pmdel ${delArm==='pq:'+id?'arm':''}" onclick="pmDel('${id}')" ${S.cur&&S.cur.qid===id?'disabled':''}>${delArm==='pq:'+id?'กดอีกครั้งเพื่อลบ':'ลบ'}</button></div><div class="pmb">${body}</div></div>`}
 function prepBoard(){const g=G(selGame);
@@ -1087,7 +1087,7 @@ function pgBuzz(id,on){commit(()=>G(id).buzz=on,on?'เปิดแย่งก�
 function pgGames(){const g=G(selGame)||S.games[0];if(g)selGame=g.id;
  const frames=S.games.map(x=>{const f=pmOf(x),n=x.questions.length,todo=x.questions.filter(q=>qBlank(q)||qNoAns(q)).length,d=x.questions.filter(q=>q.done).length;
   return `<button class="pgf ${x.id===selGame?'on':''}" onclick="selGame='${x.id}';render()"><span class="pmth">${pmThumb(f+'.title')}<i class="pgst s-${x.status}">${stTxt[x.status]}</i></span><b>${esc(x.name)}</b><small>${PM[f].n} · ${n} ข้อ${d?` · เล่นแล้ว ${d}`:''}${todo?` · <span class="w">ต้องใส่ ${todo}</span>`:''}</small></button>`}).join('');
- const list=`<section class="card"><h3>เกมทั้งหมด <small class="mute">กดกรอบเพื่อเลือก</small></h3><div class="pgfs">${frames}<button class="pgf add" onclick="pgAdd()"><span class="pmth"><span class="pmth0" style="font-size:40px">＋</span></span><b>เพิ่มเกม</b><small>สร้างเกมใหม่</small></button></div></section>`;
+ const list=`<section class="card"><div class="row" style="align-items:center"><h3 style="margin:0 auto 0 0">เกมทั้งหมด <small class="mute">กดกรอบเพื่อเลือก</small></h3><button class="no" onclick="ft2Reset()" ${S.cur?'disabled':''}>ล้างข้อมูลเก่า · ตั้งใหม่ตามสไลด์ FT20</button></div><div class="pgfs">${frames}<button class="pgf add" onclick="pgAdd()"><span class="pmth"><span class="pmth0" style="font-size:40px">＋</span></span><b>เพิ่มเกม</b><small>สร้างเกมใหม่</small></button></div></section>`;
  if(!g)return list;
  const t=+g.time||0,TP=[0,15,30,45,60,90];
  const rs=g.status==='lock'?(confirmReset===g.id?`<div class="confirm">รีเซ็ตแล้วปลดล็อกเกมนี้<div class="row"><button class="no" onclick="resetGame('${g.id}',false)">รีเซ็ต คงคะแนนไว้</button><button class="no" onclick="resetGame('${g.id}',true)">รีเซ็ต + ล้างคะแนนเกมนี้</button><button onclick="confirmReset=null;render()">ยกเลิก</button></div></div>`:`<button onclick="confirmReset='${g.id}';render()">${svi('unlock')} รีเซ็ตเกม…</button>`):`<button onclick="lockNow('${g.id}')" ${S.cur?'disabled':''}>${svi('lock')} ล็อกเกมนี้</button>`;
@@ -1108,17 +1108,17 @@ function chkAll(){const L2=[],add=(lv,txt,fix,lab)=>L2.push({lv,txt,fix,lab:lab|
   if(m.max&&qs.length>m.max)add('bad',`${nm} มี ${qs.length} ข้อ แต่กระดานโหมด “${m.n}” มีแค่ ${m.max} ช่อง — ข้อที่เกินจะไม่ขึ้นกระดาน`,go(g.id,'q'));
   if(m.max&&qs.length<m.max)add('info',`${nm} ใส่ ${qs.length}/${m.max} ช่อง — ช่องที่เหลือจะขึ้นเป็นช่องว่าง (มืด)`,go(g.id,'q'),'เพิ่มข้อ');
   if(f==='fin'&&qs.length>1)add('warn',`${nm} เป็นโหมดไฟนอล (คำถามเดียว) แต่มี ${qs.length} ข้อ`,go(g.id,'q'));
-  if(f==='g2'&&!g.buzz)add('info',`${nm} โหมดคำใบ้ ยังเป็น “ผลัดกันตอบ” — ถ้าจะให้แย่งกด เปิดที่ตั้งค่าเกม`,go(g.id,'game'),'ตั้งค่า');
   const tf=(f==='g1'||f==='g3');if(tf&&!g.tiles)add('warn',`${nm} ตั้งกระดานแผ่นป้ายไม่ตรงกับโหมด`,`pmFixTiles('${g.id}')`,'แก้ให้');
-  let nb=0,na=0,ni=0,nm2=0,nt=0;
+  let nb=0,na=0,ni=0,nm2=0,nt=0,ncl=0;
   qs.forEach(q=>{const ty=qType(q);
    if(qBlank(q))nb++;else if(qNoAns(q))na++;
-   if(f==='g3'&&!q.img)ni++;
+   if(f==='g3'&&!q.img)ni++;if(ty==='clue'&&(q.clues||[]).some(c=>!String(c||'').trim()))ncl++;
    if(ty==='mc'&&((q.choices||[]).filter(c=>String(c).trim()).length<2||!String((q.choices||[])[q.correct]||'').trim()))nm2++;
    if((f==='g1'&&!['mc','open','tf'].includes(ty))||(f==='g2'&&ty!=='clue')||(f==='g3'&&ty!=='parts'))nt++});
   if(nb)add('bad',`${nm} ยังไม่ได้ใส่คำถาม ${nb} ข้อ`,go(g.id,'q'));
   if(na)add('bad',`${nm} ยังไม่มีเฉลย ${na} ข้อ`,go(g.id,'q'));
   if(nm2)add('bad',`${nm} ช้อยส์ไม่ครบ/ข้อถูกว่าง ${nm2} ข้อ`,go(g.id,'q'));
+  if(ncl)add('bad',`${nm} คำใบ้ยังว่าง ${ncl} ข้อ`,go(g.id,'q'));
   if(ni)add('warn',`${nm} ยังไม่มีรูปปริศนา ${ni} ข้อ`,go(g.id,'q'));
   if(nt)add('warn',`${nm} มี ${nt} ข้อที่ชนิดไม่ตรงกับโหมด “${m.n}”`,`pmMode('${g.id}','${f}',1)`,'แปลงให้')});
  if(!fams.fin)add('info','ยังไม่มีเกมโหมดไฟนอล',go('','game'),'ไปตั้ง');
@@ -1131,6 +1131,26 @@ function chkCard(compact){const a=chkAll(),nb=a.filter(x=>x.lv==='bad').length,n
  const head=nb?`<b class="cb bad">${svi('alert')} ต้องแก้ ${nb}</b>`:'<b class="cb ok">'+svi('check')+' ข้อมูลเกมพร้อมใช้</b>';
  const rows=a.filter(x=>!compact||x.lv!=='info').map(x=>`<div class="chkr ${x.lv}"><i></i><span>${esc(x.txt)}</span><button onclick="${x.fix}">${x.lab}</button></div>`).join('');
  return `<section class="card chk ${nb?'hasbad':''}"><div class="row" style="align-items:center">${head}${nw?`<span class="cb warn">ควรดู ${nw}</span>`:''}${ni&&!compact?`<span class="cb info">แนะนำ ${ni}</span>`:''}<button style="margin-left:auto" onclick="chkOpen=!chkOpen;render()">${chkOpen?'ซ่อนรายละเอียด':'ดูรายละเอียด'}</button></div>${chkOpen&&rows?`<div class="chkl">${rows}</div>`:''}</section>`}
+// ===== ระบบเกมตามสไลด์ Canva FT20 (ปีที่ 1 / ปีที่ 2) =====
+function ft2Data(){const d=seed();d.teams=[1,2,3,4,5,6].map(i=>({id:'t'+i,name:'ผู้แข่งขัน '+i,score:0}));
+ let n=0;const Q=o=>Object.assign({id:'q'+(++n)+Date.now().toString(36),done:false,img:'',tileImg:'',tileLabel:''},o);
+ const g1=[];[[50,'mc'],[100,'mc'],[200,'open']].forEach(([p,ty])=>{for(let i=0;i<4;i++)g1.push(Q(ty==='mc'?{type:'mc',text:'',choices:['','','',''],correct:0,answer:'',pts:p,steal:0}:{type:'open',text:'',answer:'',pts:p,steal:0}))});
+ const g2=[1,2,3,4,5,6].map(()=>Q({type:'clue',text:'นักจิตวิทยาคนนี้คือใคร?',clues:['','','',''],clueStep:50,pts:300,answer:'',steal:0}));
+ const g3=[1,2,3,4,5,6].map(()=>Q({type:'parts',text:'จงบอกชื่อทฤษฎี ผู้คิดค้น พร้อมอธิบายหลักทฤษฎีให้ถูกต้อง',parts:['ชื่อทฤษฎี','ผู้คิดค้น','อธิบายหลักทฤษฎี'],partAns:['','',''],partPts:[100,100,200],bonus:100,pts:500,answer:'',steal:1}));
+ const g4=[Q({type:'open',text:'',answer:'',pts:0,steal:0})];
+ d.games=[{id:'g1',name:'เกมที่ 1 · เปิดรหัสลับ',status:'free',tiles:true,time:120,questions:g1},
+  {id:'g2',name:'เกมที่ 2 · ใครคือผู้ต้องสงสัย',status:'free',tiles:false,buzz:false,time:60,questions:g2},
+  {id:'g3',name:'เกมที่ 3 · ใครอยู่เบื้องหลังปริศนา',status:'free',tiles:true,time:180,questions:g3},
+  {id:'g4',name:'ไฟนอล · การสืบสวนครั้งสุดท้าย',status:'free',tiles:false,questions:g4}];
+ d.games.forEach(g=>g.questions.forEach(pmFix));
+ const sk=JSON.parse(JSON.stringify(S.skin||{}));sk.on=sk.on!==false;sk.map={g1:'g1',g2:'g2',g3:'g3',g4:'fin'};d.skin=sk;d.shop=null;return d}
+function ft2Reset(){if(S.cur){toast('จบคำถามที่กำลังเล่นก่อน');return}
+ if(!confirm('ล้างข้อมูลเกมเก่าทั้งหมด แล้วตั้งระบบใหม่ตามสไลด์?\n\n• ลบทุกรายการเดิม ('+EV.list.map(e=>e.name).join(', ')+') — คำถาม คะแนน ประวัติ\n• สร้างใหม่ 2 รายการ: “ปีที่ 1” และ “ปีที่ 2”\n• แต่ละปี: ผู้แข่งขัน 6 คน · เกม 1 (12 แฟ้ม 50/100/200 · 2 นาที) · เกม 2 (คำใบ้ 300→150 · 6 ข้อ · 1 นาที) · เกม 3 (6 ภาพ 100+100+200+โบนัส 100 · 3 นาที) · ไฟนอล 1 ข้อ\n• ตำแหน่งหน้าจอ Canva ที่ปรับไว้ยังอยู่\n\nสำรองข้อมูลเดิมไว้ในเครื่องนี้ก่อนลบ'))return;
+ evStash();const old={t:Date.now(),list:EV.list,data:{}};EV.list.forEach(e=>{try{old.data[e.id]=localStorage.getItem('quiz-ev:'+e.id);if(e.id!==EV.cur)bkPush(e.id,old.data[e.id]||'')}catch(_){}});
+ try{bkPush(EV.cur,JSON.stringify(S))}catch(_){}try{localStorage.setItem('quiz-old-backup',JSON.stringify(old))}catch(_){}
+ EV.list.forEach(e=>{try{localStorage.removeItem('quiz-ev:'+e.id);localStorage.removeItem('quiz-board:'+e.id)}catch(_){}delete ECAT[e.id]});
+ const ids=['ปีที่ 1','ปีที่ 2'].map((nm,i)=>{const id='e'+Date.now().toString(36)+i;const d=ft2Data();d.evName=nm;try{localStorage.setItem('quiz-ev:'+id,JSON.stringify(d))}catch(_){}return {id,name:nm}});
+ EV.list=ids;EV.cur='';evLoad(ids[0].id);prepSetOn(true);atab='prep';pstep='q';render();scrollTo(0,0);toast('✓ ตั้งระบบใหม่แล้ว — ปีที่ 1 / ปีที่ 2 · ใส่คำถามได้เลย')}
 
 function prepBody(){if(!prepOn)return prepGate();const g=G(selGame)||S.games[0];if(g)selGame=g.id;const nq=S.games.reduce((n,x)=>n+x.questions.length,0),sh=shopOf();
  const steps=[['team','👥','ทีม',S.teams.length+' ทีม',S.teams.length>=2],['game','🎲','เกม',S.games.length+' เกม',S.games.length>0],['q','❓','กระดานคำถาม',nq+' ข้อ',nq>0],['shop','🛒','ร้านคำใบ้',sh.items.length+' รายการ',sh.items.length>0],['imp','📥','นำเข้า / ชุดงาน','วางจากชีต',false]];
