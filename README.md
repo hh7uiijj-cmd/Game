@@ -61,3 +61,14 @@ git pull
 firebase deploy
 ```
 `database.rules.json` เปิดอ่าน/เขียนเฉพาะ 4 path ที่ระบบใช้ (path อื่นปิด) และถูกตั้งให้อัตโนมัติตอน deploy
+
+## Deploy อัตโนมัติ (GitHub Actions)
+ทุกครั้งที่ push ขึ้น `main` เว็บจะขึ้น Firebase Hosting เอง (ไม่ต้องรัน `firebase deploy`)
+ตั้งครั้งเดียว:
+1. Firebase Console › ⚙ Project settings › **Service accounts** › **Generate new private key** → ได้ไฟล์ .json
+2. GitHub repo › **Settings › Secrets and variables › Actions › New repository secret**
+   - Name: `FIREBASE_SERVICE_ACCOUNT_GAME_F57A0`
+   - Secret: วางเนื้อหาทั้งไฟล์ .json
+3. ลบไฟล์ .json ออกจากเครื่อง (ห้าม commit ขึ้น repo)
+
+ไฟล์ใน `public/media` ไม่ได้อยู่ใน GitHub → วิดีโอ/เสียงในโฟลเดอร์นั้นยังต้อง `firebase deploy` จากเครื่องตัวเอง

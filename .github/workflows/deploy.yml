@@ -1,0 +1,24 @@
+# Deploy เว็บขึ้น Firebase Hosting อัตโนมัติทุกครั้งที่ push ขึ้น main
+# ต้องมี secret ชื่อ FIREBASE_SERVICE_ACCOUNT_GAME_F57A0 (ดู README) — ถ้ายังไม่มี จะข้ามไปเฉยๆ
+name: Deploy to Firebase Hosting
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_GAME_F57A0 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip (no Firebase key yet)
+        if: env.HAS_KEY != 'true'
+        run: echo "ยังไม่ได้ตั้ง secret FIREBASE_SERVICE_ACCOUNT_GAME_F57A0 — ข้ามการ deploy"
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        if: env.HAS_KEY == 'true'
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_GAME_F57A0 }}
+          channelId: live
+          projectId: game-f57a0
