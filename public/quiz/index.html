@@ -654,15 +654,15 @@ try{const r=JSON.parse(localStorage.getItem(RKEY));if(r){cDb=r.db;cRoom=r.room}}
 const rUrl=()=>R.db.replace(/\/+$/,'')+'/rooms/'+encodeURIComponent(R.room)+'.json';
 function setNet(s){netState=s;const el=$('net');if(el){el.textContent=s==='ok'?'● ออนไลน์':s?'● '+s:'';el.style.color=s==='ok'?'var(--good)':'var(--bad)'}}
 const gfxU=h=>R.db.replace(/\/+$/,'')+'/rooms/'+encodeURIComponent(R.room+'-gfx')+'/'+h+'.json';
-function imSend(h,d){const k=R.room+'|'+h;if(imUp[k])return;imUp[k]=1;fetch(aqs(gfxU(h)),{method:'PUT',body:JSON.stringify({d})}).then(r=>{if(!r.ok)throw 0}).catch(()=>{delete imUp[k];sDirty=1})}
+function imSend(h,d){const k=R.room+'|'+h;if(imUp[k])return;imUp[k]=1;fetch(gfxU(h),{method:'PUT',body:JSON.stringify({d})}).then(r=>{if(!r.ok)throw 0}).catch(()=>{delete imUp[k];sDirty=1})}
 function pushRemote(){if(!R||R.viewer)return;clearTimeout(pushT);pushT=setTimeout(()=>{
- hbPT=lsT()||NOW();fetch(aqs(rUrl()),{method:'PUT',body:JSON.stringify({s:packStr(JSON.stringify(S),imSend),by:myId,t:hbPT,cat:evCatalog(),ev:EV.cur})})
+ hbPT=lsT()||NOW();fetch(rUrl(),{method:'PUT',body:JSON.stringify({s:packStr(JSON.stringify(S),imSend),by:myId,t:hbPT,cat:evCatalog(),ev:EV.cur})})
  .then(r=>{sDirty=r.ok?0:1;setNet(r.ok?'ok':r.status===401||r.status===403?'ถูกปฏิเสธ — เช็ก Rules ของฐานข้อมูล':'บันทึกไม่ได้ ('+r.status+') เช็ก Rules')}).catch(()=>{sDirty=1;setNet('ส่งข้อมูลไม่ได้')})},120)}
 function pull(){fetch(rUrl()).then(r=>r.json()).then(apply).catch(()=>{})}
 function apply(v){if(v&&v.t)hbGT=v.t;if(v&&v.cat)RCAT=v.cat;if(v&&v.ev)RCEV=v.ev;if(SW&&Date.now()-bcAt<4000)return;if(!v||!v.s){if(R&&!R.viewer)pushRemote();return}if(v.by===myId)return;
  if(!R.viewer&&v.ev&&!EV.list.some(e=>e.id===v.ev)){rvNew=v;adopt(v);return}
  if(!R.viewer){const lt=lsT();if(lt&&lt===+v.t)return;if(lt>(+v.t||0)&&(!v.ev||EV.list.some(e=>e.id===v.ev))){if(Date.now()-rvAt>1500){rvAt=Date.now();pushRemote()}return}} // ในเครื่องใหม่กว่า (เน็ตหลุดก่อนรีโหลด)
- rvLast=v;const miss=[],txt=unpackStr(v.s,miss);if(miss.length)Promise.all([...new Set(miss)].map(h=>fetch(aqs(gfxU(h))).then(r=>r.json()).then(x=>{if(!x||!x.d)throw 0;IMGS.set(h,x.d);IMGH.set(x.d,h)}))).then(()=>{if(rvLast===v)apply(v)}).catch(()=>setTimeout(()=>{if(rvLast===v)apply(v)},2500));
+ rvLast=v;const miss=[],txt=unpackStr(v.s,miss);if(miss.length)Promise.all([...new Set(miss)].map(h=>fetch(gfxU(h)).then(r=>r.json()).then(x=>{if(!x||!x.d)throw 0;IMGS.set(h,x.d);IMGH.set(x.d,h)}))).then(()=>{if(rvLast===v)apply(v)}).catch(()=>setTimeout(()=>{if(rvLast===v)apply(v)},2500));
  if(miss.length&&!R.viewer)return;
  try{const n=JSON.parse(txt);if(!R.viewer){if(v.ev&&v.ev!==EV.cur&&EV.list.some(e=>e.id===v.ev)){evStash();EV.cur=v.ev;evSaveMeta()}undoClr();stamp(v.t)}S=n;if(!SW&&!miss.length)LSW(SKEY,txt);render()}catch(e){}}
 var rvAt=1,rvLast=null;
@@ -719,7 +719,7 @@ async function bdGoogle(silent){try{
  U.onAuthStateChanged(auth,async u=>{if(!u)return;bdUser=u;bdTok=await u.getIdToken();const n=await bdLoadLists();if(Object.values(BD.tmap).some(Boolean)){BD.on=true;bdSave()}
   bdMsg(`เชื่อมแล้ว · ${u.email} · พบ ${BD.sbG.length} เกม ${BD.sbT.length} ทีม${n?` · จับคู่ตามชื่ออัตโนมัติ ${n} รายการ`:''}`);render();pushBoard()});
  }catch(e){if(!silent)bdMsg('เข้าสู่ระบบ Google ไม่ได้: '+(e.code||e.message))}}
-if(!SW&&(GC||!/[?&]view=/.test(location.search))&&/\.web\.app$|\.firebaseapp\.com$/.test(location.hostname))setTimeout(()=>bdGoogle(true),500);
+if(!SW&&(GC||!/[?&]view=/.test(location.search))&&/\.web\.app$|\.firebaseapp\.com$/.test(location.hostname))setTimeout(()=>{if(BD.on||Object.values(BD.tmap||{}).some(Boolean))bdGoogle(true)},500);
 async function bdCreateMissing(){if(!bdTok)return bdMsg('ล็อกอินก่อน');
  const H={'Content-Type':'application/json',Authorization:'Bearer '+bdTok};let nt=0,ng=0;
  const put=async(col,id,f)=>{const q=Object.keys(f).map(k=>'updateMask.fieldPaths='+k).join('&');const r=await fetch(`${fsBase()}/${col}/${id}?${q}`,{method:'PATCH',headers:H,body:JSON.stringify({fields:f})});if(!r.ok)throw new Error(col+' '+r.status)};
@@ -816,10 +816,10 @@ function packImport(p){if(!p||!Array.isArray(p.events)||!p.events.length)throw n
 function packExport(){const b=new Blob([JSON.stringify(packBuild())],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='quiz-pack-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);packMsg='ดาวน์โหลดชุดเนื้อหาแล้ว (คะแนนและสถานะเกมถูกรีเซ็ตในไฟล์)';render()}
 function packFile(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const pj=JSON.parse(r.result);if(pj&&pj.kind==='ft20-exam'){if(examImport(pj))toast('✓ นำเข้าข้อสอบแล้ว');return}const n=packImport(pj);packMsg=`นำเข้า ${n} รายการแล้ว (เพิ่มเป็นรายการใหม่ ไม่ทับของเดิม)`}catch(e){packMsg='นำเข้าไม่ได้: '+e.message}render()};r.readAsText(f)}
 function packSave(){const db=packDb(),nm=(($('packName')||{}).value||'').trim().replace(/[.#$\[\]\/]/g,'-');if(!db){packMsg='ใส่ Firebase Database URL ก่อน';return render()}if(!nm){packMsg='ตั้งชื่อชุดก่อน';return render()}
- packMsg='กำลังส่ง…';render();fetch(aqs(db+'/packs/'+encodeURIComponent(nm)+'.json'),{method:'PUT',body:JSON.stringify(packBuild())}).then(r=>{packMsg=r.ok?`ส่งชุด “${nm}” ไปเก็บบนคลาวด์แล้ว`:'ส่งไม่ได้ ('+r.status+') เช็ก Rules';packNames=null;render()}).catch(()=>{packMsg='ส่งไม่ได้ (ออฟไลน์?)';render()})}
+ packMsg='กำลังส่ง…';render();fetch(db+'/packs/'+encodeURIComponent(nm)+'.json',{method:'PUT',body:JSON.stringify(packBuild())}).then(r=>{packMsg=r.ok?`ส่งชุด “${nm}” ไปเก็บบนคลาวด์แล้ว`:'ส่งไม่ได้ ('+r.status+') เช็ก Rules';packNames=null;render()}).catch(()=>{packMsg='ส่งไม่ได้ (ออฟไลน์?)';render()})}
 function packList(){const db=packDb();if(!db){packMsg='ใส่ Firebase Database URL ก่อน';return render()}
- fetch(aqs(db+'/packs.json?shallow=true')).then(r=>r.json()).then(v=>{packNames=v?Object.keys(v):[];packMsg=packNames.length?'':'ยังไม่มีชุดบนคลาวด์';render()}).catch(()=>{packMsg='โหลดรายการไม่ได้';render()})}
-function packLoad(nm){const db=packDb();fetch(aqs(db+'/packs/'+encodeURIComponent(nm)+'.json')).then(r=>r.json()).then(p=>{try{const n=packImport(p);packMsg=`ดึงชุด “${nm}” มา ${n} รายการแล้ว (เพิ่มเป็นรายการใหม่)`}catch(e){packMsg='ดึงไม่ได้: '+e.message}render()}).catch(()=>{packMsg='ดึงไม่ได้';render()})}
+ fetch(db+'/packs.json?shallow=true').then(r=>r.json()).then(v=>{packNames=v?Object.keys(v):[];packMsg=packNames.length?'':'ยังไม่มีชุดบนคลาวด์';render()}).catch(()=>{packMsg='โหลดรายการไม่ได้';render()})}
+function packLoad(nm){const db=packDb();fetch(db+'/packs/'+encodeURIComponent(nm)+'.json').then(r=>r.json()).then(p=>{try{const n=packImport(p);packMsg=`ดึงชุด “${nm}” มา ${n} รายการแล้ว (เพิ่มเป็นรายการใหม่)`}catch(e){packMsg='ดึงไม่ได้: '+e.message}render()}).catch(()=>{packMsg='ดึงไม่ได้';render()})}
 function packCard(){return `<section class="card"><h3>📦 ชุดเนื้อหา (ส่งไปรอไว้ล่วงหน้า)</h3>
  <p style="margin:0;color:var(--mute);font-size:14px">เก็บทุกรายการที่ทำไว้ (เกม คำถาม ทีม ป้าย ร้านคำใบ้ การออกแบบ) เป็นชุดสำเร็จรูป แล้วไปเปิดในเครื่องแอดมินวันงานได้ คะแนนและสถานะเกมจะเริ่มใหม่ ชุดที่นำเข้าจะเพิ่มเป็นรายการใหม่ ไม่ทับของเดิม</p>
  <div class="row"><button onclick="packExport()">⬇ ดาวน์โหลดเป็นไฟล์</button><label class="lbl" for="packIn" style="margin:0">นำเข้าจากไฟล์</label><input id="packIn" type="file" accept=".json,application/json" onchange="packFile(this.files[0])"></div>
@@ -1852,7 +1852,7 @@ function commitL(fn,msg){fn();if(msg)lvMsg=msg;saveL()}
 var lBusy=0,lDirty=0,sDirty=0;
 // ส่งทีละคำสั่ง (กันลำดับสลับ) · ส่งไม่ถึงจะลองใหม่ทุก 2 วิ จนกว่าจอจะได้รับ
 function pushL(){if(!R||MON)return;if(lBusy){lDirty=1;return}lBusy=1;lDirty=0;let bad=0;const ab=new AbortController(),to=setTimeout(()=>ab.abort(),6000);
- fetch(aqs(lUrl('-live')),{method:'PUT',signal:ab.signal,body:JSON.stringify({s:JSON.stringify(L),by:myId,t:Date.now()})}).then(r=>{if(!r.ok){bad=1;setNet(r.status===401||r.status===403?'ถูกปฏิเสธ — เช็ก Rules ของฐานข้อมูล':'ส่งไลฟ์ไม่ได้ ('+r.status+')')}else if(netState!=='ok')setNet('ok')}).catch(()=>{bad=1;setNet('ส่งคำสั่งไม่ถึงจอ — กำลังส่งซ้ำ')}).finally(()=>{clearTimeout(to);lBusy=0;if(bad)lDirty=1;else if(lDirty)pushL();if(view==='switcher')render()})}
+ fetch(lUrl('-live'),{method:'PUT',signal:ab.signal,body:JSON.stringify({s:JSON.stringify(L),by:myId,t:Date.now()})}).then(r=>{if(!r.ok){bad=1;setNet(r.status===401||r.status===403?'ถูกปฏิเสธ — เช็ก Rules ของฐานข้อมูล':'ส่งไลฟ์ไม่ได้ ('+r.status+')')}else if(netState!=='ok')setNet('ok')}).catch(()=>{bad=1;setNet('ส่งคำสั่งไม่ถึงจอ — กำลังส่งซ้ำ')}).finally(()=>{clearTimeout(to);lBusy=0;if(bad)lDirty=1;else if(lDirty)pushL();if(view==='switcher')render()})}
 setInterval(()=>{if(R&&!MON&&!lBusy&&lDirty&&isLv())pushL();if(sDirty&&R&&!R.viewer){sDirty=0;pushRemote()}},2000);
 function applyLobj(o,keep){if(!o||!o.pgm)return;if(!keep&&o.t&&L.t&&o.t<L.t)return;L=Object.assign(LDEF(),o);if(keep&&!MON){try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}}rdCueCheck();render()}
 function applyL(v){if(!v||!v.s){if(isLv())pushL();return}if(v.by===myId||(SW&&(lDirty||lBusy)))return;try{applyLobj(JSON.parse(v.s),1)}catch(e){}}
@@ -1865,17 +1865,17 @@ window.addEventListener('storage',e=>{if(e.key===LKEY){try{applyLobj(JSON.parse(
 function srcUrl(s){if(!s)return '';if(s.startsWith('a:')){const id=s.slice(2);if(A[id])return A[id];loadAsset(id);return ''}return s}
 function loadAsset(id){if(A[id]||aWait[id])return;try{const v=localStorage.getItem('quiz-gfx:'+id);if(v){A[id]=v;return}}catch(e){}
  if(MON||!R)return;aWait[id]=1;
- fetch(aqs(R.db.replace(/\/+$/,'')+'/rooms/'+encodeURIComponent(R.room+'-gfx')+'/'+id+'.json')).then(r=>r.json()).then(v=>{delete aWait[id];if(v&&v.d){A[id]=v.d;PG.force=1;render()}}).catch(()=>{delete aWait[id]})}
+ fetch(R.db.replace(/\/+$/,'')+'/rooms/'+encodeURIComponent(R.room+'-gfx')+'/'+id+'.json').then(r=>r.json()).then(v=>{delete aWait[id];if(v&&v.d){A[id]=v.d;PG.force=1;render()}}).catch(()=>{delete aWait[id]})}
 function gfxRead(f,cb){if(!f)return;if(!/^image\//.test(f.type)){toast('ใส่ได้เฉพาะไฟล์รูป (PNG/JPG/WebP/GIF) — วิดีโอให้ใช้ลิงก์ไฟล์แทน');return}
  const fr=new FileReader();fr.onload=()=>{const raw=fr.result;if(f.size<1.6e6&&/png|webp|gif/.test(f.type))return cb(raw);
   const im=new Image();im.onload=()=>{const sc=Math.min(1,1920/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);
    cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);cb(/png|webp|gif/.test(f.type)?cv.toDataURL('image/png'):cv.toDataURL('image/jpeg',.88))};im.src=raw};fr.readAsDataURL(f)}
 function gfxUpload(iid,inp){const f=inp.files[0];gfxRead(f,d=>{const id='g'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);A[id]=d;
- if(R){toast('กำลังอัปโหลดรูป…');fetch(aqs(R.db.replace(/\/+$/,'')+'/rooms/'+encodeURIComponent(R.room+'-gfx')+'/'+id+'.json'),{method:'PUT',body:JSON.stringify({d,n:f.name})}).then(r=>toast(r.ok?'✓ อัปโหลดรูปแล้ว':'อัปโหลดไม่ได้ ('+r.status+')')).catch(()=>toast('อัปโหลดไม่ได้ — เช็กเน็ต'))}
+ if(R){toast('กำลังอัปโหลดรูป…');fetch(R.db.replace(/\/+$/,'')+'/rooms/'+encodeURIComponent(R.room+'-gfx')+'/'+id+'.json',{method:'PUT',body:JSON.stringify({d,n:f.name})}).then(r=>toast(r.ok?'✓ อัปโหลดรูปแล้ว':'อัปโหลดไม่ได้ ('+r.status+')')).catch(()=>toast('อัปโหลดไม่ได้ — เช็กเน็ต'))}
  else{try{localStorage.setItem('quiz-gfx:'+id,d)}catch(e){toast('รูปใหญ่เกินเก็บในเครื่อง — เชื่อมห้องก่อน หรือใช้ลิงก์ไฟล์')}}
  const old=(itemOf(iid)||{}).src;if(!itemOf(iid))return;commitL(()=>{itemOf(iid).src='a:'+id},'ใส่รูปแล้ว');if(old&&!srcShared(old,iid))dropAsset(old)})}
 function dropAsset(s){if(!s||!s.startsWith('a:'))return;const id=s.slice(2);delete A[id];try{localStorage.removeItem('quiz-gfx:'+id)}catch(e){}
- if(R)fetch(aqs(R.db.replace(/\/+$/,'')+'/rooms/'+encodeURIComponent(R.room+'-gfx')+'/'+id+'.json'),{method:'DELETE'}).catch(()=>{})}
+ if(R)fetch(R.db.replace(/\/+$/,'')+'/rooms/'+encodeURIComponent(R.room+'-gfx')+'/'+id+'.json',{method:'DELETE'}).catch(()=>{})}
 // ---- การสั่งงาน ----
 const BASES=[['game','🎮','จอเกม','คำถาม/แผ่นป้ายจากหน้าคุมเกม'],['board','🏆','คะแนน','บอร์ดคะแนนทุกทีม'],['scene','🎬','ฉากรวม','จอเกม+คะแนนตามที่ออกแบบ'],['none','⬛','ว่าง','ไม่แสดงอะไร (โปร่งใส)']];
 const sameStack=(a,b)=>['src','lt','logo','tk'].every(k=>(a[k]??null)===(b[k]??null));
@@ -2078,7 +2078,7 @@ async function adopt(v){if(adBusy)return;const mine=catNq(evCatalog());let d=nul
  const his=catNq(v.cat)||dNq(d);if(mine&&!his){pushRemote();return}
  if(mine&&adNo!==R.room){if(!confirm('ห้อง “'+R.room+'” มีข้อมูลเกมอีกชุดอยู่แล้ว\n\nตกลง = ใช้ข้อมูลของห้อง (ของเครื่องนี้จะถูกแทนที่)\nยกเลิก = ไม่เข้าห้องนี้')){try{localStorage.removeItem(RKEY)}catch(e){}cRoom='';disconnectRemote();try{esL&&esL.close()}catch(e){}return}adNo=R.room}
  adBusy=1;const room=R.room;try{const cat=(v.cat||[]).length?v.cat:[{id:v.ev,name:d.evName||'รายการจากห้อง'}],got={};
-  for(const e of cat){if(e.id===v.ev)continue;for(let k=0;k<4&&!got[e.id];k++){try{const x=await fetch(aqs(bkBase()+'/ev/'+encodeURIComponent(e.id)+'.json')).then(r=>r.json());if(x&&x.s)got[e.id]=x.s}catch(_){}if(got[e.id]||!catNq([e]))break;await new Promise(r=>setTimeout(r,2500))}if(!R||R.room!==room)return}
+  for(const e of cat){if(e.id===v.ev)continue;for(let k=0;k<4&&!got[e.id];k++){try{const x=await fetch(bkBase()+'/ev/'+encodeURIComponent(e.id)+'.json').then(r=>r.json());if(x&&x.s)got[e.id]=x.s}catch(_){}if(got[e.id]||!catNq([e]))break;await new Promise(r=>setTimeout(r,2500))}if(!R||R.room!==room)return}
   if(mine)ft2Backup();EV.list.forEach(e=>{try{localStorage.removeItem('quiz-ev:'+e.id)}catch(_){}});
   cat.forEach(e=>{if(e.id===v.ev)return;const yr=ftYear(e.name);let t=got[e.id];if(!t&&yr){const y=ft2Data(yr);y.evName=e.name;t=JSON.stringify(y)}if(t)LSW('quiz-ev:'+e.id,t)});
   Object.keys(ECAT).forEach(k=>delete ECAT[k]);EV={list:cat.map(e=>({id:e.id,name:e.name})),cur:v.ev};evSaveMeta();selGame='';stamp(1);toast('ได้ข้อมูลจากห้อง '+room+' แล้ว')}finally{adBusy=0}apply(rvNew||v)}
@@ -2179,7 +2179,7 @@ function rdBody(only){const r=RD(),s=r.steps;
  const add=rdEdit?`<div class="row"><button onclick="rdAdd('media')">+ ขั้นสื่อ</button><button onclick="rdAdd('game')">+ ขั้นเกม</button><button onclick="rdTemplate()">สร้างใหม่ตามกำหนดการ FT20</button></div>`:'';
  const miss=s.filter(st=>!rdInfo(st).ok).length;
  return (only?'':go)+`<section class="card lvsec"><h3>คิวงาน ${s.length} ขั้น ${miss?`<small class="w">ยังไม่พร้อม ${miss} ขั้น — ${rdEdit?'เลือกสื่อ/เกมให้ครบ':'กด “แก้คิวงาน” หรือใส่ไฟล์ที่ “เตรียมสื่อ”'}</small>`:'<small style="color:var(--good)">พร้อมทุกขั้น</small>'}</h3><div class="rdlist">${rows}</div>${add}</section>`}
-var LVKEYS=[],lvMode=(()=>{try{return localStorage.getItem('quiz-lvmode')||'rd'}catch(e){return 'live'}})(),lvGuide=(()=>{try{return localStorage.getItem('quiz-lvguide')!=='0'}catch(e){return true}})();
+var LVKEYS=[];
 function prepTop(){const sts=L.items.map(itState),c=k=>sts.filter(s=>s[0]===k).length,nm=c('miss'),nb=c('bad'),nu=c('up'),tot=L.items.length;
  const sum=!tot?'ยังไม่มีสื่อ — ลากไฟล์จากคอมมาวาง หรือกดปุ่ม ＋ ในแต่ละกลุ่ม':`<b>พร้อมใช้ ${c('ok')}/${tot}</b>${nm?` · <span class="w">ยังไม่มีไฟล์ ${nm}</span>`:''}${nb?` · <span class="b">เปิดไฟล์ไม่ได้ ${nb}</span>`:''}${nu?` · กำลังอัปโหลด ${nu}`:''}${!nm&&!nb&&!nu?' · ทุกอย่างพร้อมขึ้นจอ':''}`;
  return `<section class="card prepbar ${nb?'bad':nm?'warn':tot?'ok':''}"><div class="psum">${sum}</div><div class="row" style="align-items:center"><label class="upl">${svi('upload')} เพิ่มไฟล์จากเครื่อง (เลือกหลายไฟล์ได้)<input type="file" multiple accept="image/*,video/*,audio/*" hidden onchange="lvAddFiles(this.files);this.value=''"></label><button onclick="probeAll(1)">${svi('check')} ตรวจไฟล์ทั้งหมดอีกครั้ง</button><span class="phint">หรือลากไฟล์ภาพ/วิดีโอ/เสียงจากคอมมาวางในกลุ่มที่ต้องการ · ลาก ${svi('grip')} เพื่อเรียงลำดับ — ลำดับนี้คือลำดับการ์ดและเลขคีย์ลัดในหน้าไลฟ์</span></div></section>`}
@@ -2290,21 +2290,9 @@ document.addEventListener('keydown',e=>{if(view!=='switcher'||e.ctrlKey||e.metaK
 document.addEventListener('change',e=>{if(view==='switcher'&&!swTab&&e.target.tagName==='SELECT')e.target.blur()});
 document.addEventListener('click',e=>{if(view==='switcher'){const b=e.target.closest&&e.target.closest('button');if(b&&!swTab)b.blur();try{if(!window._wl&&navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>{window._wl=w;w.addEventListener('release',()=>window._wl=null)}).catch(()=>{})}catch(_){}}});
 // ===================== ล็อกระบบ · สำรองข้อมูลอัตโนมัติ · ไฟเตือนการเชื่อมต่อ =====================
-// ล็อก: เข้าสู่ระบบ Firebase (อีเมล/รหัสผ่าน) แล้วแนบ ?auth= ทุกครั้งที่เขียน · Rules ให้เขียนได้เฉพาะ uid ใน admins/
 // โปรเจกต์ Firebase ของระบบเกม (Auth + Realtime Database + Hosting)
-const FB={apiKey:'AIzaSyD4VxVv1-GUyxZTMdfsixOrzzBEzCpCcWY',projectId:'game-f57a0',bucket:'game-f57a0.firebasestorage.app'};
-var AU=null;try{AU=JSON.parse(localStorage.getItem('quiz-auth'))}catch(e){}
-if(AU&&AU.p!==FB.projectId)AU=null;
-var auMsg='';
-function aq(){return AU&&AU.tok&&AU.exp>Date.now()+30000?'auth='+encodeURIComponent(AU.tok):''}
-function aqs(u){const q=aq();return q?u+(u.indexOf('?')>=0?'&':'?')+q:u}
-function auSave(){try{AU?localStorage.setItem('quiz-auth',JSON.stringify(AU)):localStorage.removeItem('quiz-auth')}catch(e){}}
-async function auRefresh(){if(!AU||!AU.rt)return false;
- try{const r=await fetch('https://securetoken.googleapis.com/v1/token?key='+FB.apiKey,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(AU.rt)});const j=await r.json();
-  if(!r.ok){if(/TOKEN_EXPIRED|INVALID_REFRESH|USER_DISABLED|USER_NOT_FOUND/.test(JSON.stringify(j))){AU=null;auSave();auMsg='หมดเวลาเข้าสู่ระบบ — เข้าใหม่อีกครั้ง';render()}return false}
-  AU.tok=j.id_token;AU.rt=j.refresh_token;AU.exp=Date.now()+(+j.expires_in||3600)*1000;auSave();return true}catch(e){return false}}
-setInterval(()=>{if(AU&&AU.rt&&!(AU.exp>Date.now()+5*60000))auRefresh()},60000);
-if(AU&&AU.rt&&!(AU.exp>Date.now()+5*60000))auRefresh();
+const FB={bucket:'game-f57a0.firebasestorage.app'};
+try{localStorage.removeItem('quiz-auth')}catch(e){}
 // ---- รหัสผ่านเข้าเว็บ (หน้าแอดมิน / ออกแบบ / คุมไลฟ์) · ลิงก์จอ OBS ไม่ต้องใส่ ----
 const GATE_H='7cbe54dc4d6607d63b454709e5f78cfef92a921e903f1721d1ce1a9830b63fda';
 var gateOk=false;try{gateOk=sessionStorage.getItem('quiz-gate')===GATE_H;localStorage.removeItem('quiz-gate')}catch(e){}
@@ -2324,13 +2312,13 @@ const bkBase=()=>R.db.replace(/\/+$/,'')+'/backups/'+encodeURIComponent(R.room);
 function bkSched(){if(!R||R.viewer||typeof MON!=='undefined'&&MON)return;if(bkT)return;bkT=setTimeout(()=>{bkT=0;bkPush()},60000)}
 function bkPush(id,s,force){if(!R||R.viewer)return Promise.resolve();id=id||EV.cur;s=s||JSON.stringify(S);if(!force&&bkSent[id]===s)return Promise.resolve();
  const ev=EV.list.find(e=>e.id===id),name=(ev&&ev.name)||id,nq=(()=>{try{return JSON.parse(s).games.reduce((n,g)=>n+g.questions.length,0)}catch(e){return 0}})();
- bkState='กำลังสำรอง…';return fetch(aqs(bkBase()+'/ev/'+encodeURIComponent(id)+'.json'),{method:'PUT',body:JSON.stringify({s,name,t:{'.sv':'timestamp'}})})
- .then(r=>{if(!r.ok)throw r.status;bkSent[id]=s;bkLast=Date.now();bkState='ok';return fetch(aqs(bkBase()+'/idx/'+encodeURIComponent(id)+'.json'),{method:'PUT',body:JSON.stringify({name,nq,kb:Math.round(s.length/1024),t:{'.sv':'timestamp'}})})})
+ bkState='กำลังสำรอง…';return fetch(bkBase()+'/ev/'+encodeURIComponent(id)+'.json',{method:'PUT',body:JSON.stringify({s,name,t:{'.sv':'timestamp'}})})
+ .then(r=>{if(!r.ok)throw r.status;bkSent[id]=s;bkLast=Date.now();bkState='ok';return fetch(bkBase()+'/idx/'+encodeURIComponent(id)+'.json',{method:'PUT',body:JSON.stringify({name,nq,kb:Math.round(s.length/1024),t:{'.sv':'timestamp'}})})})
  .catch(e=>{bkState=e===401||e===403?'สำรองไม่ได้ — เช็ก Rules':'สำรองไม่ได้'+(typeof e==='number'?' ('+e+')':' (เน็ต?)')}).finally(()=>{if(view==='admin'&&atab==='conn')render()})}
 async function bkAll(){evStash();let n=0;for(const e of EV.list){let s=null;try{s=LSR('quiz-ev:'+e.id)}catch(_){}if(e.id===EV.cur)s=JSON.stringify(S);if(s){await bkPush(e.id,s,true);if(bkState==='ok')n++}}bkMsg=`สำรองแล้ว ${n}/${EV.list.length} รายการ`;bkLoad()}
-function bkLoad(){if(!R)return;bkMsg=bkMsg||'กำลังโหลด…';fetch(aqs(bkBase()+'/idx.json')).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(v=>{bkList=Object.entries(v||{}).map(([id,x])=>({id,...x})).sort((a,b)=>b.t-a.t);if(bkMsg==='กำลังโหลด…')bkMsg='';render()}).catch(e=>{bkMsg=e===401||e===403?'ดูรายการไม่ได้ — เช็ก Rules':'โหลดรายการไม่ได้';render()})}
+function bkLoad(){if(!R)return;bkMsg=bkMsg||'กำลังโหลด…';fetch(bkBase()+'/idx.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(v=>{bkList=Object.entries(v||{}).map(([id,x])=>({id,...x})).sort((a,b)=>b.t-a.t);if(bkMsg==='กำลังโหลด…')bkMsg='';render()}).catch(e=>{bkMsg=e===401||e===403?'ดูรายการไม่ได้ — เช็ก Rules':'โหลดรายการไม่ได้';render()})}
 function bkRestore(id){if(bkArm!==id){bkArm=id;render();setTimeout(()=>{if(bkArm===id){bkArm='';render()}},4000);return}bkArm='';bkMsg='กำลังกู้คืน…';render();
- fetch(aqs(bkBase()+'/ev/'+encodeURIComponent(id)+'.json')).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(v=>{if(!v||!v.s)throw 'ว่าง';const d=JSON.parse(v.s);
+ fetch(bkBase()+'/ev/'+encodeURIComponent(id)+'.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(v=>{if(!v||!v.s)throw 'ว่าง';const d=JSON.parse(v.s);
   evStash();const nid='e'+Date.now().toString(36),tm=new Date(v.t||Date.now()),nm=(v.name||'รายการ')+' (กู้คืน '+String(tm.getHours()).padStart(2,'0')+':'+String(tm.getMinutes()).padStart(2,'0')+')';
   EV.list.push({id:nid,name:nm});d.evName=nm;try{LSW('quiz-ev:'+nid,JSON.stringify(d))}catch(e){}evSaveMeta();evLoad(nid,d);bkMsg='กู้คืนเป็นรายการใหม่ “'+nm+'” แล้ว — รายการเดิมไม่ถูกแตะ';toast('✓ กู้คืนแล้ว');render()})
  .catch(e=>{bkMsg='กู้คืนไม่ได้'+(e===401||e===403?' — เช็ก Rules':'');render()})}
@@ -2530,6 +2518,9 @@ setInterval(hbDraw,1000);setInterval(hbBeat,5000);
 addEventListener('online',()=>{hbBeat();if(R&&!R.viewer)pushRemote()});addEventListener('offline',hbDraw);
 addEventListener('pagehide',()=>{if(R&&!isCtl())try{fetch(pBase()+'/'+myId+'.json',{method:'DELETE',keepalive:true})}catch(e){}});
 try{if(!MON&&!SW&&location.protocol!=='file:'&&!new URLSearchParams(location.search).get('db')&&EV.list.length<2&&!S.cur&&!(S.history||[]).length&&S.teams.map(t=>t.name).join()==='ทีม A,ทีม B,ทีม C,ทีม D'){ft2Build();lsFresh()}}catch(e){}
+function imSweep(){try{const ks=Object.keys(localStorage),use=new Set();ks.forEach(k=>{if(!k.startsWith('quiz-img:'))for(const m of localStorage.getItem(k).matchAll(/sx:(h[0-9a-z]{6,})/g))use.add(m[1])});for(const m of (sessionStorage.getItem('quiz-undo')||'').matchAll(/sx:(h[0-9a-z]{6,})/g))use.add(m[1]);
+ packStr(JSON.stringify(S),h=>use.add(h));let n=0;ks.forEach(k=>{if(k.startsWith('quiz-img:')&&!use.has(k.slice(9))){localStorage.removeItem(k);n++}});return n}catch(e){return 0}}
+if(!MON&&!SW&&!/[?&]db=/.test(location.search))setTimeout(imSweep,6000);
 // ลิงก์ตรง: #stage, #board, #program, #live (+clear)
 const P=new URLSearchParams(location.search.replace('view=live','view=switcher')),VW=['stage','board','scene','program','switcher'];
 if(MON){document.documentElement.classList.add('viewer','clear','mon');go('program')}
