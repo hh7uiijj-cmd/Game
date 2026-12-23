@@ -131,6 +131,18 @@ html.viewer .gbar{display:none!important}
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}.agcard{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;background:rgba(255,255,255,.02)}.agpv{display:flex;justify-content:center;padding:16px 8px 12px;border-radius:10px;background:linear-gradient(#6b6f73,#3b3e41);--ags:11px}.agfl{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.agfl .pmf{flex:1;min-width:6em}
 .ske.agbox{background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important}.agwrap{display:flex!important;flex-direction:column;align-items:center;gap:.25em}.agwrap .agt{--ags:.5em;filter:drop-shadow(0 .1em .2em rgba(0,0,0,.35))}.agwrap .agt .agf{color:#111;text-shadow:none}.agwrap .skfs{font-size:.6em;color:#9f1717;font-weight:800}
 .exup{background:#fff!important;color:#111!important;font-weight:700;padding:8px 14px!important;border-radius:4px;cursor:pointer}
+
+/* ===== จอผู้ชม: คนตอบ · ตรา · แกน · อันดับ · ผู้ชนะ ===== */
+.ske.tlow{background:#d40f1b!important;color:#fff!important}.sk-timer{white-space:nowrap;width:100%;text-align:center;line-height:1}
+.ske.skax{background:#111!important;color:#ffd21f!important;border:4px solid #fff;border-radius:50%;padding:6px 0 0;justify-content:center;line-height:1;box-shadow:0 4px 12px rgba(0,0,0,.45)}
+.ske.whobox,.ske.vdbox{overflow:visible;padding:0;background:none}.skwho{display:flex;align-items:center;gap:14px;height:100%}.skwho .agt{--ags:27px}.ske.whobox[data-k]{justify-content:flex-start!important}
+.wph{display:block;flex:none;background:#ddd center 20%/cover;border:5px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.45)}.skwho .wph{height:100%;aspect-ratio:3/4;transform:rotate(-2deg)}.skwho.ph .agt{--ags:24px}.whobox.col .skwho{flex-direction:column;justify-content:flex-start;gap:8px;width:100%}.whobox.col .wph{height:215px}.whobox.col .agt,.whobox.col .ph .agt{--ags:20px}
+.vd{display:inline-block;border:11px solid;border-radius:14px;padding:.1em .34em .06em;line-height:1.25;transform:rotate(-9deg);background:rgba(255,255,255,.93);font-family:'Kanit',sans-serif;font-weight:900;white-space:nowrap;animation:vdin .45s cubic-bezier(.2,1.4,.4,1) backwards}.vd.ok{color:#118a3a}.vd.no{color:#d40f1b}@keyframes vdin{from{transform:rotate(-20deg) scale(2.6);opacity:0}60%{opacity:1}}
+.ske:has(>.skrk),.ske:has(>.skwn){padding:0;white-space:normal;overflow:visible}.skrk{width:100%;height:100%;background:rgba(12,12,12,.94);border:6px solid #fff;display:flex;flex-direction:column;padding:16px 34px 20px;box-sizing:border-box;box-shadow:0 14px 40px rgba(0,0,0,.5);transform:rotate(-.6deg)}
+.skin-cv .skrk h2,.skin-cv .skwn h2{all:unset;display:block;font:800 66px/1.25 'Kanit',sans-serif;color:#ffd21f;text-align:center}.rkr{flex:1;min-height:0;display:flex;align-items:center;gap:26px;border-top:2px solid #3a3a3a;font-family:'Kanit',sans-serif;line-height:1.1}.rkr .n{width:78px;text-align:center;font:800 62px/1 'League Spartan',sans-serif;color:#bbb;padding-top:10px}.rkr .wph{height:88%;aspect-ratio:1;border-width:3px;background-position:center 12%}.rkr .m{font-size:60px;font-weight:800;width:330px;white-space:nowrap;text-align:left}.rkr .c{font:700 30px 'Chakra Petch','Kanit',sans-serif;letter-spacing:.1em;color:#aaa;flex:1;text-align:left}.rkr .s{font:800 74px/1 'League Spartan',sans-serif;padding-top:10px}.rkr.top{background:#c4131e;margin:0 -34px;padding:0 34px;border-color:#c4131e}.rkr.top .n,.rkr.top .c{color:#fff}
+.skwn{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}.skin-cv .skwn h2{color:#9f1717;font-size:104px}.skwn .agt{--ags:66px}.skwn .agt .agf{color:#111;text-shadow:none}.skwn .s{font:800 76px/1.2 'Kanit',sans-serif;color:#111}.skwn.ph{display:grid;grid-template:auto auto auto/360px auto;column-gap:46px;justify-content:center;align-content:center;justify-items:center;align-items:center}.skwn.ph h2{grid-column:1/-1}.skwn.ph .wph{grid-row:2/4;width:360px;aspect-ratio:3/4;transform:rotate(-2.5deg);border-width:12px}.skwn.ph .agt{--ags:52px}
+.agpv{gap:14px}.agpv .wph{width:84px;aspect-ratio:3/4}.btnlike{display:inline-block;cursor:pointer;border:1px solid var(--line,#555);border-radius:6px;padding:7px 12px;font-weight:600}
+.sfr{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.sfr span{font-size:14px;margin-right:4px}html.gc #v-control .sfr button{padding:5px 9px!important;font-size:13px!important}
 /* ===== คุมเกม ===== */
 html.gc,html.gc body{height:100%;overflow:hidden;background:#0b0b0c!important}html.gc body{padding:0!important;margin:0}html.gc nav,html.gc #hb,html.gc #gbar{display:none!important}
 html.gc #v-control{box-sizing:border-box;width:100%;max-width:none;margin:0;--gr:#2fbf5f;--rd:#e1121e;--am:#f0b429;height:100vh;height:100dvh;display:grid;grid-template:40px auto minmax(0,1fr) clamp(96px,17vh,168px)/minmax(0,31fr) minmax(0,43fr) minmax(250px,26fr);gap:0 12px;padding:0 12px 10px;color:#eee;font:14px/1.4 'Kanit','Sarabun',sans-serif}
@@ -838,7 +850,7 @@ var cmN=0;
 function undoClr(){undoStack.length=0;undoKeep()}
 function undoKeep(){if(GC)try{sessionStorage.setItem('quiz-undo',JSON.stringify({ev:EV.cur,u:undoStack.slice(-8)}))}catch(e){}}
 if(GC)setTimeout(()=>{try{const k=JSON.parse(sessionStorage.getItem('quiz-undo')||'null');if(!undoStack.length&&k&&k.ev===EV.cur)undoStack.push(...k.u);render()}catch(e){}},0);
-function commit(fn,msg){if(cmN){fn();return}undoStack.push(packStr(JSON.stringify({...S,theme:undefined,_ut:NOW(),_um:msg||''})));if(undoStack.length>30)undoStack.shift();undoKeep();cmN=1;try{fn()}finally{cmN=0}if(msg){log(msg);if(view==='admin'&&atab!=='play')toast('✓ '+msg)}save()}
+function commit(fn,msg){if(cmN){fn();return}undoStack.push(packStr(JSON.stringify({...S,theme:undefined,_ut:NOW(),_um:msg||''})));if(undoStack.length>30)undoStack.shift();undoKeep();cmN=1;try{fn()}finally{cmN=0}if(S.cur&&S.cur.phase==='result'&&!S.cur.rt)S.cur.rt=NOW();if(msg){log(msg);if(view==='admin'&&atab!=='play')toast('✓ '+msg)}save()}
 function log(m){S.logs.unshift({t:new Date().toLocaleTimeString('th-TH'),m});if(S.logs.length>200)S.logs.length=200}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -937,8 +949,8 @@ function saveDraft(){const g=G(selGame),d=JSON.parse(JSON.stringify(draft));if(d
 function editQ(qid){const q=G(selGame).questions.find(x=>x.id===qid);if(!q)return;draft={...newDraft(qType(q)),...JSON.parse(JSON.stringify(q))};editing=qid;qOpen=true;formErr='';render();setTimeout(()=>{const e=$('qform');e&&e.scrollIntoView({behavior:'smooth',block:'start'})},60)}
 function cancelEdit(){qOpen=false;editing=null;draft=newDraft(draft.type);formErr='';render()}
 function delQ(qid){const g=G(selGame);commit(()=>g.questions=g.questions.filter(q=>q.id!==qid),'ลบคำถาม')}
-function clearScores(){commit(()=>{S.teams.forEach(t=>t.score=0);S.fin=null},'ล้างคะแนนทุกคน')}
-function wipeAll(){commit(()=>{S.teams.forEach(t=>t.score=0);S.history=[];S.games.forEach(g=>{g.status='free';g.questions.forEach(q=>{q.done=false;delete q.by;delete q.winner})});S.cur=null;S.fin=null;confirmAll=false},'ล้างคะแนนและสถานะทั้งหมด')}
+function clearScores(){commit(()=>{S.teams.forEach(t=>t.score=0);S.fin=null;S.win=null},'ล้างคะแนนทุกคน')}
+function wipeAll(){commit(()=>{S.teams.forEach(t=>t.score=0);S.history=[];S.games.forEach(g=>{g.status='free';g.questions.forEach(q=>{q.done=false;delete q.by;delete q.winner})});S.cur=null;S.fin=null;S.win=null;confirmAll=false},'ล้างคะแนนและสถานะทั้งหมด')}
 const stTxt={free:'ว่าง',play:'กำลังเล่น',lock:'ล็อก'};
 // ---------- หลายรายการแข่งขัน (แต่ละรายการมีทีม เกม คะแนน และการออกแบบของตัวเอง) ----------
 const EKEY='quiz-events';let EV={list:[],cur:''},evConfirm=null,evRename=false;
@@ -1197,6 +1209,8 @@ function ftRosterApply(){if(S.cur){toast('จบคำถามที่กำ�
 function ftRosterAuto(){const yr=ftYear(evCur().name);if(!yr||S.cur)return;if(S.teams.length&&S.teams.every(t=>/^ผู้แข่งขัน \d+$/.test(t.name))&&ftTeams(S,yr))tileSave()}
 function agentTag(t,i,cls){if(!t)return '';const yr=ftYear(evCur().name),c=yr===1?'r':yr===2?'k':(i%2?'r':'k');return `<span class="agt ${c} ${cls||''}">${t.code?`<span class="agc"><i>AGENT ${esc(t.code)}</i></span>`:''}<span class="agn"><i>${esc(t.name)}</i></span>${t.full?`<span class="agf">${esc(t.full)}</span>`:''}</span>`}
 setTimeout(()=>{try{if(!MON&&!SW&&!(R&&R.viewer)){const b=S.teams.map(t=>t.name).join();ftRosterAuto();if(S.teams.map(t=>t.name).join()!==b)render()}}catch(e){}},0);
+// รูปผู้เข้าแข่งขัน: ครอปเป็นแนวตั้ง 3:4 เน้นช่วงบน (ใบหน้า) — ไม่แต่งภาพ
+function teamPhoto(id,f){const t=T(id);if(!t)return;if(!f)return commit(()=>{delete t.photo},'ลบรูป '+t.name);const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const W=540,H=720,sc=Math.max(W/im.width,H/im.height),cv=document.createElement('canvas');cv.width=W;cv.height=H;const w=im.width*sc,h=im.height*sc,x=cv.getContext('2d');x.drawImage(im,(W-w)/2,Math.min(0,(H-h)*.2),w,h);URL.revokeObjectURL(u);const png=/png|webp/.test(f.type)&&(()=>{try{return x.getImageData(2,2,1,1).data[3]<250}catch(e){return false}})();const d=png?cv.toDataURL('image/webp',.88):cv.toDataURL('image/jpeg',.86);commit(()=>{T(id).photo=d},'ใส่รูป '+t.name)};im.onerror=()=>toast('เปิดรูปนี้ไม่ได้ — ลองไฟล์ JPG หรือ PNG');im.src=u}
 function teamSet(id,k,v){const t=T(id);if(!t)return;v=String(v).trim();if(k==='name'&&!v)return render();commit(()=>t[k]=v,'แก้ข้อมูลผู้เข้าแข่งขัน')}
 // ===== ระบบเกมตามสไลด์ Canva FT20 (ปีที่ 1 / ปีที่ 2) =====
 function ft2Data(yr){const d=seed();d.teams=[1,2,3,4,5,6].map(i=>({id:'t'+i,name:'ผู้แข่งขัน '+i,score:0}));if(yr)ftTeams(d,yr);
@@ -1242,7 +1256,7 @@ function prepBody(){if(!prepOn)return prepGate();const g=G(selGame)||S.games[0];
  const hero=nq===0&&pstep!=='imp'?`<section class="card hero"><div class="hi">⚡</div><div style="flex:1"><h3>เริ่มเร็ว</h3><div style="color:var(--mute)">ยังไม่มีคำถามเลย — สร้างชุดงาน FT20 ทั้งชุดในคลิกเดียว หรือเริ่มเพิ่มเองทีละข้อ</div></div><button class="pri big" onclick="ftCreate()">⚡ สร้างชุด FT20</button><button class="pri big" onclick="wfCreate()">🧩 สร้างตามแบบร่าง 3 เกม</button><button onclick="setPstep('imp')">วางจากชีต</button></section>`:'';
  let main='';
  if(pstep==='team'){const out=(S.out||[]).length?`<div style="font-size:13px;color:var(--mute)">ตกรอบแล้ว: ${S.out.map(o=>esc(o.name)+' ('+o.score+')').join(', ')}</div>`:'';
-  main=`<section class="card"><div class="row"><h3 style="margin-right:auto">👥 ผู้เข้าแข่งขัน</h3>${ftYear(evCur().name)?`<button onclick="ftRosterApply()">ใส่รายชื่อ FT20 (ปี 1 และ ปี 2)</button>`:''}<button onclick="qualifyTop2()">🏁 คัดเหลือ 2 คนคะแนนสูงสุด</button></div><div class="agrid">${S.teams.map((t,i)=>`<div class="agcard"><div class="agpv">${agentTag(t,i)}</div><div class="agfl"><label class="pmf"><span>ชื่อเล่น (ตัวใหญ่)</span><input value="${esc(t.name)}" onchange="teamSet('${t.id}','name',this.value)"></label><label class="pmf" style="max-width:7em"><span>รหัส AGENT</span><input value="${esc(t.code||'')}" placeholder="048" onchange="teamSet('${t.id}','code',this.value)"></label><label class="pmf" style="flex:2"><span>ชื่อจริง</span><input value="${esc(t.full||'')}" placeholder="นางสาว..." onchange="teamSet('${t.id}','full',this.value)"></label></div><div class="row" style="align-items:center"><button class="av sm" style="background:${tmcol(t,i)}" onclick="teamColor('${t.id}')" title="เปลี่ยนสี" aria-label="เปลี่ยนสี">${esc([...t.name][0]||'?')}</button><small class="mute" style="flex:1">${t.score} คะแนน</small><button class="xb ${delArm==='t:'+t.id?'arm':''}" onclick="arm('t:${t.id}',()=>delTeam('${t.id}'))" aria-label="ลบ">${delArm==='t:'+t.id?'ลบ?':'ลบ'}</button></div></div>`).join('')}</div>
+  main=`<section class="card"><div class="row"><h3 style="margin-right:auto">👥 ผู้เข้าแข่งขัน</h3>${ftYear(evCur().name)?`<button onclick="ftRosterApply()">ใส่รายชื่อ FT20 (ปี 1 และ ปี 2)</button>`:''}<button onclick="qualifyTop2()">🏁 คัดเหลือ 2 คนคะแนนสูงสุด</button></div><div class="agrid">${S.teams.map((t,i)=>`<div class="agcard"><div class="agpv">${t.photo?skPhoto(t):""}${agentTag(t,i)}</div><div class="row"><label class="btnlike">${t.photo?"เปลี่ยนรูป":"ใส่รูป"}<input type="file" accept="image/*" hidden onchange="teamPhoto('${t.id}',this.files[0])"></label>${t.photo?`<button onclick="teamPhoto('${t.id}')">ลบรูป</button>`:""}</div><div class="agfl"><label class="pmf"><span>ชื่อเล่น (ตัวใหญ่)</span><input value="${esc(t.name)}" onchange="teamSet('${t.id}','name',this.value)"></label><label class="pmf" style="max-width:7em"><span>รหัส AGENT</span><input value="${esc(t.code||'')}" placeholder="048" onchange="teamSet('${t.id}','code',this.value)"></label><label class="pmf" style="flex:2"><span>ชื่อจริง</span><input value="${esc(t.full||'')}" placeholder="นางสาว..." onchange="teamSet('${t.id}','full',this.value)"></label></div><div class="row" style="align-items:center"><button class="av sm" style="background:${tmcol(t,i)}" onclick="teamColor('${t.id}')" title="เปลี่ยนสี" aria-label="เปลี่ยนสี">${esc([...t.name][0]||'?')}</button><small class="mute" style="flex:1">${t.score} คะแนน</small><button class="xb ${delArm==='t:'+t.id?'arm':''}" onclick="arm('t:${t.id}',()=>delTeam('${t.id}'))" aria-label="ลบ">${delArm==='t:'+t.id?'ลบ?':'ลบ'}</button></div></div>`).join('')}</div>
   <div class="agrid" style="margin-top:10px"><div class="tcard add"><input id="newTeam" placeholder="＋ ชื่อทีมใหม่" onkeydown="if(event.key==='Enter')addTeam()"><button class="pri" onclick="addTeam()">เพิ่ม</button></div></div>${out}<div style="font-size:12px;color:var(--mute)">ป้ายชื่อแสดงตามนี้บนจอไฟนอล · ชื่อเล่นใช้ทุกที่ในระบบ</div></section>`}
  else if(pstep==='game'){main=pgGames()}
  else if(pstep==='gameold'){
@@ -1645,9 +1659,9 @@ document.addEventListener('pointermove',e=>{if(!drag)return;
 document.addEventListener('pointerup',()=>{if(!drag)return;const d=drag;drag=null;const r=v=>Math.round(v*2)/2;
  if(d.mode==='move'&&d.nx!=null){setTheme(d.k+'X',r(d.nx));setTheme(d.k+'Y',r(d.ny));renderDesign()}
  else if(d.mode==='size'&&d.nw!=null){setTheme(d.k+'W',r(d.nw));renderDesign()}});
-function render(){if(SKD)return;if(typeof gateDraw==='function')gateDraw();if(typeof gateNeed==='function'&&gateNeed())return;applyTheme();if(view==='admin'){const a=document.activeElement?.id;renderAdmin();if(a&&$(a))$(a).focus()}if(view==='stage')renderStage();if(view==='board')renderBoard();if(view==='scene')renderScene();if(view==='design')renderDesign();if(view==='program')renderProgram();if(view==='switcher')renderSwitcher();if(view==='control')renderControl();tick();try{iconize(document.body)}catch(e){}if(view==='admin'&&(atab==='skin'||atab==='play')&&skOn()){fitScene();skFit()}}
+function render(){if(SKD)return;if(typeof gateDraw==='function')gateDraw();if(typeof gateNeed==='function'&&gateNeed())return;applyTheme();if(view==='admin'){const a=document.activeElement?.id;renderAdmin();if(a&&$(a))$(a).focus()}if(view==='stage')renderStage();if(view==='board')renderBoard();if(view==='scene')renderScene();if(view==='design')renderDesign();if(view==='program')renderProgram();if(view==='switcher')renderSwitcher();if(view==='control')renderControl();if(view==='program'||view==='stage'||view==='scene')sfCheck();tick();try{iconize(document.body)}catch(e){}if(view==='admin'&&(atab==='skin'||atab==='play')&&skOn()){fitScene();skFit()}}
 function tick(){const c=S.cur;if(!c||(!c.timerEnd&&c.paused==null))return;const s=c.timerEnd?Math.max(0,Math.ceil((c.timerEnd-NOW())/1000)):Math.ceil(c.paused/1000);
- document.querySelectorAll(view==='admin'?'#admTimer,#stTimer,.sk-timer':'#stTimer,.sk-timer').forEach(el=>{el.textContent=c.timerEnd?(s>0?tmFmt(s):'หมดเวลา'):tmFmt(s);el.style.color=s<=5?'var(--bad)':''})}
+ document.querySelectorAll(view==='admin'?'#admTimer,#stTimer,.sk-timer':'#stTimer,.sk-timer').forEach(el=>{const bx=el.closest('.ske'),tx=c.timerEnd?(s>0?tmFmt(s):'หมดเวลา'):tmFmt(s);if(el.textContent!==tx){const L0=el.textContent.length;el.textContent=tx;if(bx&&tx.length!==L0)skFit()}if(bx){bx.classList.toggle('tlow',s<=10);el.style.color=''}else el.style.color=s<=5?'var(--bad)':''})}
 setInterval(tick,250);
 window.addEventListener('storage',e=>{if(e.key===KEY&&!bc&&!SW){try{S=JSON.parse(unpackStr(e.newValue));render()}catch(_){}}});
 function gMode(on){document.documentElement.classList.toggle('gamefull',on&&view==='stage')}
@@ -1705,25 +1719,29 @@ const SKF={g1:'เกม 1 · เปิดรหัสลับ',g2:'เกม 2
 const SKS={'g1.title':['ชื่อเกม','p01'],'g1.rules':['กติกา','p02'],'g1.board':['กระดานแฟ้ม','p03'],'g1.q.mc':['คำถามมีตัวเลือก','p04'],'g1.q.open':['คำถามตอบสั้น','p05'],'g1.ans':['เฉลย','p06'],
  'g2.title':['ชื่อเกม','p07'],'g2.rules':['กติกา','p08'],'g2.board':['จอคำใบ้ก่อนเริ่ม','p09'],'g2.q':['เปิดคำใบ้','p10'],'g2.ans':['เฉลย (รูปในทีวี)','p11'],
  'g3.title':['ชื่อเกม','p12'],'g3.rules':['กติกา','p13'],'g3.board':['กระดานภาพ 1–6','p14'],'g3.q':['ภาพปริศนา','p15'],'g3.ans':['เฉลย','p16'],
- 'fin.title':['ชื่อรอบ','p17'],'fin.q':['คำถามไฟนอล','p18'],'fin.ans':['เฉลยไฟนอล','p18']};
+ 'fin.title':['ชื่อรอบ','p17'],'fin.q':['คำถามไฟนอล','p18'],'fin.ans':['เฉลยไฟนอล','p18'],'fin.win':['ประกาศผู้ชนะ','p18'],'g1.rank':['อันดับคะแนน','p18'],'g2.rank':['อันดับคะแนน','p18'],'g3.rank':['อันดับคะแนน','p18'],'fin.rank':['อันดับคะแนน','p18']};
 const ske=(x,y,w,h,o)=>Object.assign({x,y,w,h,fs:56,c:'#111111',al:'center',ff:'th',fw:700,bg:'',r:0},o||{});
 const SKBOX={bg:'rgba(10,10,10,.78)',c:'#ffffff',r:18};
 const SKE={
- 'g1.board':Object.fromEntries([[292,277],[641,279],[991,280],[1340,282],[292,553],[647,553],[1002,553],[1357,553],[281,829],[637,829],[1002,822],[1367,814]].map(([x,y],i)=>['t'+i,ske(x,y,276,218,{fs:120,ff:'num',fw:800,pt:46})])),
- 'g1.q.mc':{meta:ske(176,52,620,104,{fs:44,c:'#ffffff',al:'left'}),timer:ske(1272,96,172,66,{fs:44,c:'#9f1717',ff:'num',fw:800}),q:ske(209,213,1511,401,{fs:64}),
+ 'g1.board':Object.fromEntries([[292,277],[641,279],[991,280],[1340,282],[292,553],[647,553],[1002,553],[1357,553],[281,829],[637,829],[1002,822],[1367,814]].map(([x,y],i)=>['t'+i,ske(x,y,276,218,{fs:120,ff:'num',fw:800,pt:46})]).concat([0,1,2,3].map(i=>['x'+i,ske(396+i*350,230,68,68,{fs:46,ff:'num',fw:800})]),[0,1,2].map(i=>['y'+i,ske(222,352+i*277,68,68,{fs:46,ff:'num',fw:800})]))),
+ 'g1.q.mc':{meta:ske(176,52,300,104,{fs:44,c:'#ffffff',al:'left'}),timer:ske(1000,22,300,156,Object.assign({fs:128,ff:'num',fw:800,pt:14},SKBOX,{bg:'rgba(10,10,10,.92)'})),who:ske(470,14,510,186),q:ske(209,213,1511,401,{fs:64}),
   c0:ske(205,692,706,156,{fs:62}),c1:ske(1018,690,706,156,{fs:62}),c2:ske(205,894,706,156,{fs:62}),c3:ske(1018,894,706,156,{fs:62})},
- 'g1.q.open':{meta:ske(176,52,620,104,{fs:44,c:'#ffffff',al:'left'}),timer:ske(1272,96,172,66,{fs:44,c:'#9f1717',ff:'num',fw:800}),q:ske(209,213,1511,544,{fs:68}),st:ske(209,820,1511,188,{fs:58,c:'#9f1717'})},
- 'g1.ans':{meta:ske(176,52,620,104,{fs:44,c:'#ffffff',al:'left'}),ans:ske(400,310,1200,460,{fs:80}),st:ske(400,790,1200,180,{fs:58,c:'#9f1717'})},
+ 'g1.q.open':{meta:ske(176,52,300,104,{fs:44,c:'#ffffff',al:'left'}),timer:ske(1000,22,300,156,Object.assign({fs:128,ff:'num',fw:800,pt:14},SKBOX,{bg:'rgba(10,10,10,.92)'})),who:ske(470,14,510,186),q:ske(209,213,1511,544,{fs:68}),st:ske(209,820,1511,188,{fs:58,c:'#9f1717'})},
+ 'g1.ans':{who:ske(470,14,510,186),vd:ske(195,215,520,210,{fs:104,fw:900}),meta:ske(176,52,300,104,{fs:44,c:'#ffffff',al:'left'}),ans:ske(400,310,1200,460,{fs:80}),st:ske(400,790,1200,180,{fs:58,c:'#9f1717'})},
  'g2.q':{c0:ske(287,480,1321,113,{fs:54}),c1:ske(287,625,1321,116,{fs:54}),c2:ske(287,771,1321,112,{fs:54}),c3:ske(287,912,1321,113,{fs:54}),
-  pts:ske(36,36,470,104,Object.assign({fs:40},SKBOX)),timer:ske(1620,36,264,104,Object.assign({fs:56,ff:'num',fw:800},SKBOX)),st:ske(36,156,470,104,Object.assign({fs:40},SKBOX,{bg:'rgba(159,23,23,.94)'}))},
- 'g2.ans':{img:ske(560,92,590,500,{r:28}),ans:ske(140,800,1630,220,{fs:78}),st:ske(36,36,560,104,Object.assign({fs:40},SKBOX,{bg:'rgba(159,23,23,.94)'}))},
+  pts:ske(36,36,470,104,Object.assign({fs:40},SKBOX)),who:ske(36,150,470,190),timer:ske(1590,30,300,140,Object.assign({fs:112,ff:'num',fw:800,pt:12},SKBOX)),st:ske(36,156,470,104,Object.assign({fs:40},SKBOX,{bg:'rgba(159,23,23,.94)'}))},
+ 'g2.ans':{vd:ske(1180,330,460,190,{fs:92,fw:900}),img:ske(560,92,590,500,{r:28}),ans:ske(140,800,1630,220,{fs:78}),st:ske(36,36,560,104,Object.assign({fs:40},SKBOX,{bg:'rgba(159,23,23,.94)'}))},
  'g3.board':Object.fromEntries([[259,170],[780,166],[1300,162],[260,642],[780,642],[1299,642]].map(([x,y],i)=>['t'+i,ske(x+14,y+17,284,274,{fs:110,ff:'num',fw:800})])),
- 'g3.q':{img:ske(287,251,1372,720),parts:ske(287,978,1372,76,{fs:36}),st:ske(287,876,1372,95,Object.assign({fs:42},SKBOX,{r:0})),timer:ske(1680,226,216,100,Object.assign({fs:56,ff:'num',fw:800},SKBOX))},
- 'g3.ans':{img:ske(552,37,869,456),ans:ske(80,700,1760,340,{fs:48,al:'left'}),st:ske(1460,500,440,100,Object.assign({fs:36},SKBOX,{bg:'rgba(159,23,23,.94)'}))},
- 'fin.q':{q:ske(300,200,1260,560,{fs:62}),f0:ske(330,800,560,170,{fs:44,c:'#ffffff',bg:'#9f1717',r:14}),f1:ske(1000,800,560,170,{fs:44,c:'#ffffff',bg:'#9f1717',r:14}),timer:ske(1620,60,264,104,Object.assign({fs:56,ff:'num',fw:800},SKBOX))},
- 'fin.ans':{ans:ske(300,230,1260,470,{fs:70}),st:ske(300,760,1260,200,{fs:56,c:'#9f1717'})}};
-const SKN={meta:'ป้ายข้อ/คะแนน',timer:'เวลา',q:'คำถาม',c0:'ตัวเลือก 1',c1:'ตัวเลือก 2',c2:'ตัวเลือก 3',c3:'ตัวเลือก 4',st:'สถานะ / ผู้ได้คะแนน',ans:'เฉลย',img:'รูป',parts:'ส่วนที่ตอบ',pts:'คะแนน/คำใบ้',f0:'ผู้เข้ารอบ 1',f1:'ผู้เข้ารอบ 2'};
-const skN=(scr,k)=>/^t\d+$/.test(k)?'ช่อง '+(+k.slice(1)+1):scr==='g2.q'&&/^c\d$/.test(k)?'คำใบ้ '+(+k.slice(1)+1):SKN[k]||k;
+ 'g3.q':{img:ske(287,251,1372,720),parts:ske(287,978,1372,76,{fs:36}),st:ske(287,876,1372,95,Object.assign({fs:42},SKBOX,{r:0})),timer:ske(1692,206,216,116,Object.assign({fs:88,ff:'num',fw:800,pt:10},SKBOX)),who:ske(8,206,240,330)},
+ 'g3.ans':{vd:ske(1450,300,440,180,{fs:86,fw:900}),img:ske(552,37,869,456),ans:ske(80,700,1760,340,{fs:48,al:'left'}),st:ske(1460,500,440,100,Object.assign({fs:36},SKBOX,{bg:'rgba(159,23,23,.94)'}))},
+ 'fin.q':{q:ske(300,200,1260,560,{fs:62}),f0:ske(330,800,560,170,{fs:44,c:'#ffffff',bg:'#9f1717',r:14}),f1:ske(1000,800,560,170,{fs:44,c:'#ffffff',bg:'#9f1717',r:14}),timer:ske(1590,30,300,140,Object.assign({fs:112,ff:'num',fw:800,pt:12},SKBOX))},
+ 'fin.ans':{ans:ske(300,230,1260,470,{fs:70}),st:ske(300,760,1260,200,{fs:56,c:'#9f1717'})},
+ RANK:{rk:ske(270,190,1380,850,{fs:60,c:'#ffffff'})},'fin.win':{wn:ske(330,165,1260,690,{fs:64,c:'#111111'})}};
+['g1','g2','g3','fin'].forEach(f=>SKE[f+'.rank']=SKE.RANK);delete SKE.RANK;
+const SKN={meta:'ป้ายข้อ/คะแนน',timer:'เวลา',q:'คำถาม',c0:'ตัวเลือก 1',c1:'ตัวเลือก 2',c2:'ตัวเลือก 3',c3:'ตัวเลือก 4',st:'สถานะ / ผู้ได้คะแนน',ans:'เฉลย',img:'รูป',parts:'ส่วนที่ตอบ',pts:'คะแนน/คำใบ้',who:'คนที่กำลังตอบ',vd:'ตราถูกต้อง/ผิด',rk:'ตารางอันดับ',wn:'ผู้ชนะ',f0:'ผู้เข้ารอบ 1',f1:'ผู้เข้ารอบ 2'};
+const skN=(scr,k)=>/^[xy]\d$/.test(k)?'ป้ายแกน '+skAx(k):/^t\d+$/.test(k)?'ช่อง '+(+k.slice(1)+1):scr==='g2.q'&&/^c\d$/.test(k)?'คำใบ้ '+(+k.slice(1)+1):SKN[k]||k;
+const skAx=k=>k[0]==='x'?'ABCD'[+k[1]]:String(+k[1]+1);
+const skXY=i=>'ABCD'[i%4]+(Math.floor(i/4)+1); // พิกัดแฟ้ม: A–D แนวนอน · 1–3 แนวตั้ง
 function skS(){return S.skin||(S.skin={on:true,map:{},bg:{},L:{},fth:'Sarabun',fnum:'League Spartan'})}
 const skOn=()=>!(S.skin&&S.skin.on===false);
 function skFam(g){if(!g)return '';const m=(S.skin&&S.skin.map||{})[g.id];if(m!=null)return m==='none'?'':m;
@@ -1747,10 +1765,16 @@ function skScreen(){const c=S.cur;
  if(S.show&&G(S.show)){const f=skFam(G(S.show));if(f)return SKS[f+'.board']?f+'.board':f+'.title'}
  const g0=S.games.find(g=>skFam(g));return g0?skFam(g0)+'.title':null}
 function skAdmClick(e){if(S.cur)return;const el=e.target.closest('.sktile');if(!el)return;const g=G(e.currentTarget.dataset.g);const i=+String(el.dataset.k).slice(1);const q=g&&g.questions[i];if(q&&!q.done&&g.status!=='lock')startQ(g.id,q.id)}
-function skPage(gid,k){commit(()=>{S.show=gid;S.page=k==='board'?null:{gid,k}},'ขึ้นหน้า'+({title:'ชื่อเกม',rules:'กติกา',board:'กระดาน'}[k]||k))}
-const tmFmt=s=>s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):s+' วิ';
+function skPage(gid,k){commit(()=>{S.show=gid;S.page=k==='board'?null:{gid,k}},'ขึ้นหน้า'+({title:'ชื่อเกม',rules:'กติกา',board:'กระดาน',rank:'อันดับคะแนน',win:'ประกาศผู้ชนะ'}[k]||k))}
+const tmFmt=s=>s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
 const skTm=c=>{if(!c||(!c.timerEnd&&c.paused==null))return '';const s=c.timerEnd?Math.max(0,Math.ceil((c.timerEnd-NOW())/1000)):Math.ceil(c.paused/1000);return c.timerEnd?(s>0?tmFmt(s):'หมดเวลา'):tmFmt(s)};
 const skPts=(q,c)=>qType(q)==='clue'?Math.max(0,q.pts-(q.clueStep||0)*(Math.max(1,(c&&c.clues)||0)-1)):q.pts;
+const skPhoto=t=>t&&t.photo?`<i class="wph" style="background-image:url('${esc(t.photo)}')"></i>`:'';
+const skWho=t=>t?`<span class="skwho${t.photo?' ph':''}">${skPhoto(t)}${agentTag(Object.assign({},t,{full:''}),S.teams.indexOf(t))}</span>`:'';
+const skRt=c=>{const d=c&&c.rt?Math.max(0,NOW()-c.rt):9999;return d<900?`animation-delay:-${d}ms`:'animation:none'};
+const skVd=c=>{const r=c&&c.result;if(!r)return '';const ok=r.type==='parts'?(r.awards||[]).length>0:r.type!=='none';return `<b class="vd ${ok?'ok':'no'}" style="${skRt(c)}">${ok?'ถูกต้อง':'ผิด'}</b>`};
+function skRank(){const a=[...S.teams].sort((x,y)=>y.score-x.score),n=a.length||1;return `<div class="skrk"><h2>อันดับคะแนน</h2>${a.slice(0,8).map(t=>{const r=a.findIndex(x=>x.score===t.score)+1;return `<div class="rkr ${r===1&&t.score>0?'top':''}"><b class="n">${r}</b>${skPhoto(t)}<span class="m">${esc(t.name)}</span><span class="c">${t.code?'AGENT '+esc(t.code):''}</span><b class="s">${t.score}</b></div>`}).join('')}</div>`}
+function skWinner(){const t=T(S.win);if(!t)return '';return `<div class="skwn${t.photo?' ph':''}"><h2>ผู้ชนะ${evCur().name?' '+esc(evCur().name):''}</h2>${skPhoto(t)}${agentTag(t,S.teams.indexOf(t))}<b class="s">${t.score} คะแนน</b></div>`}
 const skTn=id=>esc((T(id)||{}).name||'');
 function skStatus(g,q,c){if(!c)return '';const qq=(c.buzz||[]).length?' · คิว: '+c.buzz.map(skTn).join(' → '):'';
  if(c.phase==='answering')return skTn(c.answerer)+' ตอบ';
@@ -1767,17 +1791,21 @@ function skBody(scr,g,q,c){const o=[],t=(k,h,cl)=>o.push([k,h,cl||'']);const qs=
  if(scr==='g1.board'||scr==='g3.board'){qs.slice(0,scr==='g1.board'?12:6).forEach((x,i)=>{const dn=x.done?' done':'',st=x.done?'<i class="stamp">CLOSED</i>':'';
    if(scr==='g1.board')t('t'+i,`<span class="skt">${esc(x.pts)}</span>${st}`,'sktile'+dn);
    else{const im=x.tileImg||x.img;t('t'+i,`<div class="skimg${im?'':' none'}" ${im?`style="background-image:url('${esc(im)}')"`:''}></div><b class="skcirc">${i+1}</b>${st}`,'sktile'+dn)}});
-  if(qs.length)for(let i=qs.length;i<(scr==='g1.board'?12:6);i++)t('t'+i,'','sktile empty');return o}
+  if(qs.length)for(let i=qs.length;i<(scr==='g1.board'?12:6);i++)t('t'+i,'','sktile empty');if(scr==='g1.board'&&qs.length>1)['x0','x1','x2','x3','y0','y1','y2'].forEach(k=>t(k,skAx(k),'skax'));return o}
+ if(/\.rank$/.test(scr)){t('rk',skRank());return o}
+ if(scr==='fin.win'){t('wn',skWinner());return o}
  if(!q)return o;const tm=g&&timeFor(q)>0||(c&&(c.timerEnd||c.paused!=null));
  const timer=()=>{if(tm)t('timer',`<span class="sk-timer">${esc(skTm(c))}</span>`,'')};
  if(scr==='g1.q.mc'||scr==='g1.q.open'||scr==='g1.ans')t('meta',`${q.tileLabel?esc(q.tileLabel)+' · ':''}${esc(skPts(q,c))} คะแนน`);
+ const who=c&&(c.phase==='answering'?T(c.answerer):c.phase==='steal'?T((c.buzz||[])[0]):c.phase==='shown'?T(c.who):c.result&&c.result.tid?T(c.result.tid):T(c.answerer));if(who&&/^g[123]\.q|^g1\.ans/.test(scr))t('who',skWho(who),'whobox'+(scr==='g3.q'?' col':''));
+ if(/\.ans$/.test(scr))t('vd',skVd(c),'vdbox');
  if(scr==='g1.q.mc'){timer();t('q',esc(q.text));(q.choices||[]).slice(0,4).forEach((ch,i)=>t('c'+i,`<span class="skt"><b class="skl">${LET[i]}.</b>${esc(ch)}</span>`,(c&&(c.wrong||[]).includes(i))?'wrong':c&&c.sel===i&&c.phase==='answering'?'pick':''))}
- if(scr==='g1.q.open'){timer();t('q',esc(q.text));t('st',skStatus(g,q,c)||esc(q.sub==null?'ตอบคำถามสั้น ๆ':q.sub))}
+ if(scr==='g1.q.open'){timer();t('q',esc(q.text));t('st',(c&&c.phase==='steal'?skStatus(g,q,c):'')||esc(q.sub==null?'ตอบคำถามสั้น ๆ':q.sub))}
  if(scr==='g1.ans'||scr==='g2.ans'||scr==='fin.ans'){t('ans',skAns(q));t('st',skWin(c))}
  if(scr==='g2.q'){const n=(c&&c.clues)||0;(q.clues||[]).slice(0,4).forEach((cl,i)=>t('c'+i,i<n?`<span class="skt">${esc(cl)}</span>`:`<span class="skt sknum">${i+1}</span>`,i<n?'open':'shut'));
-  t('pts',n?`เปิด ${n} คำใบ้ · ${skPts(q,c)} คะแนน`:`พร้อมเปิดคำใบ้ · ${q.pts} คะแนน`);timer();t('st',skStatus(g,q,c))}
+  t('pts',n?`เปิด ${n} คำใบ้ · ${skPts(q,c)} คะแนน`:`พร้อมเปิดคำใบ้ · ${q.pts} คะแนน`);timer();if(!who||c.phase==='steal')t('st',c&&c.phase==='steal'&&who?'':skStatus(g,q,c))}
  if(scr==='g2.ans'||scr==='g3.q'||scr==='g3.ans')t('img',q.img?`<div class="skimg" style="background-image:url('${esc(q.img)}')${scr==='g2.ans'?';background-position:center top':''}"></div>`:`<div class="skimg none">ยังไม่มีรูป — ใส่ที่ “ภาพประกอบคำถาม”</div>`);
- if(scr==='g3.q'){const pp=(c&&c.pp)||[],dn=c&&(c.pj||c.phase==='result');t('parts',`<div class="skparts">${(q.parts||[]).map((x,i)=>`<span class="${pp[i]?'ok':dn?'no':''}">${pp[i]?'✔ ':''}${esc(String(x).replace(/\s*\(\d+\)\s*$/,''))}</span>`).join('')}</div>`);t('st',skStatus(g,q,c));timer()}
+ if(scr==='g3.q'){const pp=(c&&c.pp)||[],dn=c&&(c.pj||c.phase==='result');t('parts',`<div class="skparts">${(q.parts||[]).map((x,i)=>`<span class="${pp[i]?'ok':dn?'no':''}">${pp[i]?'✔ ':''}${esc(String(x).replace(/\s*\(\d+\)\s*$/,''))}</span>`).join('')}</div>`);t('st',c&&(c.phase==='answering'||c.phase==='steal'&&who)?'':skStatus(g,q,c));timer()}
  if(scr==='g3.ans'){t('ans',`<div class="skal">${(q.parts||[]).map((x,i)=>`<div><b>${esc(String(x).replace(/\s*\(\d+\)\s*$/,''))}:</b> ${esc((q.partAns||[])[i]||'')}</div>`).join('')}</div>`);t('st',skWin(c))}
  if(scr==='fin.q'){t('q',esc(q.text));skTop2().forEach((tm2,i)=>t('f'+i,tm2.code?`<span class="skt agwrap">${agentTag(tm2,i)}<span class="skfs">${tm2.score} คะแนน</span></span>`:`<span class="skt"><span class="skfn">${esc(tm2.name)}</span><span class="skfs">${tm2.score} คะแนน</span></span>`,tm2.code?'agbox':''));timer()}
  return o}
@@ -1795,7 +1823,7 @@ try{document.fonts&&document.fonts.ready.then(()=>setTimeout(skFit,50))}catch(e)
 // ---- แผงในหน้าแอดมิน ----
 function skPageBtns(){const g=G(selGame),f=g&&skFam(g);if(!f)return '';const cur=S.cur?'':S.page&&S.page.gid===g.id?S.page.k:S.show===g.id?'board':'';
  const b=(k,n)=>`<button class="${cur===k?'pri':''}" ${S.cur?'disabled':''} onclick="skPage('${g.id}','${k}')">${n}</button>`;
- return b('title','หน้าชื่อเกม')+(f!=='fin'?b('rules','หน้ากติกา')+b('board',f==='g2'?'จอคำใบ้':'กระดาน'):'')}
+ return b('rank','อันดับคะแนน')+b('title','หน้าชื่อเกม')+(f!=='fin'?b('rules','หน้ากติกา')+b('board',f==='g2'?'จอคำใบ้':'กระดาน'):'')}
 let SKSCR='g1.board',SKSEL='',SKD=null;
 function skSample(scr){const f=scr.split('.')[0],lv=skLive();if(lv&&lv.scr===scr&&(lv.ctx.q||/board|title|rules/.test(scr)))return lv.ctx;
  const g=S.games.find(x=>skFam(x)===f)||{id:'',name:'',questions:[]};const qs=g.questions;
@@ -2333,6 +2361,23 @@ function bkCard(){if(!R)return '';if(bkList===null){bkList=false;setTimeout(bkLo
  <div class="row"><button onclick="bkPush(null,null,true)">สำรองตอนนี้</button><button onclick="bkAll()">สำรองทุกรายการในเครื่องนี้</button><button onclick="bkMsg='';bkLoad()">↻ ดูรายการบนคลาวด์</button></div>
  ${bkMsg?`<div style="font-size:13px">${esc(bkMsg)}</div>`:''}
  ${bkList&&bkList.length?`<div class="bklist">${bkList.map(b=>`<div class="lvrow row" style="align-items:center"><b style="flex:1">${esc(b.name)}${b.id===EV.cur?' <small style="color:var(--mute)">(เปิดอยู่)</small>':''}</b><small style="color:var(--mute)">${b.nq||0} ข้อ · ${b.kb||0} KB · ${b.t?ago(b.t):''}</small><button class="${bkArm===b.id?'arm':''}" onclick="bkRestore('${esc(b.id)}')">${bkArm===b.id?'กดอีกครั้งเพื่อกู้คืน':'⤓ กู้คืนเป็นรายการใหม่'}</button></div>`).join('')}</div>`:bkList?'<div class="empty">ยังไม่มีข้อมูลสำรองบนคลาวด์</div>':''}</section>`}
+// ===================== เสียงเอฟเฟกต์ (เล่นที่จอผู้ชมเท่านั้น) — บันทึกจากเครื่องดนตรีและของจริง CC0 =====================
+const SFN={open:'เปิดแฟ้ม',tick:'นับถอยหลัง',ok:'ถูกต้อง',no:'ผิด',timeout:'หมดเวลา',rank:'อันดับ',win:'ผู้ชนะ'},SFA={};
+var sfP=null,sfTk='',sfWarn=0;
+const sfUrl=n=>quizBase().replace(/[^/]*$/,'')+'sfx/'+n+'.mp3';
+function sfPlay(n){let a=SFA[n]||(SFA[n]=new Audio(sfUrl(n)));if(!a.paused&&n!=='tick')a.pause();try{a.currentTime=0}catch(e){}a.volume=n==='tick'?.7:.9;const p=a.play();if(p&&p.catch)p.catch(()=>{sfWarn=1})}
+const sfOut=()=>!MON&&S.sfx!==false&&(view==='program'?L.pgm&&L.pgm.src==='game'&&!L.pgm.blk:view==='stage'||view==='scene');
+function sfSnap(){const c=S.cur,q=c&&curQ();return {q:c?c.gid+c.qid:'',ph:c?c.phase:'',cl:c&&c.clues||0,pp:c&&q&&qType(q)==='parts'?ppSum(q,c.pp||[]):0,rt:c&&c.result?c.result.type+(c.result.awards||[]).length:'',pg:S.page?S.page.gid+'.'+S.page.k:'',n:(S.history||[]).length,wr:c?(c.wrong||[]).length:0}}
+function sfCheck(){const b=sfSnap(),a=sfP;sfP=b;if(!a||!sfOut())return;let n='';
+ if(b.pg!==a.pg&&/\.rank$/.test(b.pg))n='rank';else if(b.pg!==a.pg&&/\.win$/.test(b.pg))n='win';
+ else if(b.q&&b.q!==a.q&&b.ph!=='result')n='open';
+ else if(b.q&&b.q===a.q){if(b.ph==='result'&&a.ph!=='result'){const r=S.cur.result||{};n=r.type==='none'||r.type==='parts'&&!(r.awards||[]).length?(a.ph==='steal'&&!((S.cur.buzz||[]).length)?'':'no'):r.type==='parts'&&b.n<=a.n?(a.ph==='steal'&&(S.cur.buzz||[]).length?'no':''):'ok'}
+  else if(b.ph==='steal'&&a.ph==='answering')n=b.n>a.n?'ok':'no';else if(b.cl>a.cl)n=b.cl>1||a.ph==='answering'?'open':''}
+ if(n)sfPlay(n)}
+function sfTick(){const c=S.cur;if(!sfOut()||!c||!c.timerEnd||!['answering','steal'].includes(c.phase)&&!(c.phase!=='result'&&c.timerEnd)){sfTk='';return}
+ const s=Math.ceil((c.timerEnd-NOW())/1000),k=c.timerEnd+':'+s;if(k===sfTk)return;const pv=sfTk;sfTk=k;if(!pv.startsWith(c.timerEnd+':'))return;if(s>0&&s<=10)sfPlay('tick');else if(s===0)sfPlay('timeout')}
+setInterval(sfTick,100);
+if(['program','stage','scene'].some(v=>location.search.includes('view='+v)||location.hash.includes(v)))setTimeout(()=>Object.keys(SFN).forEach(n=>{const a=SFA[n]=SFA[n]||new Audio(sfUrl(n));a.preload='auto'}),1200);
 // ===================== คุมเกม — หน้าเดียวสำหรับคนคุมเกมวันงาน (/game/ หรือ ?view=control) =====================
 // กติกาเดียวกับ Switcher: เลือกก่อน (ยังไม่มีอะไรขึ้นจอ) → ปุ่มเขียวใหญ่ / Space = สั่งจริง · ทุกอย่างย้อนได้
 var gcA=null,gcT=null,gcLk=0,gcSig='',gcLab='',gcEd=null,gcMenu=false,gcArm='';
@@ -2341,8 +2386,9 @@ var gcAuto=gcPref('auto',false),gcHide=gcPref('hide',false);
 function gcSet(k,v){if(k==='auto')gcAuto=v;else gcHide=v;try{localStorage.setItem('quiz-gc-'+k,v?'1':'0')}catch(e){}render()}
 const gcGame=()=>G(S.cur?S.cur.gid:S.page?S.page.gid:S.show)||S.games.find(g=>skFam(g))||S.games[0];
 const gcPgs=g=>['title','rules','board'].filter(k=>SKS[skFam(g)+'.'+k]);
+const gcPgB=g=>gcPgs(g).concat('rank',gcFin(g)&&S.win?['win']:[]);
 const gcPg=()=>S.page?S.page.k:gcPgs(gcGame()).includes('board')&&S.show?'board':'title';
-const gcPN={title:'ชื่อเกม',rules:'กติกา',board:'กระดาน'};
+const gcPN={title:'ชื่อเกม',rules:'กติกา',board:'กระดาน',rank:'อันดับ',win:'ผู้ชนะ'};
 const gcFin=g=>skFam(g)==='fin';
 const gcNo=(g,q)=>g.questions.indexOf(q)+1;
 const gcN=(g,tid)=>g.questions.filter(q=>q.by===tid).length;
@@ -2352,7 +2398,8 @@ const gcWho=()=>{const g=gcGame();return T(gcT)||(S.cur&&T(S.cur.who))||(g&&gcNe
 const gcTie=()=>{const s=S.teams.map(t=>t.score).sort((a,b)=>b-a);return s.length>2&&s[1]===s[2]&&!(S.fin&&S.fin.length===2)};
 const gcEmpty=q=>qType(q)==='parts'&&!q.img&&!(q.partAns||[]).some(x=>String(x||'').trim())||!(String(q.text||'').trim()||q.img)||hasChoices(q)&&(q.choices||[]).filter(x=>String(x).trim()).length<2||qType(q)==='clue'&&!(q.clues||[]).some(x=>String(x).trim());
 const gcTName=q=>qType(q)==='parts'?'ภาพ':qType(q)==='clue'?'ข้อ':'แฟ้ม';
-const gcQName=(g,q)=>`${gcTName(q)} ${gcNo(g,q)}${g.tiles&&qType(q)!=='parts'?' ('+q.pts+')':''}`;
+const gcXY=(g,q)=>skFam(g)==='g1'&&g.tiles&&g.questions.length<=12?skXY(gcNo(g,q)-1):gcNo(g,q);
+const gcQName=(g,q)=>`${gcTName(q)} ${gcXY(g,q)}${g.tiles&&qType(q)!=='parts'?' ('+q.pts+')':''}`;
 const gcNextQ=g=>g.questions.find(q=>!q.done&&!gcEmpty(q));
 // คิวงานจาก Switcher
 function gcRd(){const r=L.rd;if(!r||!r.steps||!r.steps.length)return null;const nx=rdNextPos(r.at,r.sub),st=nx&&r.steps[nx[0]];return st?`${nx[0]+1}. ${st.name}`:'จบคิวงาน'}
@@ -2365,6 +2412,7 @@ function gcStep(){const g=gcGame(),c=S.cur,q=c&&curQ();
  if(!c){
   if(gcA&&gcA.k==='page')return {t:'ขึ้น'+gcPN[gcA.p],s:g.name,f:()=>skPage(g.id,gcA.p)};
   const pgs=gcPgs(g),pg=gcPg(),i=pgs.indexOf(pg),fin=gcFin(g);
+  if((pg==='rank'||pg==='win')&&!(gcA&&gcA.k==='q')){if(!g.questions.some(x=>!x.done))return {t:'จบเกมนี้แล้ว',s:gcRd()?'รอคนคุมจอกด: '+gcRd():'เลือกเกมถัดไปด้านบน'};const k=pgs[pgs.length-1];return {t:'กลับ'+gcPN[k],s:'ตอนนี้จออยู่ที่'+gcPN[pg],f:()=>skPage(g.id,k)}}
   if(!(gcA&&gcA.k==='q')&&i<pgs.length-1&&i>=0)return {t:'ขึ้น'+gcPN[pgs[i+1]],s:'ตอนนี้จออยู่ที่'+gcPN[pg],f:()=>skPage(g.id,pgs[i+1])};
   const left=g.questions.filter(x=>!x.done);
   if(fin&&gcTie())return {t:'เลือก 2 คน',s:'คะแนนเท่ากัน — แตะชื่อ 2 คนที่เข้ารอบ'};
@@ -2373,12 +2421,13 @@ function gcStep(){const g=gcGame(),c=S.cur,q=c&&curQ();
   if(!nq&&!g.tiles)nq=gcNextQ(g);
   if(!nq){if(!gcNextQ(g))return {t:'ยังไม่มีคำถาม',s:'ใส่คำถามในหน้าเตรียมเกมก่อน'};return {t:'เลือก'+(skFam(g)==='g3'?'ภาพ':'แฟ้ม'),s:`ตาของ ${(gcWho()||{}).name||'-'}`}}
   if(gcEmpty(nq))return {t:'ข้อนี้ยังว่าง',s:'ยังไม่ได้ใส่คำถาม — เลือกข้ออื่น'};
-  const w=fin?null:gcWho();return {t:nq.done?'เปิดซ้ำ':'เปิด'+(fin?'คำถาม':gcTName(nq)+' '+(g.tiles&&qType(nq)!=='parts'?nq.pts:gcNo(g,nq))),s:(nq.done?'ข้อนี้เล่นไปแล้ว · ':'')+(g.tiles&&qType(nq)!=='parts'?'ใบที่ '+gcNo(g,nq)+' · ':'')+(fin?skTop2().map(t=>t.name).join(' กับ '):w?w.name+' เป็นคนตอบ':''),f:()=>gcOpen(g,nq,w),q:nq}}
+  const w=fin?null:gcWho();return {t:nq.done?'เปิดซ้ำ':'เปิด'+(fin?'คำถาม':gcTName(nq)+' '+gcXY(g,nq)),s:(nq.done?'ข้อนี้เล่นไปแล้ว · ':'')+(g.tiles&&qType(nq)!=='parts'?nq.pts+' คะแนน · ':'')+(fin?skTop2().map(t=>t.name).join(' กับ '):w?w.name+' เป็นคนตอบ':''),f:()=>gcOpen(g,nq,w),q:nq}}
  if(!q)return {t:'จบรอบ',s:'ไม่พบคำถามนี้แล้ว',f:()=>endRound()};
  const ty=qType(q),fin=gcFin(g);
  if(c.phase==='result'&&cuePend){const p=cuePend;return {t:'สลับเกม',s:p.name||'',f:()=>{endRound();if(cuePend)cueApply(p)}}}
  if(c.phase==='result'){const nx=!g.tiles&&!fin&&g.questions.find(x=>!x.done&&x.id!==q.id&&!gcEmpty(x));
   if(nx){const w=gcT&&T(gcT)||gcNextT(g);return {t:gcTName(nx)+'ถัดไป',s:`${gcTName(nx)} ${gcNo(g,nx)} · ${w?w.name:''}`,f:()=>commit(()=>{endRound();gcOpen(g,nx,w)},`ไปข้อ ${gcNo(g,nx)}`)}}
+  if(fin&&c.result&&c.result.type==='win')return {t:'ประกาศผู้ชนะ',s:(T(c.result.tid)||{}).name||'',f:()=>commit(()=>{S.win=c.result.tid;endRound();S.show=g.id;S.page={gid:g.id,k:'win'}},'ประกาศผู้ชนะ')};
   return {t:fin?'จบไฟนอล':g.questions.some(x=>!x.done&&x.id!==q.id)?'กลับกระดาน':'จบเกมนี้',s:skWin(c).replace(/&\w+;/g,''),f:()=>endRound()}}
  if(fin){if(gcA&&gcA.k==='win'){const t=T(gcA.tid);return {t:t?t.name+' ชนะ':'ไม่มีผู้ชนะ',s:'ขึ้นเฉลย'+(t&&+q.pts?` · +${q.pts}`:''),f:()=>gcWin(gcA.tid)}}
   if(timeFor(q)>0&&!c.timerEnd&&c.paused==null)return {t:'เริ่มจับเวลา',s:swMs(timeFor(q)),f:()=>commit(()=>{c.timerEnd=NOW()+timeFor(q)*1000},'เริ่มจับเวลาไฟนอล')};
@@ -2429,7 +2478,7 @@ function gcLeave(){disconnectRemote();try{esL&&esL.close();localStorage.removeIt
 const gcLinkDlg=()=>`<div class="gcdlg" role="dialog" aria-label="เชื่อมเครื่องอื่น"><h3>เชื่อมเครื่องอื่น</h3>${R?`<p>ส่งลิงก์ให้แต่ละเครื่อง เปิดแล้วเชื่อมให้เอง</p>${gcLinks().map(l=>`<div class="lk"><span>${l[1]}</span><button onclick="gcCopy('${l[0]}',this)">คัดลอกลิงก์</button></div>`).join('')}<p>ส่งเฉพาะทีมงาน — คนที่มีลิงก์เห็นเฉลยได้</p><button onclick="gcLeave()">เลิกเชื่อม</button>`:`<p>เครื่องนี้ยังไม่มีโจทย์ — ให้เครื่องที่มีโจทย์กด “เชื่อมเครื่องอื่น” แล้วเปิดลิงก์ที่ส่งมา</p>`}<button class="cl" onclick="gcMenu=false;render()">ปิด (Esc)</button></div>`;
 const gcRoomBox=id=>R?`<div class="rm">ห้อง <b>${esc(R.room)}</b>`:`<div class="rm"><input id="${id}" aria-label="ชื่อห้อง" placeholder="ชื่อห้อง" onkeydown="if(event.key==='Enter')gcJoin(this)"><button onclick="gcJoin(this)">เข้าห้อง</button></div>`;
 function gcEdit(tid){gcEd=tid;gcMenu=false;render()}
-function gcReset(){const g=gcGame();if(gcArm!=='reset'){gcArm='reset';setTimeout(()=>{gcArm='';render()},4000);return render()}gcArm='';gcMenu=false;commit(()=>{S.cur=null;if(gcFin(g))S.fin=null;resetGame(g.id,true);S.show=g.id;S.page={gid:g.id,k:'title'}},`เริ่ม ${g.name} ใหม่ (ล้างแฟ้มและคะแนนของเกมนี้)`);toast('เริ่มเกมนี้ใหม่แล้ว — กดย้อนได้')}
+function gcReset(){const g=gcGame();if(gcArm!=='reset'){gcArm='reset';setTimeout(()=>{gcArm='';render()},4000);return render()}gcArm='';gcMenu=false;commit(()=>{S.cur=null;if(gcFin(g)){S.fin=null;S.win=null}resetGame(g.id,true);S.show=g.id;S.page={gid:g.id,k:'title'}},`เริ่ม ${g.name} ใหม่ (ล้างแฟ้มและคะแนนของเกมนี้)`);toast('เริ่มเกมนี้ใหม่แล้ว — กดย้อนได้')}
 const gcUm=()=>{const s=undoStack[undoStack.length-1];if(!s)return '';const i=s.lastIndexOf('"_um":');try{return JSON.parse('{'+s.slice(i))._um||'ขั้นล่าสุด'}catch(e){return 'ขั้นล่าสุด'}};
 function gcUndo(){if(!undoStack.length)return;const m=gcUm();gcA=null;gcT=null;undo();gcLk=Date.now()+450;const c=S.cur;toast('ย้อนแล้ว: '+m+(c&&c.paused!=null?' — เวลาหยุดรออยู่':''))}
 // ---- วาดหน้าจอ ----
@@ -2437,7 +2486,7 @@ function gcMid(){const g=gcGame(),c=S.cur,q=c?curQ():null;if(!g)return '';
  const hid=gcHide?' hid':'';
  if(!c){const s=gcStep(),aq=s.q,fin=gcFin(g);
   if(!g.questions.length)return '<div class="gcemp">เกมนี้ยังไม่มีคำถาม</div>';
-  if(g.tiles){const cols=skFam(g)==='g3'?3:4;return `<div class="gch"><b>${cols===3?'เลือกภาพ':'เลือกแฟ้ม'}</b><span>แตะ = ดูโจทย์ก่อน ยังไม่ขึ้นจอ</span></div><div class="gcgrid" style="--c:${cols}">${g.questions.map((x,i)=>{const im=x.tileImg||x.img;return `<button class="gctl ${x.done?'dn':''} ${gcA&&gcA.qid===x.id?'on':''} ${gcEmpty(x)?'emp':''}" ${gcEmpty(x)?'disabled':''} onclick="gcPick({k:'q',qid:'${x.id}'})">${cols===3&&im?`<span class="im" style="background-image:url('${esc(im)}')"></span>`:''}<i>${i+1}</i><b>${cols===3?'':esc(x.pts)}</b><small>${gcEmpty(x)?'ว่าง':x.done?esc((T(x.by)||{}).name||'เล่นแล้ว'):''}</small></button>`}).join('')}</div>${aq?gcPeek(g,aq):''}`}
+  if(g.tiles){const cols=skFam(g)==='g3'?3:4;return `<div class="gch"><b>${cols===3?'เลือกภาพ':'เลือกแฟ้ม'}</b><span>แตะ = ดูโจทย์ก่อน ยังไม่ขึ้นจอ</span></div><div class="gcgrid" style="--c:${cols}">${g.questions.map((x,i)=>{const im=x.tileImg||x.img;return `<button class="gctl ${x.done?'dn':''} ${gcA&&gcA.qid===x.id?'on':''} ${gcEmpty(x)?'emp':''}" ${gcEmpty(x)?'disabled':''} onclick="gcPick({k:'q',qid:'${x.id}'})">${cols===3&&im?`<span class="im" style="background-image:url('${esc(im)}')"></span>`:''}<i>${gcXY(g,x)}</i><b>${cols===3?'':esc(x.pts)}</b><small>${gcEmpty(x)?'ว่าง':x.done?esc((T(x.by)||{}).name||'เล่นแล้ว'):''}</small></button>`}).join('')}</div>${aq?gcPeek(g,aq):''}`}
   if(fin)return `<div class="gch"><b>ผู้เข้ารอบไฟนอล</b><span>${gcTie()?'':'คะแนนสูงสุด 2 คน · แตะชื่อด้านล่างเพื่อเปลี่ยน'}</span></div>${gcTie()?'<div class="gcwarn">อันดับ 2 คะแนนเท่ากัน — ให้กรรมการตัดสิน แล้วแตะชื่อ 2 คนด้านล่าง</div>':`<div class="gcfin">${skTop2().map(t=>`<b>${esc(t.name)}<small>${t.score} คะแนน</small></b>`).join('')}</div>`}${aq?gcPeek(g,aq):''}`;
   return `<div class="gch"><b>เลือกข้อ</b><span>แตะเพื่อเปลี่ยนลำดับ</span></div><div class="gcgrid six">${g.questions.map((x,i)=>`<button class="gctl ${x.done?'dn':''} ${aq&&aq.id===x.id?'on':''}" ${gcEmpty(x)?'disabled':''} onclick="gcPick({k:'q',qid:'${x.id}'})"><b>${i+1}</b><small>${gcEmpty(x)?'ว่าง':x.done?esc((T(x.by)||{}).name||'เล่นแล้ว'):''}</small></button>`).join('')}</div>${aq?gcPeek(g,aq):''}`}
  if(!q)return '';
@@ -2462,7 +2511,7 @@ function gcCards(){const g=gcGame(),c=S.cur;if(!g)return '';const fin=gcFin(g),w
   const n=gcN(g,t.id),r=rk.findIndex(x=>x.score===t.score)+1;
   return `<div class="gcp ${k}"><button class="m" onclick="gcTap('${t.id}')"><span class="n">${esc(t.name)}</span><span class="cd">${esc(t.code?'AGENT '+t.code:'')}</span><span class="s">${t.score}</span><span class="l">${lb||(t.score?'ที่ '+r:'')}</span>${fin?'':`<span class="d" title="เล่นไปแล้ว ${n} จาก ${qn}">${Array.from({length:Math.max(qn,n)},(_,i)=>`<i class="${i<n?'f':''} ${i>=qn?'ov':''}"></i>`).join('')}</span>`}</button><button class="e" onclick="gcEdit('${t.id}')" aria-label="แก้คะแนน ${esc(t.name)}">แก้</button></div>`}).join('')}
 function gcDlg(){if(gcMenu==='link')return gcLinkDlg();if(gcEd){const t=T(gcEd);if(!t){gcEd=null;return ''}return `<div class="gcdlg" role="dialog" aria-label="แก้คะแนน"><h3>แก้คะแนน ${esc(t.name)} <b>${t.score}</b></h3><div class="r">${[-100,-50,-10,10,50,100].map(d=>`<button onclick="gcScore('${t.id}',${d})">${d>0?'+':'−'}${Math.abs(d)}</button>`).join('')}</div><div class="r"><input id="gcSc" type="number" placeholder="ตั้งเป็นคะแนน…" onkeydown="if(event.key==='Enter')$('gcScB').click()"><button id="gcScB" onclick="const v=$('gcSc').value;if(v!=='')gcScore('${t.id}',v-T('${t.id}').score)">ตั้งคะแนน</button></div><button class="cl" onclick="gcEdit(null)">เสร็จ (Esc)</button></div>`}
- if(gcMenu){const g=gcGame();return `<div class="gcdlg" role="dialog" aria-label="ตั้งค่า"><h3>ตั้งค่าหน้านี้</h3>${gcRoomBox('gcRoom2')}<label><input type="checkbox" ${gcAuto?'checked':''} onchange="gcSet('auto',this.checked)"> เริ่มจับเวลาทันทีที่เปิดข้อ</label><label><input type="checkbox" ${gcHide?'checked':''} onchange="gcSet('hide',this.checked)"> เบลอเฉลย (ชี้เมาส์เพื่อดู)</label><button class="${gcArm==='reset'?'arm':''}" onclick="gcReset()">${gcArm==='reset'?'กดอีกครั้งเพื่อล้าง':'เริ่มเกมนี้ใหม่ (ล้างแฟ้มและคะแนนของ '+esc(g?g.name.split('·')[0].trim():'เกม')+')'}</button><button onclick="window.open(quizBase(),'quiz-admin')">เปิดหน้าเตรียมเกม</button><p>ปุ่มลัด: Space สั่ง · 1–4 เลือก · 0 ไม่ตอบ · T หยุดเวลา · Backspace ย้อน · Esc ยกเลิกที่เลือก</p><button class="cl" onclick="gcMenu=false;render()">ปิด (Esc)</button></div>`}
+ if(gcMenu){const g=gcGame();return `<div class="gcdlg" role="dialog" aria-label="ตั้งค่า"><h3>ตั้งค่าหน้านี้</h3>${gcRoomBox('gcRoom2')}<label><input type="checkbox" ${gcAuto?'checked':''} onchange="gcSet('auto',this.checked)"> เริ่มจับเวลาทันทีที่เปิดข้อ</label><label><input type="checkbox" ${gcHide?'checked':''} onchange="gcSet('hide',this.checked)"> เบลอเฉลย (ชี้เมาส์เพื่อดู)</label><label><input type="checkbox" ${S.sfx!==false?'checked':''} onchange="const v=this.checked;commit(()=>{S.sfx=v},v?'เปิดเสียงเอฟเฟกต์':'ปิดเสียงเอฟเฟกต์')"> เสียงเอฟเฟกต์ที่จอผู้ชม</label><div class="sfr"><span>ลองฟัง</span>${Object.entries(SFN).map(([k,n])=>`<button onclick="sfPlay('${k}')">${n}</button>`).join('')}</div><button class="${gcArm==='reset'?'arm':''}" onclick="gcReset()">${gcArm==='reset'?'กดอีกครั้งเพื่อล้าง':'เริ่มเกมนี้ใหม่ (ล้างแฟ้มและคะแนนของ '+esc(g?g.name.split('·')[0].trim():'เกม')+')'}</button><button onclick="window.open(quizBase(),'quiz-admin')">เปิดหน้าเตรียมเกม</button><p>ปุ่มลัด: Space สั่ง · 1–4 เลือก · 0 ไม่ตอบ · T หยุดเวลา · Backspace ย้อน · Esc ยกเลิกที่เลือก</p><button class="cl" onclick="gcMenu=false;render()">ปิด (Esc)</button></div>`}
  return ''}
 function renderControl(){const root=$('v-control');if(!root)return;document.documentElement.classList.add('gc');
  if(!$('gcTop'))root.innerHTML='<header id="gcTop"></header><div id="gcBan"></div><section class="gcl"><div id="gcAir"></div><div id="gcScr"></div><div id="gcPg"></div><div id="gcLog"></div></section><section id="gcMid"></section><aside class="gcr"><div id="gcTmB"></div><div id="gcBigW"></div><div id="gcUn"></div></aside><footer id="gcTs"></footer><div id="gcD"></div>';
@@ -2474,7 +2523,7 @@ function renderControl(){const root=$('v-control');if(!root)return;document.docu
  swSet('gcBan',ban);
  const air=gcAir(),nx=gcRd();swSet('gcAir',`<b class="${air[0]}">${air[1]}</b>${nx?`<span>คนคุมจอกดต่อไป: ${esc(nx)}</span>`:''}`);
  const lv=skLive();swSet('gcScr',lv?skWrap(lv.scr,lv.ctx):'<div class="gcemp">ดูภาพได้ที่จอเกม</div>');
- swSet('gcPg',g&&!c?gcPgs(g).map(k=>`<button class="${gcPg()===k?'on':''} ${gcA&&gcA.k==='page'&&gcA.p===k?'ar':''}" onclick="${gcPg()===k?'gcA=null;render()':`gcPick({k:'page',p:'${k}'})`}">${gcPN[k]}</button>`).join(''):`<span>${esc(g?g.name:'')}</span>`);
+ swSet('gcPg',g&&!c?gcPgB(g).map(k=>`<button class="${gcPg()===k?'on':''} ${gcA&&gcA.k==='page'&&gcA.p===k?'ar':''}" onclick="${gcPg()===k?'gcA=null;render()':`gcPick({k:'page',p:'${k}'})`}">${gcPN[k]}</button>`).join(''):`<span>${esc(g?g.name:'')}</span>`);
  swSet('gcLog',(S.logs||[]).slice(0,12).map(l=>`<p><i>${esc(String(l.t).slice(0,5))}</i>${esc(l.m)}</p>`).join(''));
  swSet('gcMid',gcMid());
  const q=c&&curQ(),tmOn=c&&(c.timerEnd||c.paused!=null),can=q&&['answering','steal'].includes(c.phase)||q&&gcFin(g)&&c.phase!=='result';
