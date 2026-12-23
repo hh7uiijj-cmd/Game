@@ -551,7 +551,6 @@ html.locked body>*:not(#gate){display:none!important}
 @keyframes tBar{from{left:-7%;opacity:1}90%{opacity:1}to{left:100%;opacity:0}}
 @keyframes tZm{from{opacity:0;transform:scale(1.18)}to{opacity:1;transform:none}}
 @keyframes tBl{from{opacity:0;filter:blur(40px)}to{opacity:1;filter:none}}@keyframes tBlo{to{opacity:0;filter:blur(40px)}}
-.trlab{font-size:11px;color:var(--mute);margin-top:10px;display:block;text-align:center}
 .aupad{position:relative;overflow:hidden}.aup{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.12)}.aup i{display:block;height:100%;width:0;background:#e1121e;transition:width .5s linear}
 .lvfile{font-size:14px;padding:6px 10px;background:#111;border:1px solid #2a2a2a}
 .ck{display:flex;gap:6px;align-items:center;font-size:14px}
@@ -560,14 +559,8 @@ svg.svi.m1{color:#f5c542}svg.svi.m2{color:#cfd4dc}svg.svi.m3{color:#d38b4a}.tyti
 
 /* ===== หน้าคุมไลฟ์แบบกะทัดรัด ===== */
 .take{width:200px!important;height:92px!important;font-size:44px!important}
-.trlab{font-size:12px!important;margin:8px 0 4px!important}
-.trq{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:200px}.trq button{padding:6px 0!important;font-size:13px!important}
-.trq button.on{background:#fff!important;color:#000!important;border-color:#fff!important}
-.trq.ms{grid-template-columns:repeat(4,1fr);margin-top:4px}
-#trMore{width:200px!important;margin-top:4px;font-size:13px;padding:6px}#trMore.on{border-color:#fff!important}
 @media(max-width:1100px){}
 .lvsec h3{font-size:20px}.lvsec h3 small{font-size:14px!important}
-#trBox .trq button{padding:8px 14px!important;font-size:15px!important}#trBox .trlab{font-size:14px!important}
 .take{width:220px!important;height:84px!important}.chip{font-size:13px!important;padding:5px 10px!important;display:inline-flex;align-items:center;gap:6px}.chip .svi{width:15px;height:15px}.chip.on{background:#fff!important;color:#000!important;border-color:#fff!important}body.dragging,body.dragging *{user-select:none!important;cursor:grabbing!important}
 .dgph{opacity:.22!important;outline:2px dashed #e1121e;outline-offset:-2px}.dggh{position:fixed!important;z-index:9999;pointer-events:none;opacity:.95;box-shadow:0 14px 34px rgba(0,0,0,.7);margin:0!important;rotate:1.5deg}
 [data-drop].dov{outline:2px dashed #e1121e;outline-offset:4px;background:rgba(225,18,30,.07)}
@@ -578,10 +571,7 @@ svg.svi.m1{color:#f5c542}svg.svi.m2{color:#cfd4dc}svg.svi.m3{color:#d38b4a}.tyti
 .lvrow.sys{background:rgba(255,255,255,.02)}.ib{padding:6px 8px!important;flex:none}.ib .svi{width:16px;height:16px}
 .prepbar .psum{font-size:15px;margin-bottom:8px}.prepbar .psum .w{color:#f5b301}.prepbar .psum .b{color:#ff5a63}.prepbar.ok{border-left:4px solid #22c55e}.prepbar.warn{border-left:4px solid #f5b301}.prepbar.bad{border-left:4px solid #e1121e}
 .phint{font-size:12px;color:#888;flex:1;min-width:240px}.phint .svi{width:13px;height:13px;vertical-align:-2px}.dropz{border:1px dashed #333;padding:22px;text-align:center}
-@media(max-width:860px){.take,.trq,#trMore{width:100%!important}}
-#trBox{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
-#trBox .trlab{margin:0 4px 0 0!important}#trBox .trq{display:flex;width:auto;gap:4px}#trBox .trq button{padding:5px 12px!important}
-#trBox #trMore{width:170px!important;margin:0}#trBox .trq.ms{margin:0 0 0 8px}
+@media(max-width:860px){.take{width:100%!important}}
 .take{height:78px!important;font-size:40px!important}
 /* การเปลี่ยนแท็บ: การ์ดเลื่อนขึ้นทีละใบ */
 @keyframes spyIn{from{opacity:0;transform:translateY(14px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
@@ -1889,7 +1879,9 @@ document.addEventListener('pointerup',e=>{if(!SKD||e.pointerId!==SKD.pid)return;
 // แยกข้อมูลจากเกม: เกมเขียน rooms/{room} · ไลฟ์เขียน rooms/{room}-live · รูปกราฟิกเก็บ rooms/{room}-gfx/{id}
 // หลักการ: เลือก → ไปที่ PREVIEW (เขียว) → กด TAKE → ขึ้น PROGRAM (แดง/ออนแอร์)
 const LKEY='quiz-live',MON=new URLSearchParams(location.search).get('mon')||'';
-const LDEF=()=>({pgm:{src:'none'},pvw:{src:'game'},items:[],tkText:'',t:0,au:{},tr:{t:'fade',ms:500}});
+const LDEF=()=>({pgm:{src:'none'},pvw:{src:'game'},items:[],tkText:'',t:0,au:{},tr:null});
+// เอฟเฟกต์เปลี่ยนจอ: ค่าเริ่มต้นคือทรานซิชันของงาน (mm) · ค่าที่คนคุมเลือกเองมี v:1
+const MMT={t:'mm',ms:500,v:1},lTr=()=>L.tr&&L.tr.v?L.tr:MMT;
 let L=(()=>{try{return Object.assign(LDEF(),JSON.parse(localStorage.getItem(LKEY))||{})}catch(e){return LDEF()}})();
 const A={},aWait={};let bcL=null,esL=null,lvEdit='',lvArm='',lvMsg='';
 try{bcL=new BroadcastChannel(LKEY);bcL.onmessage=e=>applyLobj(e.data)}catch(e){}
@@ -1930,10 +1922,10 @@ const BASES=[['game','🎮','จอเกม','คำถาม/แผ่นป�
 const sameStack=(a,b)=>['src','lt','logo','tk'].every(k=>(a[k]??null)===(b[k]??null));
 function take(){if(sameStack(L.pvw,L.pgm))return;commitL(()=>{const prev=L.pgm,n={...L.pvw};const it=itemOf(n.src);
  n.cdEnd=it&&it.k==='break'&&+it.min>0?(prev.src===n.src&&prev.cdEnd?prev.cdEnd:NOW()+(+it.min)*60000):null;
- n.vt=it&&it.k==='video'?(prev.src===n.src&&prev.vt?prev.vt:NOW()):null;n.tr=prev.src===n.src?{t:'cut',ms:0}:{...(L.tr||{t:'fade',ms:500})};L.pgm=n;
+ n.vt=it&&it.k==='video'?(prev.src===n.src&&prev.vt?prev.vt:NOW()):null;n.tr=prev.src===n.src?{t:'cut',ms:0}:{...lTr()};L.pgm=n;
  if(L.autoNext){const ids=baseList().map(x=>x.id),i=ids.indexOf(n.src);if(i>=0&&i+1<ids.length)L.pvw={...n,src:ids[i+1]}}},'TAKE ขึ้นจอแล้ว')}
-function lvTr(v){commitL(()=>{const[t,id]=v.split(':');L.tr={...(L.tr||{}),t,id:id||null,ms:(L.tr&&L.tr.ms)||500}})}
-function lvTrMs(v){commitL(()=>{L.tr={...(L.tr||{t:'fade'}),ms:+v}})}
+function lvTr(v){commitL(()=>{const[t,id]=v.split(':');L.tr={v:1,t,id:id||null,ms:lTr().ms||500}})}
+function lvTrMs(v){commitL(()=>{L.tr={...lTr(),ms:+v}})}
 function auPlay(id){commitL(()=>{L.au=L.au||{};if(L.au[id])delete L.au[id];else L.au[id]={at:NOW()}})}
 function auStopAll(){commitL(()=>{L.au={}},'หยุดเสียงทั้งหมดแล้ว')}
 function lvPanic(){commitL(()=>{L.pgm={...L.pgm,lt:null,logo:null,tk:null};L.pvw={...L.pvw,lt:null,logo:null,tk:null}},'เอากราฟิกซ้อนลงทั้งหมดแล้ว')}
@@ -2022,17 +2014,17 @@ function setOv(el,key,html){if(!el)return;if(el.dataset.k!==key){el.dataset.k=ke
 // โหลดคลิป/รูปถัดไปรอไว้ก่อน กดขึ้นจอแล้วภาพมาทันที
 var pgP=null;function pgPre(){const it=itemOf(L.pvw&&L.pvw.src),u=it&&srcUrl(it.src);if(!u||L.pvw.src===L.pgm.src||pgP&&pgP._u===u)return;if(pgP&&pgP.tagName==='VIDEO'){pgP.removeAttribute('src');pgP.load()}
  pgP=it.k==='video'?document.createElement('video'):new Image();pgP._u=u;if(it.k==='video'){pgP.preload='auto';pgP.muted=true}pgP.src=u}
-function renderProgram(){const root=$('v-program');if(!root)return;const st=(MON?L[MON]:L.pgm)||{src:'none'};
+function renderProgram(){const root=$('v-program');if(!root)return;mmLoad();const st=(MON?L[MON]:L.pgm)||{src:'none'};
  if(!root.firstChild)root.innerHTML='<div id="pgBase"></div><div class="scene-wrap pgov"><div class="scene-cv"><div class="ov ov-lt" id="ovLt"></div><div class="ov ov-logo" id="ovLogo"></div><div class="ov ov-tk" id="ovTk"></div></div></div>';
  const [cls,html]=baseHtml(st),base=$('pgBase');root.classList.toggle('ftb',!!st.blk);if(!MON)pgPre();
  const key=(st.src||'none')+'|'+(st.vt||'');
- if(key!==PG.src||!base.lastElementChild){const first=PG.src===null,tr=first||MON==='pvw'?{t:'cut',ms:0}:(st.tr||{t:'fade',ms:500}),ms=tr.t==='cut'||tr.t==='sting'?0:Math.max(0,+tr.ms||500);
-  const swap=()=>{PG.pend=0;const d=document.createElement('div');d.className='pgl '+PG.cls;d.style.setProperty('--trd',ms+'ms');d.innerHTML=PG.html;const old=[...base.children];
-   if(ms){d.classList.add('ti-'+tr.t);old.forEach(o=>{o.style.setProperty('--trd',ms+'ms');o.classList.add('to-'+tr.t)})}
+ if(key!==PG.src||!base.lastElementChild){const first=PG.src===null,tr=first||MON==='pvw'?{t:'cut',ms:0}:(st.tr||{t:'fade',ms:500}),mm=tr.t==='mm'&&mmReady(),fx=tr.t==='mm'?'fade':tr.t,ms=tr.t==='cut'||tr.t==='sting'||mm?0:Math.max(0,+tr.ms||500);
+  const no=PG.no=(PG.no||0)+1,swap=()=>{if(PG.no!==no)return;PG.pend=0;const d=document.createElement('div');d.className='pgl '+PG.cls;d.style.setProperty('--trd',ms+'ms');d.innerHTML=PG.html;const old=[...base.children];
+   if(ms){d.classList.add('ti-'+fx);old.forEach(o=>{o.style.setProperty('--trd',ms+'ms');o.classList.add('to-'+fx)})}
    base.appendChild(d);old.forEach(o=>o.querySelectorAll('video').forEach(v=>{if(!ms)v.pause()}));setTimeout(()=>old.forEach(o=>{o.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load()});o.remove()}),ms+80);medInit()};
   PG.src=key;PG.html=html;PG.cls=cls;
-  const sv=tr.t==='sting'&&!first&&itemOf(tr.id),su=sv&&srcUrl(sv.src);
-  if(su){PG.pend=1;playSting(su,sv,swap)}else swap()}
+  const sv=mm?{cut:MMC,dur:MMD,mute:1}:tr.t==='sting'&&!first&&itemOf(tr.id),su=mm?mmB:sv&&srcUrl(sv.src);
+  if(mm&&PG.pend&&PG.mm){PG.mm.cut=swap}else if(su){PG.pend=1;const c={cut:swap};PG.mm=mm?c:null;playSting(su,sv,()=>c.cut())}else swap()}
  else if(PG.pend){PG.html=html;PG.cls=cls}
  else if(html!==PG.html||PG.force){const d=base.lastElementChild,it=itemOf(st.src),v=d.querySelector('video.pgvid');
   if(it&&it.k==='video'&&v&&v.getAttribute('src')===srcUrl(it.src)){v.loop=!!it.loop;v.muted=!!(it.mute||MON);v.volume=Math.min(1,Math.max(0,(it.vol!=null?+it.vol:100)/100));v.style.objectFit=it.fit==='cover'?'cover':'contain'}
@@ -2048,10 +2040,15 @@ function medInit(){document.querySelectorAll('#pgBase video.pgvid:not([data-i])'
  if(MON==='pvw'){v.pause();return}
  const vt=+v.dataset.vt||0,lag=(NOW()-vt)/1000;if(vt&&lag>5)v.addEventListener('loadedmetadata',()=>{try{if(v.loop)v.currentTime=lag%v.duration;else if(lag<v.duration)v.currentTime=lag;else v.currentTime=Math.max(0,v.duration-0.05)}catch(e){}},{once:true});
  const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(()=>{})})})}
+// ทรานซิชัน MISSION : MIND — โหลดเก็บไว้ในเครื่องตั้งแต่เปิดจอ · ภาพเต็มจอช่วง 0.9–2.4 วิ จึงสลับภาพข้างหลังที่ 1.6 วิ
+// ถ้ายังโหลดไม่เสร็จ หรือเบราว์เซอร์ไม่รองรับพื้นโปร่งใส (Safari/iPhone) จะใช้ “จาง” แทน จอไม่ค้าง
+var mmB='',mmL=0;const MMC=1.6,MMD=3.32,mmOk=!/^((?!chrome|chromium|android|obs).)*safari/i.test(navigator.userAgent);
+function mmLoad(){if(mmL||!mmOk||MON==='pvw')return;mmL=1;fetch(quizBase().replace(/[^/]*$/,'')+'tr/mission-mind.webm').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{mmB=URL.createObjectURL(b)}).catch(()=>{setTimeout(()=>{mmL=0;mmLoad()},8000)})}
+const mmReady=()=>!!mmB;
 function playSting(u,it,cut){const root=$('v-program'),v=document.createElement('video');v.className='pgsting';v.src=u;v.playsInline=true;v.muted=!!(it.mute||MON);v.volume=Math.min(1,(it.vol!=null?+it.vol:100)/100);
  let done=false;const go=()=>{if(!done){done=true;cut()}},end=()=>{go();v.remove()};
- v.addEventListener('playing',()=>setTimeout(go,Math.max(0,+it.cut||0.5)*1000),{once:true});v.addEventListener('ended',end);v.addEventListener('error',end);
- setTimeout(end,Math.max(3,(+it.dur||8)+2)*1000);root.appendChild(v);const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(end)})}
+ const at=Math.max(0,+it.cut||0.5),iv=setInterval(()=>{if(done||!v.isConnected)return clearInterval(iv);if(v.currentTime>=at)go()},30);v.addEventListener('ended',end);v.addEventListener('error',end);
+ setTimeout(()=>{if(!v.currentTime)end()},2500);setTimeout(end,Math.max(3,(+it.dur||8)+2)*1000);root.appendChild(v);const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(end)})}
 const AUD={};
 function auSync(){const want=L.au||{};
  Object.keys(AUD).forEach(k=>{const[id,at]=k.split('|');if(!want[id]||String(want[id].at)!==at){AUD[k].pause();AUD[k].removeAttribute('src');delete AUD[k]}});
@@ -2079,7 +2076,7 @@ function stUpload(iid,inp){const f=inp.files[0];inp.value='';if(!f)return;const 
 function medProbe(it){if(it)probe(it,1)}
 // ไฟล์ในโฟลเดอร์ public/media ของเว็บ (สร้างรายการอัตโนมัติตอน firebase deploy)
 var MF=null;function mfLoad(){MF=MF||[];fetch('/media/index.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(v=>{MF=Array.isArray(v)?v:[];render()}).catch(()=>{MF=[];render()})}
-const TRS=[['cut','ตัดทันที'],['fade','จาง'],['dip','จางผ่านโปร่งใส'],['slide','สไลด์ซ้าย'],['up','สไลด์ขึ้น'],['wipe','ปาด'],['bar','ปาดแถบแดง'],['zoom','ซูม'],['blur','เบลอ']];
+const TRS=[['mm','MISSION : MIND'],['cut','ตัดทันที'],['fade','จาง'],['dip','จางผ่านโปร่งใส'],['slide','สไลด์ซ้าย'],['up','สไลด์ขึ้น'],['wipe','ปาด'],['bar','ปาดแถบแดง'],['zoom','ซูม'],['blur','เบลอ']];
 // จอตัวอย่างในหน้าคุมไลฟ์ (iframe) รับข้อมูลจากหน้าแม่โดยตรง ไม่ผ่านเน็ต
 if(MON)window.addEventListener('message',e=>{const m=e.data;if(!m||m.t!=='feed')return;if(m.off!=null)clkOff=m.off;if(m.S)S=JSON.parse(m.S);if(m.L)L=Object.assign(LDEF(),m.L);if(m.A){Object.assign(A,m.A);PG.force=1}render()});
 let monSent={};
@@ -2100,7 +2097,7 @@ function lvEditor(it){const on=['src','lt','logo'].some(k=>L.pgm[k]===it.id)||!!
  <label class="numf"><span>หรือเลือกจากโฟลเดอร์ media ของเว็บ (แนะนำสำหรับไฟล์ใหญ่ · ไม่ต้องอัปโหลดผ่านหน้านี้)</span><select onfocus="if(!MF)mfLoad()" onchange="if(this.value){lvSet('${it.id}','src',this.value);itemOf('${it.id}').fn='';medProbe(itemOf('${it.id}'))}"><option value="">${MF===null?'แตะเพื่อโหลดรายการ…':MF.filter(f=>f.k===it.k).length?'— เลือกไฟล์ —':'ไม่พบไฟล์'+(it.k==='video'?'วิดีโอ':'เสียง')+'ใน public/media'}</option>${(MF||[]).filter(f=>f.k===it.k).map(f=>`<option value="${esc(f.p)}" ${it.src===f.p?'selected':''}>${esc(f.n)} · ${f.mb} MB</option>`).join('')}</select></label>
  <label class="numf"><span>หรือวางลิงก์ไฟล์โดยตรง</span><input value="${esc(it.src||'')}" placeholder="https://…/clip.mp4" onchange="lvSet('${it.id}','src',this.value.trim());itemOf('${it.id}').fn='';medProbe(itemOf('${it.id}'))"></label>
  <div class="row" style="align-items:center"><label class="ck"><input type="checkbox" ${it.loop?'checked':''} onchange="lvSet('${it.id}','loop',this.checked)"> วนซ้ำ</label>${it.k==='video'?`<label class="ck"><input type="checkbox" ${it.mute?'checked':''} onchange="lvSet('${it.id}','mute',this.checked)"> ปิดเสียงวิดีโอ</label><label class="numf" style="min-width:150px"><span>การวางภาพ</span><select onchange="lvSet('${it.id}','fit',this.value)"><option value="contain" ${it.fit!=='cover'?'selected':''}>พอดีจอ (เห็นครบ)</option><option value="cover" ${it.fit==='cover'?'selected':''}>เต็มจอ (ตัดขอบ)</option></select></label>`:''}<label class="numf" style="min-width:180px"><span>ระดับเสียง ${it.vol!=null?+it.vol:100}%</span><input type="range" min="0" max="100" step="5" value="${it.vol!=null?+it.vol:100}" onchange="lvSet('${it.id}','vol',this.value);render()"></label></div>
- ${it.k==='video'?`<details><summary>ใช้เป็นภาพเปลี่ยนฉาก (Stinger)</summary><div style="font-size:13px;color:var(--mute)">เลือก “🎞 Stinger: ${esc(it.name)}” ที่ช่องเอฟเฟกต์ใต้ปุ่ม TAKE · วิดีโอนี้จะเล่นทับจอ แล้วตัดเปลี่ยนจอตอนวินาทีที่กำหนด · ควรเป็น WebM/MOV ที่มีพื้นโปร่งใส</div><div class="row">${num('cut','ตัดเปลี่ยนจอที่วินาที',0,30)}</div></details>`:''}
+ ${it.k==='video'?`<details><summary>ใช้เป็นภาพเปลี่ยนฉาก (Stinger)</summary><div style="font-size:13px;color:var(--mute)">เลือก “คลิป: ${esc(it.name)}” ที่ช่องเอฟเฟกต์ใต้ปุ่ม “ขึ้นจอ” · วิดีโอนี้จะเล่นทับจอ แล้วตัดเปลี่ยนจอตอนวินาทีที่กำหนด · ควรเป็น WebM/MOV ที่มีพื้นโปร่งใส</div><div class="row">${num('cut','ตัดเปลี่ยนจอที่วินาที',0,30)}</div></details>`:''}
  <div style="font-size:12px;color:var(--mute)">รองรับ MP4 (H.264) · WebM · MP3 · WAV · M4A — ใน OBS เสียงจะออกผ่าน Browser Source (ติ๊ก “Control audio via OBS” เพื่อปรับใน Audio Mixer)</div>`:`<div class="row" style="align-items:center">${u?`<img class="lvprev" src="${esc(u)}" alt="">`:''}<label class="upl sm">🖼 ${u?'เปลี่ยนรูป':'ใส่รูป'} (PNG โปร่งใสได้ · แนะนำ 1920×1080)<input type="file" accept="image/*" hidden onchange="gfxUpload('${it.id}',this)"></label></div>
  <label class="numf"><span>หรือใช้ลิงก์ไฟล์ (เช่น /media/lower1.png ในโฟลเดอร์ media ของเว็บ)</span><input value="${it.src&&!it.src.startsWith('a:')?esc(it.src):''}" placeholder="https://… หรือ /media/ชื่อไฟล์.png" onchange="const o=itemOf('${it.id}').src;lvSet('${it.id}','src',this.value.trim());srcShared(o,'${it.id}')||dropAsset(o)"></label>`}
  ${it.k==='lt'||it.k==='break'?`<div class="row"><label class="numf" style="flex:1"><span>${it.k==='lt'?'บรรทัด 1 (ชื่อ)':'หัวข้อ'}</span><input value="${esc(it.t1)}" onchange="lvSet('${it.id}','t1',this.value)"></label><label class="numf" style="flex:1"><span>${it.k==='lt'?'บรรทัด 2 (ตำแหน่ง/คำอธิบาย)':'ข้อความรอง'}</span><input value="${esc(it.t2)}" onchange="lvSet('${it.id}','t2',this.value)"></label></div><small style="color:var(--mute)">ถ้ารูปมีตัวหนังสืออยู่แล้ว เว้นว่างได้</small>`:''}
@@ -2147,19 +2144,21 @@ function rdInfo(st){if(st.k==='game'){const c=rdCat(),e=c.find(x=>x.id===st.ev),
 // ขึ้นจอทันที (ไม่ผ่าน TAKE) — ใช้การเปลี่ยนภาพที่ตั้งไว้
 function lvPut(src){const prev=L.pgm,n={...prev,src},it=itemOf(src);
  n.cdEnd=it&&it.k==='break'&&+it.min>0?(prev.src===src&&prev.cdEnd?prev.cdEnd:NOW()+(+it.min)*60000):null;
- n.vt=it&&it.k==='video'?NOW():null;n.tr=prev.src===src?{t:'cut',ms:0}:{...(trOver||L.tr||{t:'fade',ms:500})};n.blk=0;L.pgm=n}
+ n.vt=it&&it.k==='video'?NOW():null;n.tr=prev.src===src?{t:'cut',ms:0}:{...(trOver||lTr())};n.blk=0;L.pgm=n}
 function rdGo(at,sub,auto){const r=RD(),st=r.steps[at];if(!st)return;const src=rdSrc([at,sub]);
  if(!src||(st.k==='media'&&!itemOf(src))){toast('ขั้นที่ '+(at+1)+' ยังไม่ได้เลือกสื่อ — กด “แก้คิวงาน”');return}
  if(st.k==='game'&&!rdInfo(st).ok){toast('ขั้นที่ '+(at+1)+' ยังไม่ได้เลือกรายการ/เกม — กด “แก้คิวงาน”');return}
- commitL(()=>{r.at=at;r.sub=sub;r.subAt=NOW();lvPut(src);
+ const same=r.at===at&&!trOver&&['mm','sting'].includes(lTr().t);if(same)trOver={t:'fade',ms:500};
+ const lead=!same&&!trOver&&L.pgm.src!==src&&lTr().t==='mm'?MMC*1000:0;
+ try{commitL(()=>{r.at=at;r.sub=sub;r.subAt=NOW()+lead;lvPut(src);
   if(st.k==='game')L.cue={ev:st.ev,gid:st.gid,t:Date.now(),n:at+1,name:st.name,soft:!!(L.cue&&L.cue.pre&&L.cue.n===at+1)};
   else{const up=r.steps[at+1];if(up&&up.k==='game'&&rdInfo(up).ok&&!(L.cue&&L.cue.pre&&L.cue.n===at+2&&L.cue.gid===up.gid&&L.cue.ev===up.ev))L.cue={ev:up.ev,gid:up.gid,t:Date.now(),n:at+2,name:up.name,pre:1}}
-  const nx=rdNextPos(at,sub),ns=nx&&rdSrc(nx);L.pvw={...L.pgm,src:ns&&(ns==='game'||itemOf(ns))?ns:L.pgm.src}},(auto?'':'▶ ')+'ขั้นที่ '+(at+1)+' · '+st.name)}
+  const nx=rdNextPos(at,sub),ns=nx&&rdSrc(nx);L.pvw={...L.pgm,src:ns&&(ns==='game'||itemOf(ns))?ns:L.pgm.src}},(auto?'':'▶ ')+'ขั้นที่ '+(at+1)+' · '+st.name)}finally{if(same)trOver=null}}
 function rdNext(){const r=RD(),n=rdNextPos(r.at,r.sub);if(n)rdGo(n[0],n[1]);else toast('จบคิวงานแล้ว')}
 function rdBack(){const r=RD(),p=rdPrevPos(r.at,r.sub);if(p)rdGo(p[0],p[1])}
 function rdReset(){if(rdArm!=='reset'){rdArm='reset';render();setTimeout(()=>{if(rdArm==='reset'){rdArm='';render()}},3000);return}rdArm='';commitL(()=>{const r=RD();r.at=-1;r.sub=0;const s=rdSrc([0,0]);if(s)L.pvw={...L.pvw,src:s}},'เริ่มคิวงานใหม่ (ยังไม่ขึ้นจอ)')}
 // รูปเลื่อนเองตามเวลา (เฉพาะเครื่องที่เปิดหน้าคุมไลฟ์)
-setInterval(()=>{if(MON||!view==='switcher')return;const r=L.rd;if(!r||r.at<0)return;const st=r.steps[r.at];
+setInterval(()=>{if(MON||!SW)return;const r=L.rd;if(!r||r.at<0)return;const st=r.steps[r.at];
  if(!st||st.k!=='media'||!(+st.sec>0)||r.sub>=(st.items||[]).length-1)return;const it=itemOf(st.items[r.sub]);if(!it||it.k!=='slide')return;
  if(NOW()-r.subAt>=st.sec*1000)rdGo(r.at,r.sub+1,1)},250);
 // ---- แก้คิวงาน ----
@@ -2242,9 +2241,6 @@ function prepRow(x,i,g){const kn=g==='base'&&i<9?i+1:'',grip=`<span class="grip"
  const th=isM?`<span class="lvmini none">${it.dur?fmtDur(it.dur):it.k==='video'?'VIDEO':'AUDIO'}</span>`:u?`<img class="lvmini" src="${esc(u)}" alt="" draggable="false">`:`<span class="lvmini none">${it.k==='lt'||it.k==='break'?'TEXT':'—'}</span>`;
  const meta=[LK[it.k].split(' ').slice(1).join(' ').replace(/\s*\(.*\)/,''),it.fn||'',it.mb?it.mb+' MB':'',it.k==='lt'?[it.t1,it.t2].filter(Boolean).join(' · '):'',it.loop?'วนซ้ำ':''].filter(Boolean).join(' · ');
  return `<div class="lvrow ${lvEdit===it.id?'open':''}" data-id="${it.id}"><div class="row prow">${grip}${nb}<span class="lvk">${LK[it.k].split(' ')[0]}</span>${th}<b class="pnm">${esc(it.name)}<small>${esc(meta)}</small></b><span class="st ${st[0]}">${st[1]}</span><button class="ib" title="ทำสำเนา" onclick="lvDup('${it.id}')">${svi('copy')}</button><button onclick="lvEdit=lvEdit==='${it.id}'?'':'${it.id}';render()">${lvEdit===it.id?'ปิด':'✏️ แก้ไข'}</button></div>${lvEdit===it.id?lvEditor(it):''}</div>`}
-const TQ=[['cut','ตัด'],['fade','จาง'],['wipe','ปาด'],['bar','แถบแดง'],['slide','สไลด์'],['zoom','ซูม']];
-function trBox(){const t=L.tr||{t:'fade',ms:500},cur=t.t==='sting'?'sting:'+t.id:t.t,inQ=TQ.some(([k])=>k===cur);
- return `<div class="trlab">เอฟเฟกต์เปลี่ยนฉาก</div><div class="trq">${TQ.map(([k,n])=>`<button class="${cur===k?'on':''}" onclick="lvTr('${k}')">${n}</button>`).join('')}</div><select id="trMore" class="${inQ?'':'on'}" onchange="if(this.value)lvTr(this.value)" aria-label="เอฟเฟกต์อื่น"><option value="">${inQ?'เอฟเฟกต์อื่น…':''}</option>${TRS.filter(([k])=>!TQ.some(q=>q[0]===k)).map(([k,n])=>`<option value="${k}" ${cur===k?'selected':''}>${n}</option>`).join('')}${L.items.filter(x=>x.k==='video'&&x.src).map(x=>`<option value="sting:${esc(x.id)}" ${cur==='sting:'+x.id?'selected':''}>Stinger: ${esc(x.name)}</option>`).join('')}</select>${cur==='cut'||t.t==='sting'?'':`<div class="trq ms">${[300,500,1000,2000].map(v=>`<button class="${(+t.ms||500)===v?'on':''}" onclick="lvTrMs(${v})">${v/1000}s</button>`).join('')}</div>`}`}
 // ===================== SWITCHER — หน้าแยกสำหรับคุมจออย่างเดียว (/switcher/ หรือ ?view=switcher) =====================
 // กติกาเดียว: เขียว = ถัดไป (PREVIEW) · แดง = ออกอากาศ (PROGRAM) · ปุ่ม "ขึ้นจอ" ส่งเขียวขึ้นแดงเสมอ
 // ปกติ PREVIEW ตามคิวงานเอง · เลือกแหล่งภาพนอกคิวได้ทุกเมื่อ แล้วกลับเข้าคิวต่อจากเดิม · หน้านี้ไม่แก้ข้อมูลเกม (S)
@@ -2265,7 +2261,7 @@ function swRowArm(p){swMan=null;swArm=p;swSync();saveL()}
 function swSnap(){const r=RD();swHist.push({pgm:{...L.pgm},at:r.at,sub:r.sub,cue:L.cue?{...L.cue}:null});if(swHist.length>30)swHist.shift()}
 function swTake(cut){if(Date.now()<swLock)return;const t=swTarget();if(!t){toast('จบคิวงานแล้ว — เลือกแหล่งภาพเองได้');return}
  if(!t.ok){toast(t.pos?'ขั้นนี้ยังไม่พร้อม — กด “ข้าม” หรือใส่ไฟล์ก่อน':'“'+swName(t.src)+'” ยังไม่มีไฟล์');if(swMan){swMan=null;render()}return}
- swLock=Date.now()+450;swSnap();swMan=null;swArm=null;trOver=cut?{t:'cut',ms:0}:null;
+ swLock=Date.now()+(!cut&&lTr().t==='mm'&&t.src!==L.pgm.src?1200:450);swSnap();swMan=null;swArm=null;trOver=cut?{t:'cut',ms:0}:null;
  try{if(t.pos)rdGo(t.pos[0],t.pos[1]);else commitL(()=>{lvPut(t.src);swSync()},'▶ '+swName(t.src))}finally{trOver=null}}
 function swBack(){const h=swHist.pop();if(!h)return toast('ไม่มีภาพก่อนหน้า');swMan=null;swArm=null;
  commitL(()=>{const r=RD();r.at=h.at;r.sub=h.sub;r.subAt=NOW();const it=itemOf(h.pgm.src);L.pgm={...h.pgm,tr:{t:'cut',ms:0},vt:it&&it.k==='video'?NOW():null};
@@ -2318,9 +2314,9 @@ function renderSwitcher(){const root=$('v-switcher');if(!root)return;const sw=do
  swSet('swTop',`<b class="brand"><i>SCREEN</i><span>SWITCHER</span></b><button class="swc ${nk[0]}" onclick="swOpen('link')">${esc(nk[1].replace(/^[^\wก-๙]+/,''))}</button><span class="swc ${gs[0]}">${gs[1]}</span><span class="swg">${lvGameLine()}</span><span id="swClock" class="swclock"></span><button onclick="swOut()">เปิดจอออก</button><button class="${swTab==='media'?'on':''}" onclick="swOpen('media')">สื่อ</button><button class="${swTab==='link'?'on':''}" onclick="swOpen('link')">ห้อง / ลิงก์</button>`);
  swSet('swPvL',`<span>ถัดไป</span><b>${t?esc(t.pos?swPosName(t.pos):swName(t.src)+' (นอกคิว)'):r.steps.length?'จบคิวงาน':'เลือกแหล่งภาพ'}</b>`);
  const st=r.steps[r.at],inQ=st&&rdSrc([r.at,r.sub])===L.pgm.src;swSet('swPgL',`<span>${L.pgm.blk?'จอดำอยู่':'ออกอากาศ'}</span><b>${esc(inQ?swPosName([r.at,r.sub]):swName(L.pgm.src))}</b>`);
- const tr=L.tr||{t:'fade',ms:500},gp=t&&t.pos&&RD().steps[t.pos[0]].k==='game'&&t.ok&&L.pgm.src!=='game'&&t.pos[0]===r.at+1&&!swGameAt(RD().steps[t.pos[0]]);
+ const tr=lTr(),gp=t&&t.pos&&RD().steps[t.pos[0]].k==='game'&&t.ok&&L.pgm.src!=='game'&&t.pos[0]===r.at+1&&!swGameAt(RD().steps[t.pos[0]]);
  swSet('swCtl',t&&!t.ok&&t.pos?`<button id="swTake" class="swtake bad" onclick="swSkip()"><b>ข้าม</b><small>ขั้นนี้ยังไม่พร้อม</small></button>`:`<button id="swTake" class="swtake" onclick="swTake()" ${t?'':'disabled'}><b>ขึ้นจอ</b><small>${t?gp?'เครื่องเกมกำลังสลับ':'Space':r.steps.length?'จบคิว':'เลือกภาพก่อน'}</small></button>`);
- {const c=$('swCtl');if(!c._x||c._x!==c._h+tr.t+tr.ms+!!L.pgm.blk+swHist.length+!!swMan+!!swArm){c.querySelectorAll('.swx').forEach(e=>e.remove());c.insertAdjacentHTML('beforeend',`<div class="swx"><div class="r2"><button onclick="swTake(1)" ${t&&t.ok?'':'disabled'} title="ขึ้นจอแบบตัดทันที ไม่มีเอฟเฟกต์ (X)">ตัดทันที</button><button onclick="swBack()" ${swHist.length?'':'disabled'} title="กลับไปภาพก่อนหน้า (Backspace)">ย้อนกลับ</button></div><div class="r2"><select aria-label="เอฟเฟกต์เปลี่ยนภาพ" onchange="lvTr(this.value)">${TRS.map(([k,n])=>`<option value="${k}" ${tr.t===k?'selected':''}>${esc(n)}</option>`).join('')}</select><select aria-label="ความเร็ว" onchange="lvTrMs(this.value)">${[300,500,1000,2000].map(v=>`<option value="${v}" ${(+tr.ms||500)===v?'selected':''}>${v/1000} วิ</option>`).join('')}</select></div><button class="blk ${L.pgm.blk?'on':''}" onclick="swBlk()" title="B">${L.pgm.blk?'เปิดภาพกลับ':'จอดำ'}</button>${swMan||swArm?'<button class="aq" onclick="swAuto()">กลับเข้าคิว</button>':''}</div>`);c._x=c._h+tr.t+tr.ms+!!L.pgm.blk+swHist.length+!!swMan+!!swArm}}
+ {const c=$('swCtl');if(!c._x||c._x!==c._h+tr.t+(tr.id||'')+tr.ms+L.items.length+!!L.pgm.blk+swHist.length+!!swMan+!!swArm){c.querySelectorAll('.swx').forEach(e=>e.remove());c.insertAdjacentHTML('beforeend',`<div class="swx"><div class="r2"><button onclick="swTake(1)" ${t&&t.ok?'':'disabled'} title="ขึ้นจอแบบตัดทันที ไม่มีเอฟเฟกต์ (X)">ตัดทันที</button><button onclick="swBack()" ${swHist.length?'':'disabled'} title="กลับไปภาพก่อนหน้า (Backspace)">ย้อนกลับ</button></div><div class="r2"><select aria-label="เอฟเฟกต์เปลี่ยนภาพ" onchange="lvTr(this.value)">${TRS.map(([k,n])=>`<option value="${k}" ${tr.t===k?'selected':''}>${esc(n)}</option>`).join('')}${L.items.filter(x=>x.k==='video'&&x.src).map(x=>`<option value="sting:${esc(x.id)}" ${tr.t==='sting'&&tr.id===x.id?'selected':''}>คลิป: ${esc(x.name)}</option>`).join('')}</select><select aria-label="ความเร็ว" ${['mm','cut','sting'].includes(tr.t)?'disabled':''} onchange="lvTrMs(this.value)">${[300,500,1000,2000].map(v=>`<option value="${v}" ${(+tr.ms||500)===v?'selected':''}>${v/1000} วิ</option>`).join('')}</select></div><button class="blk ${L.pgm.blk?'on':''}" onclick="swBlk()" title="B">${L.pgm.blk?'เปิดภาพกลับ':'จอดำ'}</button>${swMan||swArm?'<button class="aq" onclick="swAuto()">กลับเข้าคิว</button>':''}</div>`);c._x=c._h+tr.t+(tr.id||'')+tr.ms+L.items.length+!!L.pgm.blk+swHist.length+!!swMan+!!swArm}}
  const bl=baseList();LVKEYS=bl.slice(0,9).map(x=>x.id);
  const FT=[['all','ทั้งหมด'],['sys','ระบบ'],['video','คลิป'],['pic','รูป']],fk=x=>x.sys?'sys':x.it.k==='video'?'video':'pic';
  swSet('swSrcH',`<b>แหล่งภาพ</b><span class="flt">${FT.map(([k,n])=>`<button class="${swF===k?'on':''}" onclick="swF='${k}';render()">${n}</button>`).join('')}</span><span class="seg"><button class="${swHot?'':'on'}" onclick="swHotT(false)">แตะ = เตรียมก่อน</button><button class="hot ${swHot?'on':''}" onclick="swHotT(true)">แตะ = ขึ้นจอเลย</button></span>`);
