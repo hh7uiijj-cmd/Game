@@ -1,8 +1,8 @@
 {
   "rules": {
-    "rooms":    { ".read": true, ".write": true },
-    "packs":    { ".read": true, ".write": true },
-    "backups":  { ".read": true, ".write": true },
-    "presence": { ".read": true, ".write": true }
+    "rooms":    { "$room": { ".read": true, ".write": true } },
+    "packs":    { "$name": { ".read": true, ".write": true } },
+    "backups":  { "$room": { ".read": true, ".write": true } },
+    "presence": { "$room": { ".read": true, ".write": true } }
   }
 }

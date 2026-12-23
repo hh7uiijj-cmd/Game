@@ -689,7 +689,7 @@ function listen(){try{es&&es.close()}catch(e){}
  es.addEventListener('patch',pull);
  es.addEventListener('cancel',()=>setNet('ถูกปฏิเสธ เช็ก Rules'));}
 function connectRemote(){const db=cDb.trim();if(!/^https:\/\/.+/.test(db)){netState='ใส่ Database URL ที่ขึ้นต้นด้วย https://';return render()}
- if(!cRoom.trim())cRoom=Math.random().toString(36).slice(2,8).toUpperCase();
+ if(!cRoom.trim())cRoom=gcRndRoom();
  R={db,room:cRoom.trim()};try{localStorage.setItem(RKEY,JSON.stringify(R))}catch(e){}
  log(`เชื่อมห้อง ${R.room}`);listen();listenL();pullL();setTimeout(()=>{if(R&&!R.viewer&&!adBusy&&catNq(evCatalog()))bkAll()},2500);render()}
 function disconnectRemote(){try{es&&es.close()}catch(e){}R=null;netState='';render()}
@@ -821,7 +821,7 @@ document.addEventListener('keydown',e=>{if(view!=='admin'||atab!=='play'||!S.cur
  else if(k==='y'||k==='n'){const ok=k==='y';if(c.phase==='answering'&&!hasChoices(q)){if(qType(q)==='parts'&&ok&&!pend(c).some(Boolean))return;judge(ok)}else if(c.phase==='steal'&&c.buzz[0]&&!hasChoices(q))judgeSteal(ok);else return;e.preventDefault()}
  else if(k==='enter'&&c.phase==='result'){endRound();e.preventDefault()}
  else if(k===' '&&qType(q)==='clue'&&c.phase!=='result'){nextClue();e.preventDefault()}});
-let packMsg='',packNames=null;
+let packMsg='',packNm='';
 const packDb=()=>((R&&R.db)||cDb||'').trim().replace(/\/+$/,'');
 function packClean(d){d=JSON.parse(JSON.stringify(d));(d.teams||[]).forEach(t=>t.score=0);d.history=[];d.logs=[];d.cur=null;d.show=null;
  (d.games||[]).forEach(g=>{g.status='free';(g.questions||[]).forEach(q=>{q.done=false;delete q.winner})});return d}
@@ -833,14 +833,11 @@ function packExport(){const b=new Blob([JSON.stringify(packBuild())],{type:'appl
 function packFile(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const pj=JSON.parse(r.result);if(pj&&pj.kind==='ft20-exam'){if(examImport(pj))toast('✓ นำเข้าข้อสอบแล้ว');return}const n=packImport(pj);packMsg=`นำเข้า ${n} รายการแล้ว (เพิ่มเป็นรายการใหม่ ไม่ทับของเดิม)`}catch(e){packMsg='นำเข้าไม่ได้: '+e.message}render()};r.readAsText(f)}
 function packSave(){const db=packDb(),nm=(($('packName')||{}).value||'').trim().replace(/[.#$\[\]\/]/g,'-');if(!db){packMsg='ใส่ Firebase Database URL ก่อน';return render()}if(!nm){packMsg='ตั้งชื่อชุดก่อน';return render()}
  packMsg='กำลังส่ง…';render();fetch(db+'/packs/'+encodeURIComponent(nm)+'.json',{method:'PUT',body:JSON.stringify(packBuild())}).then(r=>{packMsg=r.ok?`ส่งชุด “${nm}” ไปเก็บบนคลาวด์แล้ว`:'ส่งไม่ได้ ('+r.status+') เช็ก Rules';packNames=null;render()}).catch(()=>{packMsg='ส่งไม่ได้ (ออฟไลน์?)';render()})}
-function packList(){const db=packDb();if(!db){packMsg='ใส่ Firebase Database URL ก่อน';return render()}
- fetch(db+'/packs.json?shallow=true').then(r=>r.json()).then(v=>{packNames=v?Object.keys(v):[];packMsg=packNames.length?'':'ยังไม่มีชุดบนคลาวด์';render()}).catch(()=>{packMsg='โหลดรายการไม่ได้';render()})}
-function packLoad(nm){const db=packDb();fetch(db+'/packs/'+encodeURIComponent(nm)+'.json').then(r=>r.json()).then(p=>{try{const n=packImport(p);packMsg=`ดึงชุด “${nm}” มา ${n} รายการแล้ว (เพิ่มเป็นรายการใหม่)`}catch(e){packMsg='ดึงไม่ได้: '+e.message}render()}).catch(()=>{packMsg='ดึงไม่ได้';render()})}
+function packLoad(nm){const db=packDb();nm=String(nm||'').trim();if(!nm){packMsg='ใส่ชื่อชุดก่อน';return render()}packNm=nm;fetch(db+'/packs/'+encodeURIComponent(nm)+'.json').then(r=>r.json()).then(p=>{try{if(!p)throw Error('ไม่พบชุดชื่อนี้');const n=packImport(p);packMsg=`ดึงชุด “${nm}” มา ${n} รายการแล้ว (เพิ่มเป็นรายการใหม่)`}catch(e){packMsg='ดึงไม่ได้: '+e.message}render()}).catch(()=>{packMsg='ดึงไม่ได้';render()})}
 function packCard(){return `<section class="card"><h3>📦 ชุดเนื้อหา (ส่งไปรอไว้ล่วงหน้า)</h3>
  <p style="margin:0;color:var(--mute);font-size:14px">เก็บทุกรายการที่ทำไว้ (เกม คำถาม ทีม ป้าย ร้านคำใบ้ การออกแบบ) เป็นชุดสำเร็จรูป แล้วไปเปิดในเครื่องแอดมินวันงานได้ คะแนนและสถานะเกมจะเริ่มใหม่ ชุดที่นำเข้าจะเพิ่มเป็นรายการใหม่ ไม่ทับของเดิม</p>
  <div class="row"><button onclick="packExport()">⬇ ดาวน์โหลดเป็นไฟล์</button><label class="lbl" for="packIn" style="margin:0">นำเข้าจากไฟล์</label><input id="packIn" type="file" accept=".json,application/json" onchange="packFile(this.files[0])"></div>
- <div class="row"><input id="packName" placeholder="ชื่อชุด เช่น FT20" value="FT20" style="width:12em"><button onclick="packSave()">☁ ส่งขึ้นคลาวด์</button><button onclick="packList()">ดูชุดบนคลาวด์</button></div>
- ${packNames&&packNames.length?`<div class="row">${packNames.map(n=>`<button onclick="packLoad(decodeURIComponent('${encodeURIComponent(n)}'))">ดึง “${esc(n)}”</button>`).join('')}</div>`:''}
+ <div class="row"><input id="packName" placeholder="ชื่อชุด เช่น FT20" value="${esc(packNm||(packNm=gcRndRoom()))}" onchange="packNm=this.value" style="width:14em"><button onclick="packSave()">☁ ส่งขึ้นคลาวด์</button><button onclick="packLoad($('packName').value)">ดึงชุดชื่อนี้</button></div>
  ${packMsg?`<div style="font-size:13px;color:var(--accent)">${esc(packMsg)}</div>`:''}
  <div style="font-size:12px;color:var(--mute)">ส่งขึ้นคลาวด์ใช้ Firebase Realtime Database URL เดียวกับห้อง OBS (ที่ /packs) · รูปขนาดใหญ่ทำให้ชุดใหญ่ ควรย่อรูปก่อนใส่</div></section>`}
 const ownBoardCard=()=>`<section class="card"><h3>🏆 บอร์ดคะแนนของระบบนี้</h3><div style="font-size:13px;color:var(--mute);line-height:1.6">คะแนนทุกทีมอัปเดตบนบอร์ดนี้อัตโนมัติ ไม่ต้องเชื่อมเว็บอื่น · ใน OBS ให้เพิ่ม Browser Source ด้วยลิงก์ “บอร์ดคะแนน” จากการ์ดลิงก์ด้านบน (ต้องเชื่อมห้องก่อน)</div><div class="row"><button class="pri" onclick="go('board')">ดูบอร์ดคะแนน</button><button onclick="go('design')">ตั้งหน้าตาบอร์ด (ออกแบบ)</button></div></section>`;
