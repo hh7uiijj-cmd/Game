@@ -3,6 +3,7 @@
     "public": "public",
     "predeploy": ["node scripts/media-index.js"],
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "media/README.txt"],
+    "rewrites": [{ "source": "/switcher", "destination": "/quiz/index.html" }, { "source": "/switcher/**", "destination": "/quiz/index.html" }],
     "redirects": [{ "source": "/", "destination": "/quiz/", "type": 302 }],
     "headers": [
       { "source": "**/*.html", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },

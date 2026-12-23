@@ -134,6 +134,45 @@ html.viewer .gbar{display:none!important}
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}.agcard{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;background:rgba(255,255,255,.02)}.agpv{display:flex;justify-content:center;padding:16px 8px 12px;border-radius:10px;background:linear-gradient(#6b6f73,#3b3e41);--ags:11px}.agfl{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.agfl .pmf{flex:1;min-width:6em}
 .ske.agbox{background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important}.agwrap{display:flex!important;flex-direction:column;align-items:center;gap:.25em}.agwrap .agt{--ags:.5em;filter:drop-shadow(0 .1em .2em rgba(0,0,0,.35))}.agwrap .agt .agf{color:#111;text-shadow:none}.agwrap .skfs{font-size:.6em;color:#9f1717;font-weight:800}
 .exup{background:#fff!important;color:#111!important;font-weight:700;padding:8px 14px!important;border-radius:4px;cursor:pointer}
+/* ===== Switcher ===== */
+html.sw,html.sw body{height:100%;overflow:hidden;background:#0b0b0c!important}html.sw body{padding:0!important;margin:0}html.sw nav,html.sw #hb,html.sw #gbar{display:none!important}
+html.sw #v-switcher{box-sizing:border-box;width:100%;max-width:none;margin:0;--gr:#2fbf5f;--rd:#e1121e;height:100vh;height:100dvh;display:grid;grid-template:40px minmax(0,1fr)/minmax(0,1fr) clamp(270px,24vw,400px);gap:0 10px;padding:0 10px 8px;color:#eee;font-size:14px}
+html.sw #v-switcher button{font-family:inherit;font-size:13px!important;font-weight:600;padding:6px 10px!important;border-radius:6px!important;background:#1d1d20!important;border:1px solid #333!important;color:#eee!important;min-height:0;box-shadow:none!important;transform:none!important}
+html.sw #v-switcher button:hover:not(:disabled){background:#2b2b30!important}html.sw #v-switcher button:disabled{opacity:.38}
+html.sw #v-switcher button:focus-visible,html.sw #v-switcher select:focus-visible{outline:2px solid #8ab4ff!important;outline-offset:1px}
+#swTop{grid-column:1/-1;display:flex;align-items:center;gap:8px;min-width:0}#swTop .brand{font-size:15px;margin-right:4px}#swTop .swg{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#9a9aa0;font-size:12.5px}
+#swTop .swc{white-space:nowrap;font-size:12.5px!important;color:#b9b9c0!important;display:inline-flex;align-items:center;gap:6px}#swTop .swc::before{content:'';width:8px;height:8px;border-radius:50%;background:#777}#swTop .swc.ok::before{background:#2fbf5f}#swTop .swc.warn::before{background:#f0b429}#swTop .swc.bad::before{background:#ff4d5a}
+.swclock{font:700 17px/1 'Chakra Petch',monospace;font-variant-numeric:tabular-nums;color:#fff}
+.swmain{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px}
+.swmons{display:grid;grid-template-columns:minmax(0,1fr) 164px minmax(0,1fr);gap:10px;max-width:calc((46vh - 26px)*3.5556 + 184px);width:100%;margin:0 auto}
+html.sw .swmons .mon{border-radius:6px;border-width:3px!important;max-width:none!important;width:auto!important;justify-self:stretch!important;box-shadow:none!important}html.sw .mpv{border-color:var(--gr)!important}html.sw .mpg{border-color:var(--rd)!important}
+html.sw .swmons .mlab{position:static;display:flex;align-items:center;gap:8px;height:26px;padding:0 8px;font:600 13px 'Kanit',sans-serif!important;letter-spacing:0!important;border-radius:0}html.sw .mpv .mlab{background:var(--gr)!important;color:#04170a!important}html.sw .mpg .mlab{background:var(--rd)!important;color:#fff!important}
+.mlab>span:first-child{display:flex;gap:8px;min-width:0;overflow:hidden;white-space:nowrap}#swPvL>span,#swPgL>span{opacity:.8;flex:none}.mlab b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.swtime{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.swtime.low{background:#fff;color:#c00;padding:0 6px;border-radius:4px}.swtime.end{background:#fff;color:#c00;padding:0 6px;border-radius:4px}
+.swctl{display:flex;flex-direction:column;gap:6px;min-height:0}html.sw #v-switcher .swtake{flex:1;min-height:64px;background:var(--gr)!important;border:0!important;color:#04170a!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border-radius:10px!important}
+.swtake b{font-size:clamp(24px,2.3vw,38px);line-height:1.15}.swtake small{font-size:12px;opacity:.8}html.sw #v-switcher .swtake:hover:not(:disabled){background:#4fdc80!important}html.sw #v-switcher .swtake:active{background:#fff!important}html.sw #v-switcher .swtake.bad{background:#f0b429!important}
+html.sw #v-switcher .swtake.call{animation:swcall 1s infinite}@keyframes swcall{50%{box-shadow:0 0 0 5px rgba(255,255,255,.85)}}@media(prefers-reduced-motion:reduce){html.sw #v-switcher .swtake.call{animation:none;outline:4px solid #fff}}
+.swx{display:flex;flex-direction:column;gap:6px}.swx .r2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.swx .r2+.r2{grid-template-columns:1.35fr 1fr}.swx select{min-width:0;width:100%;font-size:12.5px;padding:5px 4px;background:#1d1d20;color:#eee;border:1px solid #333;border-radius:6px}
+html.sw #v-switcher .swx .blk.on{background:#fff!important;color:#000!important}html.sw #v-switcher .swx button{padding:6px 4px!important;white-space:nowrap}html.sw #v-switcher .swx .aq{border-color:var(--gr)!important;color:#7fe5a1!important}
+.swsrc{min-height:0;display:flex;flex-direction:column}.swh{display:flex;align-items:center;gap:8px;min-height:32px;margin-bottom:4px}.swh .w,.swr .w{color:#f0b429;font-size:12px}
+.flt{display:inline-flex;gap:2px}html.sw #v-switcher .flt button{background:none!important;border-color:transparent!important;color:#9a9aa0!important;padding:4px 8px!important;font-size:12.5px!important}html.sw #v-switcher .flt .on{color:#fff!important;border-color:#444!important}
+.seg{display:inline-flex;margin-left:auto}html.sw #v-switcher .seg button{border-radius:0!important;padding:4px 10px!important;font-size:12.5px!important}html.sw #v-switcher .seg button:first-child{border-radius:6px 0 0 6px!important}html.sw #v-switcher .seg button:last-child{border-radius:0 6px 6px 0!important}html.sw #v-switcher .seg .on{background:var(--gr)!important;color:#04170a!important}html.sw #v-switcher .seg .hot.on{background:var(--rd)!important;color:#fff!important}
+.swgrid{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:8px;align-content:start;grid-auto-rows:max-content;padding:2px}
+html.sw #v-switcher .swcard{padding:0!important;border:3px solid #2a2a2e!important;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;text-align:left;border-radius:8px!important}html.sw #v-switcher .swcard.pv{border-color:var(--gr)!important}html.sw #v-switcher .swcard.pg{border-color:var(--rd)!important}
+.swth{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;background:#050505;overflow:hidden}.swth img,.swth video{width:100%;height:100%;object-fit:cover;pointer-events:none}.swth .svi{width:28px;height:28px;color:#8b8b93}.swth kbd{position:absolute;left:4px;top:4px;background:rgba(0,0,0,.75);color:#fff;border-radius:4px;padding:0 6px;font:700 12px/18px 'Chakra Petch',monospace}.swth em{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.75);font:600 11px/16px 'Kanit';padding:0 5px;border-radius:3px;color:#fff}
+.swcard>b{font-size:12.5px;padding:4px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}.swcard.pg>b{background:var(--rd)}.swcard.pv:not(.pg)>b{background:var(--gr);color:#04170a}.swcard.nf .swth{opacity:.45}.swcard>i{font:500 11px 'Kanit';color:#f0b429;padding:0 7px 4px;margin-top:-3px}
+.swfx{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;border-top:1px solid #26262a;padding-top:6px}.swfx>div{display:flex;align-items:flex-start;gap:8px;min-width:0}.swfx>div>b{font-size:12.5px;color:#9a9aa0;padding-top:6px;white-space:nowrap}.swos{display:flex;flex-wrap:wrap;gap:6px;max-height:74px;overflow:auto}
+html.sw #v-switcher .swo{display:inline-flex;align-items:center;gap:6px;position:relative;overflow:hidden}.swo .svi{width:15px;height:15px}html.sw #v-switcher .swo.on{background:var(--rd)!important;border-color:var(--rd)!important;color:#fff!important}html.sw #v-switcher .swo.add{border-style:dashed!important;color:#9a9aa0!important}html.sw #v-switcher .swo.dn{background:#fff!important;color:#000!important}.swo u{position:absolute;left:0;bottom:0;height:3px;background:#fff}
+.swrd{min-height:0;display:flex;flex-direction:column;background:#131315;border-radius:8px;padding:4px 8px 8px}html.sw #v-switcher .swh>button{padding:4px 10px!important}html.sw #v-switcher .swh .arm{background:#f0b429!important;color:#000!important}.swrl{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:3px}
+.swr{border-radius:6px;border-left:4px solid transparent}.swr.ar{border-left-color:var(--gr);background:#12291a}.swr.on{border-left-color:var(--rd);background:#34090d}
+html.sw #v-switcher .swr>button{width:100%;display:flex;align-items:center;gap:8px;text-align:left;background:none!important;border:0!important;padding:5px 8px!important}html.sw #v-switcher .swr>button:hover{background:rgba(255,255,255,.07)!important}.swr .n{width:20px;text-align:right;font:700 14px 'Chakra Petch',monospace;color:#9a9aa0;flex:none}.swr .svi{width:16px;height:16px;flex:none;opacity:.7}.swr .x{flex:1;min-width:0;display:flex;flex-direction:column}.swr .x b{font-size:13.5px;font-weight:600;line-height:1.3}.swr .x small{font-size:11.5px;color:#9a9aa0;font-weight:400}.swr.past:not(.ar) .x,.swr.past:not(.ar) .n{opacity:.5}
+.swr em{font:700 11px 'Kanit';padding:2px 7px;border-radius:4px;flex:none}.swr em.a{background:var(--rd);color:#fff}.swr em.p{background:var(--gr);color:#04170a}.swr .subs{display:flex;flex-wrap:wrap;gap:4px;padding:0 8px 8px 36px}html.sw #v-switcher .subs button{padding:2px 0!important;width:28px;font-size:12px!important}html.sw #v-switcher .subs .nf{opacity:.45;border-style:dashed!important}html.sw #v-switcher .subs .ar{background:var(--gr)!important;color:#04170a!important;opacity:1}html.sw #v-switcher .subs .on{background:var(--rd)!important;color:#fff!important;opacity:1}
+.swkeys{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center}.swkeys kbd{background:#2a2a2e;border-radius:4px;padding:2px 8px;font:600 13px 'Kanit'}
+.swempty{padding:20px 8px;text-align:center;color:#b9b9c0}html.sw #v-switcher .swgo{background:var(--gr)!important;color:#04170a!important;font-size:15px!important;padding:10px 18px!important}
+.swdr{position:fixed;top:40px;right:0;bottom:0;width:clamp(420px,calc(100vw - 606px),780px);background:#161618;border-left:1px solid #333;z-index:40;display:none;flex-direction:column}.swdr.open{display:flex}.swdh{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid #2a2a2e}html.sw #v-switcher .swdh .on{background:#fff!important;color:#000!important}.swdh .cl{margin-left:auto}.swdb{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:14px}.swdb .card{flex:none}
+html.sw #v-switcher #swTop>button.on{background:#fff!important;color:#000!important}
+#v-program::after{content:'';position:fixed;inset:0;background:#000;opacity:0;transition:opacity .5s;pointer-events:none;z-index:99}#v-program.ftb::after{opacity:1}
+@media(max-width:900px){html.sw,html.sw body{overflow:auto;height:auto}html.sw #v-switcher{display:flex;flex-direction:column;height:auto;gap:10px}#swTop{flex-wrap:wrap;padding-top:8px}.swmons{grid-template-columns:1fr 1fr}.swctl{grid-column:1/-1;order:3}.swtake{min-height:76px!important}.swgrid,.swrl{overflow:visible}.swfx{grid-template-columns:1fr}.swdr{top:0;width:100vw}}
 .gbar button{background:rgba(0,0,0,.65);color:#fff;border:1px solid rgba(255,255,255,.3);font-size:13px;padding:7px 12px;border-radius:8px}
 .skin-cv{position:absolute;inset:0;overflow:hidden;background:#111}.skbg{position:absolute;inset:0;background-size:100% 100%;display:flex;align-items:center;justify-content:center}.skload{font:600 34px Kanit,sans-serif;color:#777}
 .ske{position:absolute;display:flex;align-items:center;box-sizing:border-box;padding:6px 18px;line-height:1.32;overflow:hidden;overflow-wrap:anywhere;white-space:pre-wrap;letter-spacing:0}
@@ -555,7 +594,7 @@ svg.svi.m1{color:#f5c542}svg.svi.m2{color:#cfd4dc}svg.svi.m3{color:#d38b4a}
 <button id="t-board" onclick="go('board')">บอร์ดคะแนน</button>
 <button id="t-scene" onclick="go('scene')">ฉากรวม OBS</button>
 <button id="t-design" onclick="go('design')">ออกแบบ</button>
-<button id="t-live" onclick="go('live')" class="livetab">● คุมไลฟ์</button>
+<button id="t-live" onclick="window.open(quizBase()+'?view=switcher','quiz-switcher')" class="livetab" title="เปิดหน้าคุมจอในแท็บใหม่">Switcher คุมจอ</button>
 <span id="net" style="font-size:13px"></span>
 <button id="t-clear" onclick="setClear(true)" title="ซ่อนเมนูและทำพื้นหลังโปร่งใส">พื้นหลังโปร่งใส</button>
 </nav>
@@ -568,8 +607,13 @@ svg.svi.m1{color:#f5c542}svg.svi.m2{color:#cfd4dc}svg.svi.m3{color:#d38b4a}
 <main id="v-design" hidden></main>
 <main id="v-live" hidden></main>
 <main id="v-program" hidden></main>
+<main id="v-switcher" hidden></main>
 
 <script>
+// SW = เปิดเป็นหน้า Switcher (คุมจออย่างเดียว ไม่เขียนข้อมูลเกม)
+const SW=(()=>{const q=new URLSearchParams(location.search);return !q.has('mon')&&(q.get('view')?q.get('view')==='switcher':/\/switcher\/?(index\.html)?$/.test(location.pathname))})();
+const quizBase=()=>location.href.split(/[?#]/)[0].replace(/\/switcher\/?(index\.html)?$/,'/quiz/');
+var bcAt=0,RCEV='',trOver=null;const isLv=()=>view==='live'||view==='switcher';
 const KEY='quiz-v2';
 const seed=()=>({
  teams:[{id:'t1',name:'ทีม A',score:0},{id:'t2',name:'ทีม B',score:0},{id:'t3',name:'ทีม C',score:0},{id:'t4',name:'ทีม D',score:0}],
@@ -584,9 +628,9 @@ const seed=()=>({
  history:[], logs:[]
 });
 let S; try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){} if(!S)S=seed();
-let bc; try{bc=new BroadcastChannel(KEY);bc.onmessage=e=>{S=e.data;render()}}catch(e){}
+let bc; try{bc=new BroadcastChannel(KEY);bc.onmessage=e=>{S=e.data;if(SW){bcAt=Date.now();try{EV=JSON.parse(localStorage.getItem(EKEY))||EV;Object.keys(ECAT).forEach(k=>delete ECAT[k])}catch(_){}}render()}}catch(e){}
 let undoStack=[];
-let saveT=0;function flushSave(){clearTimeout(saveT);saveT=0;try{bkSched()}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} try{bc&&bc.postMessage(S)}catch(e){} pushRemote(); pushBoard()}
+let saveT=0;function flushSave(){if(SW){clearTimeout(saveT);saveT=0;return}clearTimeout(saveT);saveT=0;try{bkSched()}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} try{bc&&bc.postMessage(S)}catch(e){} pushRemote(); pushBoard()}
 function save(snap=true){render();if(!saveT)saveT=setTimeout(flushSave,60)}
 addEventListener('pagehide',()=>{if(saveT)flushSave()});addEventListener('beforeunload',()=>{if(saveT)flushSave()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&saveT)flushSave()});
 // ---------- ซิงก์ผ่าน Firebase Realtime Database (สำหรับ OBS / เครื่องอื่น) ----------
@@ -597,10 +641,11 @@ const rUrl=()=>R.db.replace(/\/+$/,'')+'/rooms/'+encodeURIComponent(R.room)+'.js
 function setNet(s){netState=s;const el=$('net');if(el){el.textContent=s==='ok'?'● ออนไลน์':s?'● '+s:'';el.style.color=s==='ok'?'var(--good)':'var(--bad)'}}
 function pushRemote(){if(!R||R.viewer)return;clearTimeout(pushT);pushT=setTimeout(()=>{
  hbPT=Date.now();fetch(aqs(rUrl()),{method:'PUT',body:JSON.stringify({s:JSON.stringify(S),by:myId,t:hbPT,cat:evCatalog(),ev:EV.cur})})
- .then(r=>setNet(r.ok?'ok':r.status===401||r.status===403?'ถูกปฏิเสธ — เช็ก Rules ของฐานข้อมูล':'บันทึกไม่ได้ ('+r.status+') เช็ก Rules')).catch(()=>setNet('ส่งข้อมูลไม่ได้'))},120)}
+ 
+ .then(r=>{sDirty=r.ok?0:1;setNet(r.ok?'ok':r.status===401||r.status===403?'ถูกปฏิเสธ — เช็ก Rules ของฐานข้อมูล':'บันทึกไม่ได้ ('+r.status+') เช็ก Rules')}).catch(()=>{sDirty=1;setNet('ส่งข้อมูลไม่ได้')})},120)}
 function pull(){fetch(rUrl()).then(r=>r.json()).then(apply).catch(()=>{})}
-function apply(v){if(v&&v.t)hbGT=v.t;if(v&&v.cat)RCAT=v.cat;if(!v||!v.s){if(R&&!R.viewer)pushRemote();return}if(v.by===myId)return;
- try{S=JSON.parse(v.s);try{localStorage.setItem(KEY,v.s)}catch(e){}render()}catch(e){}}
+function apply(v){if(v&&v.t)hbGT=v.t;if(v&&v.cat)RCAT=v.cat;if(v&&v.ev)RCEV=v.ev;if(SW&&Date.now()-bcAt<4000)return;if(!v||!v.s){if(R&&!R.viewer)pushRemote();return}if(v.by===myId)return;
+ try{S=JSON.parse(v.s);if(!SW)try{localStorage.setItem(KEY,v.s)}catch(e){}render()}catch(e){}}
 function listen(){try{es&&es.close()}catch(e){}
  try{es=new EventSource(rUrl())}catch(e){setNet('เชื่อมต่อไม่ได้');return}
  es.onopen=()=>setNet('ok');es.onerror=()=>setNet('กำลังเชื่อมต่อใหม่…');
@@ -612,7 +657,7 @@ function connectRemote(){const db=cDb.trim();if(!/^https:\/\/.+/.test(db)){netSt
  R={db,room:cRoom.trim()};try{localStorage.setItem(RKEY,JSON.stringify(R))}catch(e){}
  log(`เชื่อมห้อง ${R.room}`);listen();listenL();pullL();render()}
 function disconnectRemote(){try{es&&es.close()}catch(e){}R=null;netState='';render()}
-function linkFor(v,clear){const base=location.href.split(/[?#]/)[0];
+function linkFor(v,clear){const base=quizBase();
  return `${base}?view=${v}${clear?'&clear=1':''}&room=${encodeURIComponent(R.room)}&db=${encodeURIComponent(R.db)}`}
 function copyLink(id){const el=$(id);const done=()=>{const b=$(id+'-b');if(b){b.textContent='คัดลอกแล้ว';setTimeout(()=>b.textContent='คัดลอก',1500)}};
  const fb=()=>{el.focus();el.select()};
@@ -624,7 +669,7 @@ function obsCard0(){
   <label class="lbl" for="cRoom">รหัสห้อง (เว้นว่างให้สุ่ม)</label><input id="cRoom" value="${esc(cRoom)}" oninput="cRoom=this.value" placeholder="เช่น FT20">
   ${netState&&netState!=='ok'?`<div style="color:var(--bad);font-size:13px">${esc(netState)}</div>`:''}
   <div class="row"><button class="pri" onclick="connectRemote()">เชื่อมต่อและสร้างลิงก์</button></div></section>`;
- const L=[['lpg','📺 จอไลฟ์ Program · โปร่งใส (ใช้คู่กับหน้าคุมไลฟ์ — ใส่ใน OBS อันเดียวพอ)','program',1],['llv','🎛 หน้าคุมไลฟ์ (เปิดบนเครื่องคนคุมไลฟ์)','live',0],['lsc','ฉากรวม · โปร่งใส (แนะนำสำหรับ OBS: จอเกม + บอร์ดคะแนนในที่เดียว)','scene',1],['lsc2','ฉากรวม · พื้นทึบ','scene',0],['ls','จอเกม · โปร่งใส (OBS)','stage',1],['lb','บอร์ดคะแนน · โปร่งใส (OBS)','board',1],['ls2','จอเกม · พื้นทึบ (โปรเจกเตอร์)','stage',0],['lb2','บอร์ดคะแนน · พื้นทึบ','board',0]];
+ const L=[['lpg','📺 จอไลฟ์ Program · โปร่งใส (ใช้คู่กับหน้าคุมไลฟ์ — ใส่ใน OBS อันเดียวพอ)','program',1],['llv','🎛 Switcher คุมจอ (เปิดบนเครื่องคนคุมจอ)','switcher',0],['lsc','ฉากรวม · โปร่งใส (แนะนำสำหรับ OBS: จอเกม + บอร์ดคะแนนในที่เดียว)','scene',1],['lsc2','ฉากรวม · พื้นทึบ','scene',0],['ls','จอเกม · โปร่งใส (OBS)','stage',1],['lb','บอร์ดคะแนน · โปร่งใส (OBS)','board',1],['ls2','จอเกม · พื้นทึบ (โปรเจกเตอร์)','stage',0],['lb2','บอร์ดคะแนน · พื้นทึบ','board',0]];
  return `<section class="card"><div class="row"><h3 style="margin-right:auto">ลิงก์สำหรับ OBS</h3><span class="pill" style="color:var(--accent)">ห้อง ${esc(R.room)}</span></div>
   ${L.map(([id,name,v,c])=>`<label class="lbl" for="${id}">${name}</label><div class="row"><input id="${id}" readonly value="${esc(linkFor(v,c))}" style="flex:1" onclick="this.select()"><button id="${id}-b" onclick="copyLink('${id}')">คัดลอก</button></div>`).join('')}
   <div style="font-size:13px;color:var(--mute)">OBS: เพิ่ม Source → Browser → วางลิงก์ · ตั้ง Width 1920 Height 1080</div>
@@ -654,7 +699,7 @@ async function bdGoogle(silent){try{
  U.onAuthStateChanged(auth,async u=>{if(!u)return;bdUser=u;bdTok=await u.getIdToken();const n=await bdLoadLists();if(Object.values(BD.tmap).some(Boolean)){BD.on=true;bdSave()}
   bdMsg(`เชื่อมแล้ว · ${u.email} · พบ ${BD.sbG.length} เกม ${BD.sbT.length} ทีม${n?` · จับคู่ตามชื่ออัตโนมัติ ${n} รายการ`:''}`);render();pushBoard()});
  }catch(e){if(!silent)bdMsg('เข้าสู่ระบบ Google ไม่ได้: '+(e.code||e.message))}}
-if(!/[?&]view=/.test(location.search)&&/\.web\.app$|\.firebaseapp\.com$/.test(location.hostname))setTimeout(()=>bdGoogle(true),500);
+if(!SW&&!/[?&]view=/.test(location.search)&&/\.web\.app$|\.firebaseapp\.com$/.test(location.hostname))setTimeout(()=>bdGoogle(true),500);
 async function bdCreateMissing(){if(!bdTok)return bdMsg('ล็อกอินก่อน');
  const H={'Content-Type':'application/json',Authorization:'Bearer '+bdTok};let nt=0,ng=0;
  const put=async(col,id,f)=>{const q=Object.keys(f).map(k=>'updateMask.fieldPaths='+k).join('&');const r=await fetch(`${fsBase()}/${col}/${id}?${q}`,{method:'PATCH',headers:H,body:JSON.stringify({fields:f})});if(!r.ok)throw new Error(col+' '+r.status)};
@@ -772,7 +817,7 @@ const G=id=>S.games.find(g=>g.id===id), T=id=>S.teams.find(t=>t.id===id);
 const curQ=()=>S.cur&&G(S.cur.gid).questions.find(q=>q.id===S.cur.qid);
 let view='admin',selGame='g1',confirmReset=null,confirmAll=false;
 function pulse(id,c,ms){const e=$(id);if(!e)return;e.classList.remove(c);void e.offsetWidth;e.classList.add(c);clearTimeout(e._pt);e._pt=setTimeout(()=>e.classList.remove(c),ms)}
-function go(v){view=v;if(v!=='stage')gMode(false);setTimeout(()=>pulse('v-'+v,'anim',700));['admin','stage','board','scene','design','live','program'].forEach(x=>{$('v-'+x).hidden=x!==v;$('t-'+x)?.classList.toggle('on',x===v)});render()}
+function go(v){view=v;if(v!=='stage')gMode(false);setTimeout(()=>pulse('v-'+v,'anim',700));['admin','stage','board','scene','design','live','program','switcher'].forEach(x=>{$('v-'+x).hidden=x!==v;$('t-'+x)?.classList.toggle('on',x===v)});render()}
 
 function award(tid,pts,why){const t=T(tid);t.score+=pts;
  S.history.push({gid:S.cur.gid,qid:S.cur.qid,tid,pts,why,at:Date.now()})}
@@ -1153,7 +1198,7 @@ function ftRosterApply(){if(S.cur){toast('จบคำถามที่กำ�
  toast(n?'✓ ใส่รายชื่อแล้ว '+n+' รายการ':'ไม่พบรายการชื่อ “ปีที่ 1 / ปีที่ 2”');render()}
 function ftRosterAuto(){const yr=ftYear(evCur().name);if(!yr||S.cur)return;if(S.teams.length&&S.teams.every(t=>/^ผู้แข่งขัน \d+$/.test(t.name))&&ftTeams(S,yr))tileSave()}
 function agentTag(t,i,cls){if(!t)return '';const yr=ftYear(evCur().name),c=yr===1?'r':yr===2?'k':(i%2?'r':'k');return `<span class="agt ${c} ${cls||''}">${t.code?`<span class="agc"><i>AGENT ${esc(t.code)}</i></span>`:''}<span class="agn"><i>${esc(t.name)}</i></span>${t.full?`<span class="agf">${esc(t.full)}</span>`:''}</span>`}
-setTimeout(()=>{try{if(!MON&&!(R&&R.viewer)){const b=S.teams.map(t=>t.name).join();ftRosterAuto();if(S.teams.map(t=>t.name).join()!==b)render()}}catch(e){}},0);
+setTimeout(()=>{try{if(!MON&&!SW&&!(R&&R.viewer)){const b=S.teams.map(t=>t.name).join();ftRosterAuto();if(S.teams.map(t=>t.name).join()!==b)render()}}catch(e){}},0);
 function teamSet(id,k,v){const t=T(id);if(!t)return;v=String(v).trim();if(k==='name'&&!v)return render();commit(()=>t[k]=v,'แก้ข้อมูลผู้เข้าแข่งขัน')}
 
 // ===== ระบบเกมตามสไลด์ Canva FT20 (ปีที่ 1 / ปีที่ 2) =====
@@ -1673,7 +1718,7 @@ document.addEventListener('pointermove',e=>{if(!drag)return;
 document.addEventListener('pointerup',()=>{if(!drag)return;const d=drag;drag=null;const r=v=>Math.round(v*2)/2;
  if(d.mode==='move'&&d.nx!=null){setTheme(d.k+'X',r(d.nx));setTheme(d.k+'Y',r(d.ny));renderDesign()}
  else if(d.mode==='size'&&d.nw!=null){setTheme(d.k+'W',r(d.nw));renderDesign()}});
-function render(){if(SKD)return;if(typeof gateDraw==='function')gateDraw();if(typeof gateNeed==='function'&&gateNeed())return;applyTheme();if(view==='admin'){const a=document.activeElement?.id;renderAdmin();if(a&&$(a))$(a).focus()}if(view==='stage')renderStage();if(view==='board')renderBoard();if(view==='scene')renderScene();if(view==='design')renderDesign();if(view==='program')renderProgram();if(view==='live')renderLive();tick();try{iconize(document.body)}catch(e){}if(view==='admin'&&(atab==='skin'||atab==='play')&&skOn()){fitScene();skFit()}}
+function render(){if(SKD)return;if(typeof gateDraw==='function')gateDraw();if(typeof gateNeed==='function'&&gateNeed())return;applyTheme();if(view==='admin'){const a=document.activeElement?.id;renderAdmin();if(a&&$(a))$(a).focus()}if(view==='stage')renderStage();if(view==='board')renderBoard();if(view==='scene')renderScene();if(view==='design')renderDesign();if(view==='program')renderProgram();if(view==='switcher')renderSwitcher();if(view==='live')renderLive();tick();try{iconize(document.body)}catch(e){}if(view==='admin'&&(atab==='skin'||atab==='play')&&skOn()){fitScene();skFit()}}
 function tick(){const c=S.cur;if(!c||(!c.timerEnd&&c.paused==null))return;const s=c.timerEnd?Math.max(0,Math.ceil((c.timerEnd-Date.now())/1000)):Math.ceil(c.paused/1000);
  document.querySelectorAll(view==='admin'?'#admTimer,#stTimer,.sk-timer':'#stTimer,.sk-timer').forEach(el=>{el.textContent=c.timerEnd?(s>0?s+' วิ':'หมดเวลา'):'⏸ '+s+' วิ';el.style.color=s<=5?'var(--bad)':''})}
 setInterval(tick,250);
@@ -1887,9 +1932,13 @@ const lUrl=p=>R.db.replace(/\/+$/,'')+'/rooms/'+encodeURIComponent(R.room+p)+'.j
 const itemOf=id=>L.items.find(x=>x.id===id);
 function saveL(){L.t=Date.now();setTimeout(rdCueCheck);try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}try{bcL&&bcL.postMessage(L)}catch(e){}pushL();render()}
 function commitL(fn,msg){fn();if(msg)lvMsg=msg;saveL()}
-function pushL(){if(!R||MON)return;fetch(aqs(lUrl('-live')),{method:'PUT',body:JSON.stringify({s:JSON.stringify(L),by:myId,t:Date.now()})}).then(r=>{if(!r.ok)setNet(r.status===401||r.status===403?'ถูกปฏิเสธ — เช็ก Rules ของฐานข้อมูล':'ส่งไลฟ์ไม่ได้ ('+r.status+')');else if(netState!=='ok')setNet('ok')}).catch(()=>setNet('ส่งข้อมูลไลฟ์ไม่ได้'))}
+var lBusy=0,lDirty=0,sDirty=0;
+// ส่งทีละคำสั่ง (กันลำดับสลับ) · ส่งไม่ถึงจะลองใหม่ทุก 2 วิ จนกว่าจอจะได้รับ
+function pushL(){if(!R||MON)return;if(lBusy){lDirty=1;return}lBusy=1;lDirty=0;let bad=0;const ab=new AbortController(),to=setTimeout(()=>ab.abort(),6000);
+ fetch(aqs(lUrl('-live')),{method:'PUT',signal:ab.signal,body:JSON.stringify({s:JSON.stringify(L),by:myId,t:Date.now()})}).then(r=>{if(!r.ok){bad=1;setNet(r.status===401||r.status===403?'ถูกปฏิเสธ — เช็ก Rules ของฐานข้อมูล':'ส่งไลฟ์ไม่ได้ ('+r.status+')')}else if(netState!=='ok')setNet('ok')}).catch(()=>{bad=1;setNet('ส่งคำสั่งไม่ถึงจอ — กำลังส่งซ้ำ')}).finally(()=>{clearTimeout(to);lBusy=0;if(bad)lDirty=1;else if(lDirty)pushL();if(view==='switcher')render()})}
+setInterval(()=>{if(R&&!MON&&!lBusy&&lDirty&&isLv())pushL();if(sDirty&&R&&!R.viewer){sDirty=0;pushRemote()}},2000);
 function applyLobj(o,keep){if(!o||!o.pgm)return;if(!keep&&o.t&&L.t&&o.t<L.t)return;L=Object.assign(LDEF(),o);if(keep&&!MON){try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}}rdCueCheck();render()}
-function applyL(v){if(!v||!v.s){if(view==='live')pushL();return}if(v.by===myId)return;try{applyLobj(JSON.parse(v.s),1)}catch(e){}}
+function applyL(v){if(!v||!v.s){if(isLv())pushL();return}if(v.by===myId||(SW&&(lDirty||lBusy)))return;try{applyLobj(JSON.parse(v.s),1)}catch(e){}}
 function pullL(){if(!R)return;fetch(lUrl('-live')).then(r=>r.json()).then(applyL).catch(()=>{})}
 function listenL(){if(!R||MON)return;try{esL&&esL.close()}catch(e){}
  try{esL=new EventSource(lUrl('-live'))}catch(e){return}
@@ -1966,7 +2015,7 @@ function dgStart(){const r=DG.t.getBoundingClientRect(),gh=DG.t.cloneNode(true);
  document.body.appendChild(gh);DG.gh=gh;DG.on=true;DG.t.classList.add('dgph');document.body.classList.add('dragging')}
 function dgEnd(ok){if(!DG)return;clearTimeout(DG.tm);const d=DG;DG=null;if(!d.on)return;d.gh.remove();d.t.classList.remove('dgph');document.body.classList.remove('dragging');DGend=Date.now();
  if(ok){const g=d.g.dataset.g,ids=[...d.g.children].map(x=>x.dataset.id).filter(Boolean),cur=grpList(g).map(x=>x.id);if(ids.length===cur.length&&ids.join()!==cur.join()){lvOrdSet(g,ids);return}}render()}
-document.addEventListener('pointerdown',e=>{if(e.button||view!=='live'||DG)return;const t=e.target.closest&&e.target.closest('[data-g]>[data-id]');if(!t)return;
+document.addEventListener('pointerdown',e=>{if(e.button||!isLv()||DG)return;const t=e.target.closest&&e.target.closest('[data-g]>[data-id]');if(!t)return;
  const g=t.parentElement,hd=g.dataset.handle==='1',grip=!!e.target.closest('.grip');if(hd&&!grip||!hd&&lvLock||e.target.closest('input,select,textarea,label'))return;
  DG={t,g,x:e.clientX,y:e.clientY,on:false,pid:e.pointerId,lp:e.pointerType!=='mouse'&&!grip};
  if(DG.lp)DG.tm=setTimeout(()=>{if(DG&&!DG.on&&DG.t.isConnected){dgStart();try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}}},380)});
@@ -1984,9 +2033,9 @@ document.addEventListener('contextmenu',e=>{if(DG)e.preventDefault()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&DG&&DG.on){e.preventDefault();e.stopImmediatePropagation();dgEnd(0)}},true);
 // วางไฟล์จากคอม (กันเบราว์เซอร์เปิดไฟล์ทับหน้าคุมไลฟ์ด้วย)
 const hasF=e=>e.dataTransfer&&[...(e.dataTransfer.types||[])].includes('Files');
-document.addEventListener('dragover',e=>{if(view!=='live'||!hasF(e))return;e.preventDefault();const z=e.target.closest&&e.target.closest('[data-drop]');document.querySelectorAll('.dov').forEach(x=>x!==z&&x.classList.remove('dov'));z&&z.classList.add('dov')});
+document.addEventListener('dragover',e=>{if(!isLv()||!hasF(e))return;e.preventDefault();const z=e.target.closest&&e.target.closest('[data-drop]');document.querySelectorAll('.dov').forEach(x=>x!==z&&x.classList.remove('dov'));z&&z.classList.add('dov')});
 document.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.querySelectorAll('.dov').forEach(x=>x.classList.remove('dov'))});
-document.addEventListener('drop',e=>{if(view!=='live'||!hasF(e))return;e.preventDefault();const z=e.target.closest&&e.target.closest('[data-drop]');document.querySelectorAll('.dov').forEach(x=>x.classList.remove('dov'));if(e.dataTransfer.files.length)lvAddFiles(e.dataTransfer.files,z?z.dataset.drop:'base')});
+document.addEventListener('drop',e=>{if(!isLv()||!hasF(e))return;e.preventDefault();const z=e.target.closest&&e.target.closest('[data-drop]');document.querySelectorAll('.dov').forEach(x=>x.classList.remove('dov'));if(e.dataTransfer.files.length)lvAddFiles(e.dataTransfer.files,z?z.dataset.drop:'base')});
 // ---- จอ PROGRAM (สิ่งที่ OBS เห็น) ----
 let PG={src:null,html:'',force:0};
 function baseHtml(st){const s=st.src||'none';
@@ -2011,9 +2060,12 @@ function ovHtml(k,id){const it=itemOf(id);if(!it)return '';const u=srcUrl(it.src
  return ''}
 function setOv(el,key,html){if(!el)return;if(el.dataset.k!==key){el.dataset.k=key;if(key){el.innerHTML=html;el.dataset.h=html;el.classList.remove('on');void el.offsetWidth;el.classList.add('on')}else{el.classList.remove('on');setTimeout(()=>{if(!el.dataset.k){el.innerHTML='';el.dataset.h=''}},450)}}
  else if(key&&el.dataset.h!==html){el.innerHTML=html;el.dataset.h=html}}
+// โหลดคลิป/รูปถัดไปรอไว้ก่อน กดขึ้นจอแล้วภาพมาทันที
+var pgP=null;function pgPre(){const it=itemOf(L.pvw&&L.pvw.src),u=it&&srcUrl(it.src);if(!u||L.pvw.src===L.pgm.src||pgP&&pgP._u===u)return;if(pgP&&pgP.tagName==='VIDEO'){pgP.removeAttribute('src');pgP.load()}
+ pgP=it.k==='video'?document.createElement('video'):new Image();pgP._u=u;if(it.k==='video'){pgP.preload='auto';pgP.muted=true}pgP.src=u}
 function renderProgram(){const root=$('v-program');if(!root)return;const st=(MON?L[MON]:L.pgm)||{src:'none'};
  if(!root.firstChild)root.innerHTML='<div id="pgBase"></div><div class="scene-wrap pgov"><div class="scene-cv"><div class="ov ov-lt" id="ovLt"></div><div class="ov ov-logo" id="ovLogo"></div><div class="ov ov-tk" id="ovTk"></div></div></div>';
- const [cls,html]=baseHtml(st),base=$('pgBase');
+ const [cls,html]=baseHtml(st),base=$('pgBase');root.classList.toggle('ftb',!!st.blk);if(!MON)pgPre();
  const key=(st.src||'none')+'|'+(st.vt||'');
  if(key!==PG.src||!base.lastElementChild){const first=PG.src===null,tr=first||MON==='pvw'?{t:'cut',ms:0}:(st.tr||{t:'fade',ms:500}),ms=tr.t==='cut'||tr.t==='sting'?0:Math.max(0,+tr.ms||500);
   const swap=()=>{PG.pend=0;const d=document.createElement('div');d.className='pgl '+PG.cls;d.style.setProperty('--trd',ms+'ms');d.innerHTML=PG.html;const old=[...base.children];
@@ -2051,7 +2103,7 @@ function auSync(){const want=L.au||{};
   const p=a.play();if(p&&p.catch)p.catch(()=>{})});
  Object.entries(AUD).forEach(([k,a])=>{const it=itemOf(k.split('|')[0]);if(it){a.loop=!!it.loop;a.volume=Math.min(1,Math.max(0,(it.vol!=null?+it.vol:100)/100))}})}
 // เสียงที่เล่นจบแล้ว: หน้าคุมไลฟ์เคลียร์ให้เอง
-setInterval(()=>{if(view!=='live'||MON||!L.au)return;let ch=0;Object.entries(L.au).forEach(([id,o])=>{const it=itemOf(id);if(!it){delete L.au[id];ch=1;return}if(!it.loop&&+it.dur&&Date.now()-o.at>(+it.dur+1)*1000){delete L.au[id];ch=1}});if(ch)saveL();
+setInterval(()=>{if(!isLv()||MON||!L.au)return;let ch=0;Object.entries(L.au).forEach(([id,o])=>{const it=itemOf(id);if(!it){delete L.au[id];ch=1;return}if(!it.loop&&+it.dur&&Date.now()-o.at>(+it.dur+1)*1000){delete L.au[id];ch=1}});if(ch)saveL();
  document.querySelectorAll('.aupad[data-at]').forEach(b=>{const d=+b.dataset.dur,at=+b.dataset.at,i=b.querySelector('.aup i');if(i&&d)i.style.width=Math.min(100,(Date.now()-at)/10/d)+'%'})},500);
 const fmtDur=d=>{d=Math.round(+d||0);return Math.floor(d/60)+':'+String(d%60).padStart(2,'0')};
 // อัปโหลดไฟล์ใหญ่ไป Firebase Storage (ต้องเปิด Storage ในโปรเจกต์)
@@ -2105,7 +2157,7 @@ function lvEditor(it){const on=['src','lt','logo'].some(k=>L.pgm[k]===it.id)||!!
  ${it.k==='logo'?`<div class="row"><label class="numf"><span>ตำแหน่ง</span><select onchange="lvSet('${it.id}','pos',this.value)">${[['tr','มุมขวาบน'],['tl','มุมซ้ายบน'],['br','มุมขวาล่าง'],['bl','มุมซ้ายล่าง'],['full','เต็มเฟรม (รูป 1920×1080)']].map(([v,n])=>`<option value="${v}" ${it.pos===v?'selected':''}>${n}</option>`).join('')}</select></label>${it.pos!=='full'?num('size','ขนาด (% ความกว้างจอ)',3,60):''}</div>`:''}
  <div class="row"><button onclick="lvMove('${it.id}',-1)">↑</button><button onclick="lvMove('${it.id}',1)">↓</button><span style="flex:1"></span><button class="${lvArm===it.id?'arm':''}" onclick="lvDel('${it.id}')">${lvArm===it.id?'กดอีกครั้งเพื่อลบ':'🗑 ลบ'}</button><button class="pri" onclick="lvEdit='';render()">เสร็จ</button></div></div>`}
 function lvLinks(){if(!R)return `<div class="warnline">ยังไม่เชื่อมห้อง — OBS และเครื่องอื่นจะยังไม่เห็นจอไลฟ์ ไปเชื่อมที่แอดมิน › แท็บเชื่อมต่อ / ลิงก์ OBS</div>`;
- const Ls=[['lkP','📺 จอไลฟ์ Program · โปร่งใส — ใส่ใน OBS อันเดียว (1920×1080)','program',1],['lkB','🏆 เฉพาะบอร์ดคะแนน · โปร่งใส','board',1],['lkC','🎛 หน้าคุมไลฟ์ (เปิดบนเครื่องคนคุมไลฟ์)','live',0]];
+ const Ls=[['lkP','📺 จอไลฟ์ Program · โปร่งใส — ใส่ใน OBS อันเดียว (1920×1080)','program',1],['lkB','🏆 เฉพาะบอร์ดคะแนน · โปร่งใส','board',1],['lkC','🎛 Switcher คุมจอ (เปิดบนเครื่องคนคุมจอ)','switcher',0]];
  return Ls.map(([id,n,v,c])=>`<label class="lbl" for="${id}">${n}</label><div class="row"><input id="${id}" readonly value="${esc(linkFor(v,c))}" style="flex:1" onclick="this.select()"><button id="${id}-b" onclick="copyLink('${id}')">คัดลอก</button></div>`).join('')+
  `<div style="font-size:13px;color:var(--mute);line-height:1.6"><b>OBS:</b> Browser Source → วางลิงก์ Program → Width 1920 · Height 1080 · ติ๊ก “Control audio via OBS” (ให้เสียงวิดีโอ/เสียงเข้า Mixer) · ปิด “Shutdown source when not visible” และ “Refresh browser when scene becomes active”<br><b>vMix:</b> Add Input → Web Browser → วางลิงก์ Program → 1920×1080 · เสียงจะเข้า Audio Mixer ของ input นั้น</div>`}
 // ===================== คิวงาน (Rundown) — ไล่ตามกำหนดการ กด "ถัดไป" ทีละขั้น =====================
@@ -2116,7 +2168,7 @@ const ECAT={};
 function evCatalog(){return EV.list.map(e=>{let gs;if(e.id===EV.cur)gs=(S.games||[]).map(g=>({id:g.id,name:g.name}));
  else{if(!ECAT[e.id]){let d=null;try{d=JSON.parse(localStorage.getItem('quiz-ev:'+e.id))}catch(_){}ECAT[e.id]=(d&&d.games||[]).map(g=>({id:g.id,name:g.name}))}gs=ECAT[e.id]}
  return {id:e.id,name:e.name,games:gs}})}
-const rdCat=()=>(R&&R.viewer)?(RCAT||[]):evCatalog();
+const rdCat=()=>(R&&R.viewer)?(RCAT||(SW?evCatalog():[])):evCatalog();
 const rdSrc=([at,sub])=>{const st=RD().steps[at];return !st?null:st.k==='game'?'game':(st.items||[])[sub]||null};
 function rdNextPos(at,sub){const s=RD().steps;if(at<0)return s.length?[0,0]:null;const st=s[at];
  if(st&&st.k==='media'&&sub<(st.items||[]).length-1)return [at,sub+1];return at+1<s.length?[at+1,0]:null}
@@ -2128,18 +2180,19 @@ function rdInfo(st){if(st.k==='game'){const c=rdCat(),e=c.find(x=>x.id===st.ev),
 // ขึ้นจอทันที (ไม่ผ่าน TAKE) — ใช้การเปลี่ยนภาพที่ตั้งไว้
 function lvPut(src){const prev=L.pgm,n={...prev,src},it=itemOf(src);
  n.cdEnd=it&&it.k==='break'&&+it.min>0?(prev.src===src&&prev.cdEnd?prev.cdEnd:Date.now()+(+it.min)*60000):null;
- n.vt=it&&it.k==='video'?Date.now():null;n.tr=prev.src===src?{t:'cut',ms:0}:{...(L.tr||{t:'fade',ms:500})};L.pgm=n}
+ n.vt=it&&it.k==='video'?Date.now():null;n.tr=prev.src===src?{t:'cut',ms:0}:{...(trOver||L.tr||{t:'fade',ms:500})};n.blk=0;L.pgm=n}
 function rdGo(at,sub,auto){const r=RD(),st=r.steps[at];if(!st)return;const src=rdSrc([at,sub]);
  if(!src||(st.k==='media'&&!itemOf(src))){toast('ขั้นที่ '+(at+1)+' ยังไม่ได้เลือกสื่อ — กด “แก้คิวงาน”');return}
  if(st.k==='game'&&!rdInfo(st).ok){toast('ขั้นที่ '+(at+1)+' ยังไม่ได้เลือกรายการ/เกม — กด “แก้คิวงาน”');return}
  commitL(()=>{r.at=at;r.sub=sub;r.subAt=Date.now();lvPut(src);
-  if(st.k==='game')L.cue={ev:st.ev,gid:st.gid,t:Date.now(),n:at+1,name:st.name};
+  if(st.k==='game')L.cue={ev:st.ev,gid:st.gid,t:Date.now(),n:at+1,name:st.name,soft:!!(L.cue&&L.cue.pre&&L.cue.n===at+1)};
+  else{const up=r.steps[at+1];if(up&&up.k==='game'&&rdInfo(up).ok&&!(L.cue&&L.cue.pre&&L.cue.n===at+2&&L.cue.gid===up.gid&&L.cue.ev===up.ev))L.cue={ev:up.ev,gid:up.gid,t:Date.now(),n:at+2,name:up.name,pre:1}}
   const nx=rdNextPos(at,sub),ns=nx&&rdSrc(nx);L.pvw={...L.pgm,src:ns&&(ns==='game'||itemOf(ns))?ns:L.pgm.src}},(auto?'':'▶ ')+'ขั้นที่ '+(at+1)+' · '+st.name)}
 function rdNext(){const r=RD(),n=rdNextPos(r.at,r.sub);if(n)rdGo(n[0],n[1]);else toast('จบคิวงานแล้ว')}
 function rdBack(){const r=RD(),p=rdPrevPos(r.at,r.sub);if(p)rdGo(p[0],p[1])}
 function rdReset(){if(rdArm!=='reset'){rdArm='reset';render();setTimeout(()=>{if(rdArm==='reset'){rdArm='';render()}},3000);return}rdArm='';commitL(()=>{const r=RD();r.at=-1;r.sub=0;const s=rdSrc([0,0]);if(s)L.pvw={...L.pvw,src:s}},'เริ่มคิวงานใหม่ (ยังไม่ขึ้นจอ)')}
 // รูปเลื่อนเองตามเวลา (เฉพาะเครื่องที่เปิดหน้าคุมไลฟ์)
-setInterval(()=>{if(view!=='live'||MON||lvMode!=='rd')return;const r=L.rd;if(!r||r.at<0)return;const st=r.steps[r.at];
+setInterval(()=>{if(MON||!(view==='switcher'||view==='live'&&lvMode==='rd'))return;const r=L.rd;if(!r||r.at<0)return;const st=r.steps[r.at];
  if(!st||st.k!=='media'||!(+st.sec>0)||r.sub>=(st.items||[]).length-1)return;const it=itemOf(st.items[r.sub]);if(!it||it.k!=='slide')return;
  if(Date.now()-r.subAt>=st.sec*1000)rdGo(r.at,r.sub+1,1)},250);
 // ---- แก้คิวงาน ----
@@ -2156,7 +2209,8 @@ function rdItemMove(i,j,d){rdMut(r=>{const a=r.steps[i].items,k=j+d;if(k<0||k>=a
 function rdTemplate(){const r=RD();if(r.steps.length&&!confirm('แทนที่คิวงานเดิมด้วยกำหนดการ FT20 (18 ขั้น)?\nสื่อที่มีอยู่ไม่ถูกลบ'))return;
  commitL(()=>{const byName=n=>L.items.find(x=>x.name===n);
   const mk=(k,n)=>{let it=byName(n);if(!it){const id='i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);it=lvBlank(k,id);it.name=n;L.items.push(it)}return it.id};
-  const bd=mk('slide','แบล็คดรอป'),vtr=[1,2,3].map(i=>mk('video','VTR '+i)),ph=[1,2].flatMap(y=>[1,2,3,4,5,6].map(i=>mk('slide',`ปี ${y} · ผู้แข่งขัน ${i}`))),
+  const mkP=(y,i)=>{const o=byName(`ปี ${y} · ผู้แข่งขัน ${i}`),n=`ปี ${y} · ${FTR[y][i-1][0]}`;if(o)o.name=n;return mk('slide',n)};
+  const bd=mk('slide','แบล็คดรอป'),vtr=[1,2,3].map(i=>mk('video','VTR '+i)),ph=[1,2].flatMap(y=>[1,2,3,4,5,6].map(i=>mkP(y,i))),
    sus=[1,2,3,4].map(i=>mk('video','คลิปผู้ต้องสงสัย '+i)),rev=mk('video','คลิปเฉลยคนร้าย');
   const cat=rdCat(),yr=n=>cat.find(e=>new RegExp('(ปี|year)\\s*(ที่)?\\s*'+n).test(e.name))||null,y1=yr(1),y2=yr(2);
   const gm=(e,k)=>{if(!e||!e.games.length)return '';const gs=e.games;return (k==='fin'?(gs.find(g=>/ไฟนอล|final/i.test(g.name))||gs[gs.length-1]):gs[k]||'').id||''};
@@ -2170,11 +2224,12 @@ function rdTemplate(){const r=RD();if(r.steps.length&&!confirm('แทนที�
   r.at=-1;r.sub=0;L.pvw={...L.pvw,src:bd}},'สร้างคิวงานตามกำหนดการ FT20 แล้ว — ใส่ไฟล์ที่ “เตรียมสื่อ”');rdEdit=false;render()}
 // ---- เครื่องคุมเกม: รับคิวแล้วสลับรายการ/เกมให้เอง ----
 let cueDone=(()=>{try{return +localStorage.getItem('quiz-cue')||0}catch(e){return 0}})(),cuePend=null;
-function rdCueCheck(){if(MON||(R&&R.viewer))return;const c=L.cue;try{cueDone=Math.max(cueDone,+localStorage.getItem('quiz-cue')||0)}catch(e){}if(!c||!c.t||c.t<=cueDone)return;
+function rdCueCheck(){if(MON||SW||(R&&R.viewer))return;const c=L.cue;try{cueDone=Math.max(cueDone,+localStorage.getItem('quiz-cue')||0)}catch(e){}if(!c||!c.t||c.t<=cueDone)return;
  if(!EV.list.find(e=>e.id===c.ev)){cueDone=c.t;return}
  if(S.cur&&(c.ev!==EV.cur||c.gid!==S.cur.gid)){if(!cuePend||cuePend.t!==c.t){cuePend=c;toast('คิวงาน: ขั้นถัดไปคือ “'+(c.name||'')+'” — จบคำถามนี้แล้วกดสลับ')}return}
  cueApply(c)}
 function cueApply(c){c=c||cuePend;if(!c)return;cueDone=c.t;try{localStorage.setItem('quiz-cue',String(c.t))}catch(e){}cuePend=null;
+ if(c.soft&&c.ev===EV.cur&&((S.cur&&S.cur.gid===c.gid)||(S.page?S.page.gid===c.gid:S.show===c.gid))){render();return}
  if(c.ev!==EV.cur&&EV.list.find(e=>e.id===c.ev))evSwitch(c.ev);const g=G(c.gid);if(!g){render();return}selGame=g.id;
  if(S.cur&&S.cur.gid===g.id){render();return}
  commit(()=>{S.cur=null;S.show=g.id;S.page=skOn()&&SKS[skFam(g)+'.title']?{gid:g.id,k:'title'}:null},'คิวงาน: ขึ้น '+g.name);atab='play'}
@@ -2183,7 +2238,7 @@ function rdStrip(){const r=L.rd;if(!r||!r.steps||!r.steps.length)return '';const
  return `<section class="card rdstrip"><b class="rdk">คิวงาน</b><span>ตอนนี้ <b>${cur?`${r.at+1}. ${esc(cur.name)}`:'ยังไม่เริ่ม'}</b></span><span class="rdnx">ถัดไป ${ns?`${nx[0]+1}. ${esc(ns.name)}`:'—'}</span>${pend}${L.pgm&&L.pgm.src!=='game'?'<span class="rdoff">จอเกมยังไม่ออกอากาศ — เตรียมได้เลย</span>':'<span class="rdonair">● จอเกมกำลังออกอากาศ</span>'}<small>เครื่องคุมไลฟ์กด “ถัดไป” แล้วเครื่องนี้จะสลับรายการ/เกมให้เอง</small></section>`}
 // ---- หน้าจอคิวงาน (โหมดในหน้าคุมไลฟ์) ----
 const RDIC={video:'film',slide:'monitor',break:'pause'};
-function rdBody(){const r=RD(),s=r.steps;
+function rdBody(only){const r=RD(),s=r.steps;
  if(!s.length)return `<section class="card rdempty"><h3>ยังไม่มีคิวงาน</h3><p>คิวงานคือรายการขั้นตอนตามกำหนดการ กด “ถัดไป” (Space) ทีละขั้น ระบบขึ้นจอให้เอง ทั้งคลิป รูป และเกม — ขั้นที่เป็นเกม เครื่องคุมเกมจะสลับไปปี/เกมนั้นให้อัตโนมัติ</p>
   <div class="row"><button class="pri big" onclick="rdTemplate()">สร้างตามกำหนดการ FT20 (18 ขั้น)</button><button onclick="rdAdd('media')">+ ขั้นสื่อ</button><button onclick="rdAdd('game')">+ ขั้นเกม</button></div></section>`;
  const cur=s[r.at],nx=rdNextPos(r.at,r.sub),ns=nx&&s[nx[0]],srcN=n=>{const st=s[n[0]];if(!st)return '';if(st.k==='game')return rdInfo(st).txt;const it=itemOf(st.items[n[1]]);return it?it.name:''};
@@ -2204,7 +2259,7 @@ function rdBody(){const r=RD(),s=r.steps;
   return `<div class="rdrow${on?' on':''}${next?' nx':''}${inf.ok?'':' warn'}"><b class="rdn">${i+1}</b><span class="rdic">${st.k==='game'?svi('game'):svi(RDIC[(itemOf((st.items||[])[0])||{}).k]||'monitor')}</span><div class="rdt"><b>${esc(st.name)}</b><small>${esc(inf.txt)}</small>${subs}</div>${on?'<i class="tpg">ON AIR</i>':next?'<i class="tpv">ถัดไป</i>':''}<button class="rdjump" onclick="rdGo(${i},0)">ขึ้นจอ</button></div>`}).join('');
  const add=rdEdit?`<div class="row"><button onclick="rdAdd('media')">+ ขั้นสื่อ</button><button onclick="rdAdd('game')">+ ขั้นเกม</button><button onclick="rdTemplate()">สร้างใหม่ตามกำหนดการ FT20</button></div>`:'';
  const miss=s.filter(st=>!rdInfo(st).ok).length;
- return go+`<section class="card lvsec"><h3>คิวงาน ${s.length} ขั้น ${miss?`<small class="w">ยังไม่พร้อม ${miss} ขั้น — ${rdEdit?'เลือกสื่อ/เกมให้ครบ':'กด “แก้คิวงาน” หรือใส่ไฟล์ที่ “เตรียมสื่อ”'}</small>`:'<small style="color:var(--good)">พร้อมทุกขั้น</small>'}</h3><div class="rdlist">${rows}</div>${add}</section>`}
+ return (only?'':go)+`<section class="card lvsec"><h3>คิวงาน ${s.length} ขั้น ${miss?`<small class="w">ยังไม่พร้อม ${miss} ขั้น — ${rdEdit?'เลือกสื่อ/เกมให้ครบ':'กด “แก้คิวงาน” หรือใส่ไฟล์ที่ “เตรียมสื่อ”'}</small>`:'<small style="color:var(--good)">พร้อมทุกขั้น</small>'}</h3><div class="rdlist">${rows}</div>${add}</section>`}
 
 function renderLive(){const root=$('v-live');if(!root)return;
  if(!$('lvTop')){const base=location.href.split(/[?#]/)[0];monSent={};
@@ -2258,6 +2313,100 @@ function hideGuide(){lvGuide=false;try{localStorage.setItem('quiz-lvguide','0')}
 const TQ=[['cut','ตัด'],['fade','จาง'],['wipe','ปาด'],['bar','แถบแดง'],['slide','สไลด์'],['zoom','ซูม']];
 function trBox(){const t=L.tr||{t:'fade',ms:500},cur=t.t==='sting'?'sting:'+t.id:t.t,inQ=TQ.some(([k])=>k===cur);
  return `<div class="trlab">เอฟเฟกต์เปลี่ยนฉาก</div><div class="trq">${TQ.map(([k,n])=>`<button class="${cur===k?'on':''}" onclick="lvTr('${k}')">${n}</button>`).join('')}</div><select id="trMore" class="${inQ?'':'on'}" onchange="if(this.value)lvTr(this.value)" aria-label="เอฟเฟกต์อื่น"><option value="">${inQ?'เอฟเฟกต์อื่น…':''}</option>${TRS.filter(([k])=>!TQ.some(q=>q[0]===k)).map(([k,n])=>`<option value="${k}" ${cur===k?'selected':''}>${n}</option>`).join('')}${L.items.filter(x=>x.k==='video'&&x.src).map(x=>`<option value="sting:${esc(x.id)}" ${cur==='sting:'+x.id?'selected':''}>Stinger: ${esc(x.name)}</option>`).join('')}</select>${cur==='cut'||t.t==='sting'?'':`<div class="trq ms">${[300,500,1000,2000].map(v=>`<button class="${(+t.ms||500)===v?'on':''}" onclick="lvTrMs(${v})">${v/1000}s</button>`).join('')}</div>`}`}
+
+// ===================== SWITCHER — หน้าแยกสำหรับคุมจออย่างเดียว (/switcher/ หรือ ?view=switcher) =====================
+// กติกาเดียว: เขียว = ถัดไป (PREVIEW) · แดง = ออกอากาศ (PROGRAM) · ปุ่ม "ขึ้นจอ" ส่งเขียวขึ้นแดงเสมอ
+// ปกติ PREVIEW ตามคิวงานเอง · เลือกแหล่งภาพนอกคิวได้ทุกเมื่อ แล้วกลับเข้าคิวต่อจากเดิม · หน้านี้ไม่แก้ข้อมูลเกม (S)
+var swF='all',swMan=null,swArm=null,swHist=[],swLock=0,swTab='',swDur={},swHot=(()=>{try{return localStorage.getItem('quiz-swhot')==='1'}catch(e){return false}})();
+const swReady=src=>{if(!src)return false;const it=itemOf(src);return it?['ok','chk'].includes(itState(it)[0]):BASES.some(b=>b[0]===src)};
+const swBase=src=>BASES.find(b=>b[0]===src);
+const swName=src=>{const it=itemOf(src),b=swBase(src);return it?it.name:b?b[2]:'—'};
+function swPosOk(p){const st=p&&RD().steps[p[0]];if(!st)return false;return st.k==='game'?rdInfo(st).ok:swReady(rdSrc(p))}
+function swTarget(){const r=RD();if(swMan&&(itemOf(swMan)||swBase(swMan)))return {src:swMan,ok:swReady(swMan)};
+ const p=swArm&&r.steps[swArm[0]]?swArm:rdNextPos(r.at,r.sub);return p?{pos:p,src:rdSrc(p),ok:swPosOk(p)}:null}
+function swPosName(p){const st=RD().steps[p[0]];return `${p[0]+1}. ${st.name}${st.k==='media'&&st.items.length>1?` (${p[1]+1}/${st.items.length})`:''}`}
+function swSync(){const t=swTarget(),src=t&&t.src||L.pgm.src;['lt','logo','tk'].forEach(k=>L.pvw[k]=L.pgm[k]);if(L.pvw.src!==src){L.pvw={...L.pvw,src};return true}return false}
+function swPick(src){swMan=src;swArm=null;if(swHot)return swTake();swSync();saveL()}
+function swRow(i,j){swMan=null;swArm=[i,j||0];if(swHot)return swTake();swSync();saveL()}
+function swAuto(){swMan=null;swArm=null;swSync();saveL()}
+function swSkip(){const t=swTarget();if(!t||!t.pos)return;const n=rdNextPos(t.pos[0],t.pos[1]);if(n)swRowArm(n);else toast('ไม่มีขั้นถัดไปแล้ว')}
+function swRowArm(p){swMan=null;swArm=p;swSync();saveL()}
+function swSnap(){const r=RD();swHist.push({pgm:{...L.pgm},at:r.at,sub:r.sub,cue:L.cue?{...L.cue}:null});if(swHist.length>30)swHist.shift()}
+function swTake(cut){if(Date.now()<swLock)return;const t=swTarget();if(!t){toast('จบคิวงานแล้ว — เลือกแหล่งภาพเองได้');return}
+ if(!t.ok){toast(t.pos?'ขั้นนี้ยังไม่พร้อม — กด “ข้าม” หรือใส่ไฟล์ก่อน':'“'+swName(t.src)+'” ยังไม่มีไฟล์');if(swMan){swMan=null;render()}return}
+ swLock=Date.now()+450;swSnap();swMan=null;swArm=null;trOver=cut?{t:'cut',ms:0}:null;
+ try{if(t.pos)rdGo(t.pos[0],t.pos[1]);else commitL(()=>{lvPut(t.src);swSync()},'▶ '+swName(t.src))}finally{trOver=null}}
+function swBack(){const h=swHist.pop();if(!h)return toast('ไม่มีภาพก่อนหน้า');swMan=null;swArm=null;
+ commitL(()=>{const r=RD();r.at=h.at;r.sub=h.sub;r.subAt=Date.now();const it=itemOf(h.pgm.src);L.pgm={...h.pgm,tr:{t:'cut',ms:0},vt:it&&it.k==='video'?Date.now():null};
+  const st=r.steps[h.at];if(h.pgm.src==='game'&&st&&st.k==='game'&&(!L.cue||L.cue.gid!==st.gid||L.cue.ev!==st.ev))L.cue={ev:st.ev,gid:st.gid,t:Date.now(),n:h.at+1,name:st.name,soft:1};swSync()},'ย้อนกลับ: '+swName(h.pgm.src))}
+function swBlk(){commitL(()=>{L.pgm={...L.pgm,blk:L.pgm.blk?0:1}},L.pgm.blk?'เปิดภาพกลับมาแล้ว':'จอดำ')}
+function swOv(k,id){commitL(()=>{const v=L.pgm[k]===id?null:id;L.pgm={...L.pgm,[k]:v};L.pvw={...L.pvw,[k]:v}})}
+function swTk(){const v=L.pgm.tk!=null&&L.pgm.tk!==''?null:(L.tkText||'').trim();if(v==='' )return swOpen('media'),toast('พิมพ์ข้อความตัววิ่งก่อน');commitL(()=>{L.pgm={...L.pgm,tk:v};L.pvw={...L.pvw,tk:v}})}
+function swHotT(v){swHot=v;try{localStorage.setItem('quiz-swhot',v?'1':'0')}catch(e){}render()}
+function swOpen(t){swTab=swTab===t?'':t;if(t!=='rd')rdEdit=false;render()}
+function swOut(){const u=quizBase()+(R?`?view=program&room=${encodeURIComponent(R.room)}&db=${encodeURIComponent(R.db)}`:'#program');const w=window.open(u,'quiz-program');if(!w)toast('เบราว์เซอร์บล็อกหน้าต่างใหม่ — อนุญาต pop-up ก่อน')}
+function swJoin(){const v=($('swRoom')||{}).value.trim();if(!v)return toast('ใส่ชื่อห้องก่อน');try{es&&es.close();esL&&esL.close()}catch(e){}
+ R={db:SKDB,room:v,viewer:true};hbGT=0;RCAT=null;RCEV='';try{localStorage.setItem('quiz-sw-room',v)}catch(e){}netState='';pull();listen();pullL();listenL();setTimeout(hbBeat,300);render()}
+function swLeave(){try{es&&es.close();esL&&esL.close()}catch(e){}R=null;netState='';HB.peers={};try{localStorage.removeItem('quiz-sw-room')}catch(e){}render()}
+// สถานะเครื่องคุมเกม: สลับมาถึงเกมของขั้นนี้หรือยัง
+function swGameAt(st){const ev=R&&!swLocal()?RCEV:EV.cur;if(ev!==st.ev)return false;return !!((S.cur&&S.cur.gid===st.gid)||(!S.cur&&(S.page?S.page.gid===st.gid:S.show===st.gid)))}
+const swLocal=()=>Date.now()-bcAt<8000;
+function swGameState(){if(!R)return bcAt||S.show||S.cur?['ok','เครื่องคุมเกม: เบราว์เซอร์นี้']:['idle','เปิดหน้าคุมเกมในเบราว์เซอร์นี้ หรือเชื่อมห้อง'];
+ if(!hbGT)return ['warn','ยังไม่มีเครื่องคุมเกมในห้อง'];const now=Date.now()+HB.off;return Object.values(HB.peers||{}).some(p=>p&&p.v==='ctl'&&now-p.t<16000)?['ok','เครื่องคุมเกมออนไลน์']:['warn','เครื่องคุมเกมไม่ตอบ']}
+function swVid(){try{return $('monPgm').contentDocument.querySelector('.pgl:last-child video.pgvid')}catch(e){return null}}
+const swMs=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function swTick(){if(view!=='switcher')return;const c=$('swClock');if(c)c.textContent=new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+ const el=$('swTime');if(!el)return;const it=itemOf(L.pgm.src);let t='',k='';
+ if(it&&it.k==='video'){const v=swVid(),d=(v&&isFinite(v.duration)&&v.duration)||+it.dur||0;if(d&&!it.loop){const left=d-(Date.now()-(L.pgm.vt||Date.now()))/1000;if(left<=0.2){t='คลิปจบแล้ว';k='end'}else{t='เหลือ '+swMs(left+.99);k=left<=10?'low':''}}else t=it.loop?'วนซ้ำ':''}
+ else if(it&&it.k==='break'&&L.pgm.cdEnd)t='เหลือ '+swMs((L.pgm.cdEnd-Date.now())/1000);
+ else{const r=RD(),st=r.steps[r.at];if(st&&st.k==='media'&&+st.sec>0&&st.items.length>1&&rdSrc([r.at,r.sub])===L.pgm.src&&r.sub<st.items.length-1)t='เปลี่ยนรูปใน '+swMs(st.sec-(Date.now()-r.subAt)/1000+.99)}
+ if(el.textContent!==t)el.textContent=t;el.className='swtime '+k;const tb=$('swTake');if(tb)tb.classList.toggle('call',k==='end');
+ document.querySelectorAll('.swpad[data-at]').forEach(b=>{const d=+b.dataset.dur,i=b.querySelector('u');if(i&&d)i.style.width=Math.min(100,(Date.now()-b.dataset.at)/10/d)+'%'})}
+setInterval(swTick,250);
+const swSet=(id,h)=>{const e=$(id);if(!e||e._h===h)return;const a=document.activeElement,fid=a&&e.contains(a)&&a.id,ss=fid&&'selectionStart' in a?a.selectionStart:null,sc=e.scrollTop;e._h=h;e.innerHTML=h;try{iconize(e)}catch(_){}
+ e.scrollTop=sc;if(fid&&$(fid)){$(fid).focus();try{if(ss!=null)$(fid).setSelectionRange(ss,ss)}catch(_){}}};
+function swTile(x,i){const it=x.it,src=x.id,t=swTarget(),pv=t&&t.src===src&&!!swMan,nx=t&&t.src===src&&!swMan,pg=L.pgm.src===src,rdy=swReady(src),u=it&&srcUrl(it.src);
+ const th=it&&it.k==='video'&&u?`<video src="${esc(u)}#t=1" muted preload="metadata" playsinline></video><em>${it.dur?fmtDur(it.dur):'วิดีโอ'}</em>`:u?`<img src="${esc(u)}" alt="" loading="lazy">`:svi(it?{video:'film',break:'pause'}[it.k]||'image':{game:'game',board:'trophy',scene:'monitor',none:'empty'}[src]||'monitor');
+ return `<button class="swcard ${pg?'pg':''} ${pv||nx?'pv':''} ${rdy?'':'nf'}" onclick="swPick('${esc(src)}')" title="${esc(it?it.name:x.n+' — '+x.s)}"><span class="swth">${th}${i<9?`<kbd>${i+1}</kbd>`:''}</span><b>${esc(it?it.name:x.n)}</b>${rdy?'':'<i>ยังไม่มีไฟล์</i>'}</button>`}
+function swRundown(){const r=RD(),s=r.steps,t=swTarget();if(!s.length)return `<div class="swempty"><b>ยังไม่มีคิวงาน</b><p>สร้างจากกำหนดการ 18 ขั้นได้เลย แล้วกดปุ่มเขียวไล่ทีละขั้น</p><button class="swgo" onclick="rdTemplate()">สร้างคิวงาน FT20</button></div>`;
+ return s.map((st,i)=>{const on=i===r.at,ar=t&&t.pos&&t.pos[0]===i,ok=st.k==='game'?rdInfo(st).ok:st.items.length>0&&st.items.every(swReady),its=st.k==='media'?st.items:[];
+  const sub=st.k==='game'?(ok?(ar||on)&&!swGameAt(st)?'<span class="w">เครื่องเกมยังไม่สลับมา</span>':'':'<span class="w">ยังไม่ได้เลือกเกม</span>'):!its.length?'<span class="w">ยังไม่มีสื่อ</span>':its.length>1?`${its.length} ชิ้น${+st.sec?` · รูปละ ${+st.sec} วิ`:''}${ok?'':` · <span class="w">ไม่มีไฟล์ ${its.filter(x=>!swReady(x)).length}</span>`}`:ok?'':'<span class="w">ยังไม่มีไฟล์</span>';
+  return `<div class="swr ${on?'on':''} ${ar?'ar':''} ${i<r.at?'past':''}" ${on?'data-on':''}><button onclick="swRow(${i},0)"><span class="n">${i+1}</span>${svi(st.k==='game'?'game':RDIC[(itemOf(its[0])||{}).k]||'monitor')}<span class="x"><b>${esc(st.name)}</b>${sub?`<small>${sub}</small>`:''}</span>${on?'<em class="a">ออกอากาศ</em>':ar?'<em class="p">ถัดไป</em>':''}</button>${its.length>1&&(on||ar)?`<div class="subs">${its.map((id,j)=>`<button class="${on&&r.sub===j?'on':''} ${ar&&t.pos[1]===j?'ar':''} ${swReady(id)?'':'nf'}" onclick="swRow(${i},${j})" title="${esc(swName(id))}">${j+1}</button>`).join('')}</div>`:''}</div>`}).join('')}
+function swDrawer(){if(!swTab)return '';const T={media:'สื่อ',rd:'แก้คิวงาน',link:'ห้องและลิงก์จอ'};let b='';
+ if(swTab==='media')b=`${prepTop()}<section class="card lvsec"><h3>ตัววิ่ง</h3><div class="row"><input id="swTkL" style="width:9em" value="${esc(L.tkLabel||'')}" placeholder="ป้ายหน้า" onchange="L.tkLabel=this.value;saveL()"><input id="swTkT" style="flex:1" value="${esc(L.tkText||'')}" placeholder="ข้อความตัววิ่ง เช่น ขอบคุณผู้สนับสนุน…" onchange="L.tkText=this.value;if(L.pgm.tk!=null)L.pgm.tk=this.value;saveL()"></div></section>${prepSec('base')}${prepSec('ov')}${prepSec('au')}`;
+ else if(swTab==='rd'){rdEdit=true;b=rdBody(1)}
+ else b=`<section class="card"><h3>ห้อง</h3>${R?`<div class="row" style="align-items:center"><span style="flex:1">เชื่อมห้อง <b>${esc(R.room)}</b> · ${netState==='ok'?'<b style="color:#39d36a">ออนไลน์</b>':esc(netState||'กำลังเชื่อมต่อ…')}</span><button onclick="swLeave()">ออกจากห้อง</button></div>`:`<p class="mute">ใช้เมื่อเครื่องคุมจอกับเครื่องคุมเกมเป็นคนละเครื่อง — ใส่ชื่อห้องเดียวกับที่ตั้งในหน้าคุมเกม › เชื่อมต่อ / ลิงก์ OBS<br>ถ้าเปิดสองหน้านี้ในเบราว์เซอร์เดียวกัน ไม่ต้องเชื่อมก็ใช้ได้</p><div class="row"><input id="swRoom" style="flex:1" placeholder="ชื่อห้อง" onkeydown="if(event.key==='Enter')swJoin()"><button class="pri" onclick="swJoin()">เข้าห้อง</button></div>`}</section><section class="card"><h3>จอที่คนดูเห็น</h3><div class="row"><button class="pri" onclick="swOut()">เปิดจอออกในหน้าต่างใหม่</button></div><p class="mute">ลากหน้าต่างไปที่จอโปรเจกเตอร์ แล้วกด F11 ให้เต็มจอ · คลิกบนจอนั้นหนึ่งครั้งเพื่อเปิดเสียง</p>${R?lvLinks():'<p class="mute">ลิงก์สำหรับ OBS จะขึ้นหลังเข้าห้อง</p>'}</section><section class="card"><h3>คีย์ลัด</h3><div class="swkeys">${[['Space / Enter','ขึ้นจอ'],['X','ตัดทันที'],['Backspace','ย้อนกลับภาพก่อนหน้า'],['1–9','เลือกแหล่งภาพ'],['B','จอดำ / เปิดกลับ'],['Esc','เอากราฟิกซ้อนลง']].map(([k,n])=>`<kbd>${k}</kbd><span>${n}</span>`).join('')}</div></section>`;
+ return `<div class="swdh">${Object.keys(T).map(k=>`<button class="${swTab===k?'on':''}" onclick="swTab='${k}';rdEdit=false;render()">${T[k]}</button>`).join('')}<button class="cl" onclick="swOpen(swTab)">ปิด</button></div><div class="swdb" id="swDB">${b}</div>`}
+function renderSwitcher(){const root=$('v-switcher');if(!root)return;const sw=document.documentElement;sw.classList.add('sw');
+ if(!$('swTop')){monSent={};const b=quizBase();root.innerHTML=`<header id="swTop"></header>
+ <section class="swmain"><div class="swmons"><div class="mon mpv"><div class="mlab" id="swPvL"></div><div class="scr"><iframe id="monPvw" src="${b}?view=program&mon=pvw" title="ภาพถัดไป" onload="monReload();feedMons()"></iframe></div></div><div class="swctl" id="swCtl"></div><div class="mon mpg"><div class="mlab"><span id="swPgL"></span><span id="swTime" class="swtime"></span></div><div class="scr"><iframe id="monPgm" src="${b}?view=program&mon=pgm" title="ภาพที่ออกอากาศ" onload="monReload();feedMons()"></iframe></div></div></div>
+ <div class="swsrc"><div class="swh" id="swSrcH"></div><div class="swgrid" id="swSrc"></div></div><div class="swfx" id="swFx"></div></section>
+ <aside class="swrd"><div class="swh" id="swRdH"></div><div class="swrl" id="swRd"></div></aside><div id="swDr" class="swdr"></div>`;setTimeout(fitMons);new ResizeObserver(fitMons).observe(root)}
+ swSync();const t=swTarget(),r=RD(),gs=swGameState();
+ const nk=R?(lDirty&&!lBusy||/ส่งซ้ำ/.test(netState)?['bad','ส่งคำสั่งไม่ถึงจอ — กำลังส่งซ้ำ']:hbStatus()):['idle','ยังไม่เชื่อมห้อง · ใช้ในเบราว์เซอร์นี้'];
+ swSet('swTop',`<b class="brand"><i>SCREEN</i><span>SWITCHER</span></b><button class="swc ${nk[0]}" onclick="swOpen('link')">${esc(nk[1].replace(/^[^\wก-๙]+/,''))}</button><span class="swc ${gs[0]}">${gs[1]}</span><span class="swg">${lvGameLine()}</span><span id="swClock" class="swclock"></span><button onclick="swOut()">เปิดจอออก</button><button class="${swTab==='media'?'on':''}" onclick="swOpen('media')">สื่อ</button><button class="${swTab==='link'?'on':''}" onclick="swOpen('link')">ห้อง / ลิงก์</button>`);
+ swSet('swPvL',`<span>ถัดไป</span><b>${t?esc(t.pos?swPosName(t.pos):swName(t.src)+' (นอกคิว)'):r.steps.length?'จบคิวงาน':'เลือกแหล่งภาพ'}</b>`);
+ const st=r.steps[r.at],inQ=st&&rdSrc([r.at,r.sub])===L.pgm.src;swSet('swPgL',`<span>${L.pgm.blk?'จอดำอยู่':'ออกอากาศ'}</span><b>${esc(inQ?swPosName([r.at,r.sub]):swName(L.pgm.src))}</b>`);
+ const tr=L.tr||{t:'fade',ms:500},gp=t&&t.pos&&RD().steps[t.pos[0]].k==='game'&&t.ok&&!swGameAt(RD().steps[t.pos[0]]);
+ swSet('swCtl',t&&!t.ok&&t.pos?`<button id="swTake" class="swtake bad" onclick="swSkip()"><b>ข้าม</b><small>ขั้นนี้ยังไม่พร้อม</small></button>`:`<button id="swTake" class="swtake" onclick="swTake()" ${t?'':'disabled'}><b>ขึ้นจอ</b><small>${t?gp?'เครื่องเกมกำลังสลับ':'Space':r.steps.length?'จบคิว':'เลือกภาพก่อน'}</small></button>`);
+ {const c=$('swCtl');if(!c._x||c._x!==c._h+tr.t+tr.ms+!!L.pgm.blk+swHist.length+!!swMan+!!swArm){c.querySelectorAll('.swx').forEach(e=>e.remove());c.insertAdjacentHTML('beforeend',`<div class="swx"><div class="r2"><button onclick="swTake(1)" ${t&&t.ok?'':'disabled'} title="ขึ้นจอแบบตัดทันที ไม่มีเอฟเฟกต์ (X)">ตัดทันที</button><button onclick="swBack()" ${swHist.length?'':'disabled'} title="กลับไปภาพก่อนหน้า (Backspace)">ย้อนกลับ</button></div><div class="r2"><select aria-label="เอฟเฟกต์เปลี่ยนภาพ" onchange="lvTr(this.value)">${TRS.map(([k,n])=>`<option value="${k}" ${tr.t===k?'selected':''}>${esc(n)}</option>`).join('')}</select><select aria-label="ความเร็ว" onchange="lvTrMs(this.value)">${[300,500,1000,2000].map(v=>`<option value="${v}" ${(+tr.ms||500)===v?'selected':''}>${v/1000} วิ</option>`).join('')}</select></div><button class="blk ${L.pgm.blk?'on':''}" onclick="swBlk()" title="B">${L.pgm.blk?'เปิดภาพกลับ':'จอดำ'}</button>${swMan||swArm?'<button class="aq" onclick="swAuto()">กลับเข้าคิว</button>':''}</div>`);c._x=c._h+tr.t+tr.ms+!!L.pgm.blk+swHist.length+!!swMan+!!swArm}}
+ const bl=baseList();LVKEYS=bl.slice(0,9).map(x=>x.id);
+ const FT=[['all','ทั้งหมด'],['sys','ระบบ'],['video','คลิป'],['pic','รูป']],fk=x=>x.sys?'sys':x.it.k==='video'?'video':'pic';
+ swSet('swSrcH',`<b>แหล่งภาพ</b><span class="flt">${FT.map(([k,n])=>`<button class="${swF===k?'on':''}" onclick="swF='${k}';render()">${n}</button>`).join('')}</span><span class="seg"><button class="${swHot?'':'on'}" onclick="swHotT(false)">แตะ = เตรียมก่อน</button><button class="hot ${swHot?'on':''}" onclick="swHotT(true)">แตะ = ขึ้นจอเลย</button></span>`);
+ if(!(DG&&DG.on)){swSet('swSrc',bl.map((x,i)=>swF==='all'||fk(x)===swF?swTile(x,i):'').join('')||'<p class="mute">ยังไม่มีสื่อกลุ่มนี้ — กด “สื่อ” ด้านบนเพื่อเพิ่ม</p>');
+ const ov=grpList('ov').map(({it})=>`<button class="swo ${L.pgm[it.k]===it.id?'on':''}" onclick="swOv('${it.k}','${it.id}')" ${itState(it)[0]==='ok'?'':'disabled'}>${svi(it.k==='lt'?'tag':'star')}${esc(it.name)}</button>`).join(''),au=grpList('au').map(({it})=>{const o=(L.au||{})[it.id];return `<button class="swo swpad ${o?'on':''}" ${o?`data-at="${o.at}" data-dur="${it.loop?0:+it.dur||0}"`:''} onclick="auPlay('${it.id}')" ${itState(it)[0]==='ok'?'':'disabled'}>${svi(o?'stop':'play')}${esc(it.name)}<u></u></button>`}).join(''),tkOn=L.pgm.tk!=null&&L.pgm.tk!=='';
+ swSet('swFx',`<div><b>กราฟิกซ้อน</b><div class="swos">${ov}<button class="swo ${tkOn?'on':''}" onclick="swTk()">${svi('news')}ตัววิ่ง</button>${ov?'':'<button class="swo add" onclick="swOpen(\'media\')">เพิ่มแถบชื่อ / โลโก้</button>'}${L.pgm.lt||L.pgm.logo||tkOn?'<button class="swo dn" onclick="lvPanic()" title="Esc">เอาลงทั้งหมด</button>':''}</div></div><div><b>เสียง</b><div class="swos">${au||'<button class="swo add" onclick="swOpen(\'media\')">เพิ่มเสียง</button>'}${Object.keys(L.au||{}).length?'<button class="swo dn" onclick="auStopAll()">หยุดเสียงทั้งหมด</button>':''}</div></div>`);
+ const h=swDrawer();$('swDr').classList.toggle('open',!!swTab);const sc=$('swDB')?$('swDB').scrollTop:0,ch=$('swDr')._h!==h;swSet('swDr',h);if(ch&&$('swDB'))$('swDB').scrollTop=sc}
+ const bad=r.steps.filter(x=>x.k==='game'?!rdInfo(x).ok:!x.items.length||!x.items.every(swReady)).length;
+ swSet('swRdH',`<b>คิวงาน ${r.steps.length?`${Math.max(0,r.at+1)}/${r.steps.length}`:''}</b>${bad?`<span class="w">ไม่พร้อม ${bad}</span>`:''}<span style="flex:1"></span>${r.steps.length?`<button class="${rdArm==='reset'?'arm':''}" onclick="swMan=null;swArm=null;rdReset()">${rdArm==='reset'?'กดอีกครั้ง':'เริ่มใหม่'}</button>`:''}<button onclick="swOpen('rd')">แก้</button>`);
+ swSet('swRd',swRundown());if($('swRd')._at!==r.at){$('swRd')._at=r.at;const o=$('swRd').querySelector('[data-on]');if(o)$('swRd').scrollTop=Math.max(0,o.offsetTop-$('swRd').offsetTop-60)}
+ probeAll();fitMons();feedMons();swTick()}
+document.addEventListener('keydown',e=>{if(view!=='switcher'||e.ctrlKey||e.metaKey||e.altKey)return;const tg=e.target;if(tg&&/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))return;const k=e.key;
+ if(k==='Escape'&&swTab){e.preventDefault();return swOpen(swTab)}if(swTab)return;
+ const f=k===' '||k==='Enter'?()=>{const t=swTarget();t&&!t.ok&&t.pos?toast('ขั้นนี้ยังไม่พร้อม — กด “ข้าม” หรือใส่ไฟล์ก่อน'):swTake()}:/^[xXป]$/.test(k)?()=>swTake(1):k==='Backspace'?swBack:/^[bBิ]$/.test(k)?swBlk:k==='Escape'?lvPanic:/^[1-9]$/.test(k)&&LVKEYS[+k-1]?()=>swPick(LVKEYS[+k-1]):null;
+ if(f){e.preventDefault();if(!e.repeat)f()}});
+document.addEventListener('change',e=>{if(view==='switcher'&&!swTab&&e.target.tagName==='SELECT')e.target.blur()});
+document.addEventListener('click',e=>{if(view==='switcher'){const b=e.target.closest&&e.target.closest('button');if(b&&!swTab)b.blur();try{if(!window._wl&&navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>{window._wl=w;w.addEventListener('release',()=>window._wl=null)}).catch(()=>{})}catch(_){}}});
 
 // ===================== ล็อกระบบ · สำรองข้อมูลอัตโนมัติ · ไฟเตือนการเชื่อมต่อ =====================
 // ล็อก: เข้าสู่ระบบ Firebase (อีเมล/รหัสผ่าน) แล้วแนบ ?auth= ทุกครั้งที่เขียน · Rules ให้เขียนได้เฉพาะ uid ใน admins/
@@ -2343,20 +2492,20 @@ function bkCard(){if(!R)return '';if(bkList===null){bkList=false;setTimeout(bkLo
 // ---- ไฟเตือน: จอ OBS ยังรับข้อมูลอยู่ไหม (presence/{ห้อง}/{เครื่อง}) ----
 var HB={off:0,peers:{},ok:0,fail:0,seen:0},hbGT=0,hbPT=0;
 const pBase=()=>R.db.replace(/\/+$/,'')+'/presence/'+encodeURIComponent(R.room);
-const isCtl=()=>R&&(!R.viewer||view==='live');
+const isCtl=()=>R&&(!R.viewer||isLv());
 const VN={program:'จอไลฟ์',stage:'จอเกม',board:'บอร์ดคะแนน',scene:'ฉากรวม'};
 function hbBeat(){if(!R||(typeof MON!=='undefined'&&MON))return;
  if(!isCtl()){fetch(pBase()+'/'+myId+'.json',{method:'PUT',body:JSON.stringify({t:{'.sv':'timestamp'},v:view,lt:+L.t||0,gt:hbGT})}).catch(()=>{});return}
  const t0=Date.now();
- fetch(pBase()+'/c_'+myId+'.json',{method:'PUT',body:JSON.stringify({t:{'.sv':'timestamp'},v:'ctl'})}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{HB.off=j.t-(t0+Date.now())/2;HB.ok=Date.now()}).catch(()=>{HB.fail=Date.now()})
+ fetch(pBase()+'/c_'+myId+'.json',{method:'PUT',body:JSON.stringify({t:{'.sv':'timestamp'},v:isLv()?'swc':'ctl'})}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{HB.off=j.t-(t0+Date.now())/2;HB.ok=Date.now()}).catch(()=>{HB.fail=Date.now()})
  .then(()=>fetch(pBase()+'.json')).then(r=>r&&r.ok?r.json():null).then(v=>{if(v){HB.peers=v;HB.ok=Date.now()}}).catch(()=>{HB.fail=Date.now()}).finally(hbDraw)}
-function hbStatus(){const now=Date.now()+HB.off,ps=Object.entries(HB.peers||{}).filter(([k,p])=>p&&p.v&&p.v!=='ctl'&&now-p.t<600000);
+function hbStatus(){const now=Date.now()+HB.off,ps=Object.entries(HB.peers||{}).filter(([k,p])=>p&&p.v&&p.v!=='ctl'&&p.v!=='swc'&&now-p.t<600000);
  const fresh=ps.filter(([k,p])=>now-p.t<16000);if(fresh.length)HB.seen=Date.now();
  if(!navigator.onLine||(HB.fail>HB.ok&&Date.now()-HB.ok>9000))return ['bad','⚠ เครื่องนี้หลุดเน็ต — คำสั่งยังไม่ถึงจอ OBS'];
  if(netState&&netState!=='ok'&&!R.viewer)return ['bad','⚠ '+netState];
  if(!fresh.length){if(!ps.length)return ['idle','📺 ยังไม่มีจอ OBS เชื่อมเข้าห้อง '+R.room];const last=Math.max(...ps.map(([k,p])=>p.t));return ['bad',`⚠ จอ OBS ไม่ได้รับข้อมูลมา ${Math.round((now-last)/1000)} วิ — เช็กเน็ตเครื่อง OBS / Browser Source`]}
  const cnt={};fresh.forEach(([k,p])=>cnt[p.v]=(cnt[p.v]||0)+1);const lst=Object.entries(cnt).map(([v,n])=>(VN[v]||v)+(n>1?' ×'+n:'')).join(' · ');
- const lag=view==='live'?fresh.some(([k,p])=>(p.v==='program')&&(+p.lt||0)<(+L.t||0)&&Date.now()-L.t>5000):hbPT&&fresh.some(([k,p])=>p.v!=='program'&&(+p.gt||0)<hbPT&&Date.now()-hbPT>6000);
+ const lag=isLv()?fresh.some(([k,p])=>(p.v==='program')&&(+p.lt||0)<(+L.t||0)&&Date.now()-L.t>5000):hbPT&&fresh.some(([k,p])=>p.v!=='program'&&(+p.gt||0)<hbPT&&Date.now()-hbPT>6000);
  if(lag)return ['warn',`⏳ จอ OBS ยังไม่ได้รับคำสั่งล่าสุด (${lst})`];
  return ['ok',`● OBS ออนไลน์ ${fresh.length} จอ · ${lst} · ตามทัน`]}
 function hbDraw(){let el=$('hb');if(!R||!isCtl()){if(el)el.hidden=true;return}
@@ -2367,13 +2516,16 @@ addEventListener('online',()=>{hbBeat();if(R&&!R.viewer)pushRemote()});addEventL
 addEventListener('pagehide',()=>{if(R&&!isCtl())try{fetch(pBase()+'/'+myId+'.json',{method:'DELETE',keepalive:true})}catch(e){}});
 
 // ลิงก์ตรง: #stage, #board, #program, #live (+clear)
-const P=new URLSearchParams(location.search),VW=['stage','board','scene','program','live'];
+const P=new URLSearchParams(location.search),VW=['stage','board','scene','program','live','switcher'];
 if(MON){document.documentElement.classList.add('viewer','clear','mon');go('program')}
 else if(P.get('db')&&P.get('room')){ // เปิดจากลิงก์ OBS / หน้าคุมไลฟ์
  R={db:P.get('db'),room:P.get('room'),viewer:P.has('view')};
- if(R.viewer)document.documentElement.classList.add(P.get('view')==='live'?'lvonly':'viewer');
+ if(R.viewer)document.documentElement.classList.add(['live','switcher'].includes(P.get('view'))?'lvonly':'viewer');
  go(VW.includes(P.get('view'))?P.get('view'):'admin');if(P.get('clear'))setClear(true);
  if(R.viewer)$('exitClear').remove();pull();listen();pullL();listenL();
+}else if(SW){let rm='';try{rm=localStorage.getItem('quiz-sw-room')||''}catch(e){}
+ if(cDb&&cRoom)R={db:cDb,room:cRoom,viewer:true};else if(rm)R={db:SKDB,room:rm,viewer:true};
+ go('switcher');if(R){pull();listen();pullL();listenL()}
 }else{
  const h=location.hash.slice(1),hv=h.replace(/-?clear$/,'');go(VW.includes(hv)?hv:'admin');if(/clear$/.test(h))setClear(true);
  if(cDb&&cRoom){R={db:cDb,room:cRoom};listen();pull();listenL();pullL()}
