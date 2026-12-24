@@ -534,7 +534,7 @@ html.locked body>*:not(#gate){display:none!important}
 .gbox button{padding:12px;font-size:17px;font-weight:700;background:#e1121e;color:#fff;border:0;border-radius:2px;cursor:pointer}
 #gateMsg{color:#ff4d55;min-height:1.2em;font-size:14px}
 .pgsting{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:20;pointer-events:none}
-#pgBase .pgl{--trd:500ms}#pgBase .vhold{background:#000}#pgBase .vhold video{visibility:hidden}
+#pgBase .pgl{--trd:500ms}#pgBase .vhold,.pgwait{background:#000}.pgwait{position:absolute;inset:0}.mcb{font-style:normal;font-size:12px;font-weight:600;color:#ffcf6b;white-space:nowrap}.swcard .mcb{display:block;padding:0 6px 4px}.mcb[hidden]{display:none!important}#pgBase .vhold video{visibility:hidden}
 .ti-fade{animation:tIn var(--trd) ease both}.to-fade{animation:tOut var(--trd) ease both}
 .ti-dip{animation:tIn calc(var(--trd)/2) calc(var(--trd)/2) ease both}.to-dip{animation:tOut calc(var(--trd)/2) ease both}
 .ti-slide{animation:tSL var(--trd) cubic-bezier(.7,0,.2,1) both}.to-slide{animation:tSLo var(--trd) cubic-bezier(.7,0,.2,1) both}
@@ -928,9 +928,7 @@ function addChoice(){if(draft.choices.length<6){draft.choices.push('');render()}
 function delChoice(i){if(draft.choices.length>2){draft.choices.splice(i,1);if(draft.correct>=draft.choices.length)draft.correct=0;render()}}
 function addClue(){draft.clues.push('');render()}
 function delClue(i){if(draft.clues.length>1){draft.clues.splice(i,1);render()}}
-function loadImg(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
- const sc=Math.min(1,1000/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*sc;cv.height=im.height*sc;
- cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);draft.img=cv.toDataURL('image/jpeg',.72);render()};im.src=r.result};r.readAsDataURL(f)}
+function loadImg(inp){readImg(inp.files[0],1920,u=>{draft.img=u;render()})}
 function saveDraft(){const g=G(selGame),d=JSON.parse(JSON.stringify(draft));if(d.time===''||d.time==null||isNaN(+d.time))delete d.time;d.text=d.text.trim();formErr='';
  if(!d.text){formErr='ใส่ข้อความคำถามก่อน';return render()}
  if(d.type==='mc'){const right=d.choices[d.correct];const list=d.choices.map(c=>c.trim()).filter(Boolean);
@@ -1101,7 +1099,7 @@ function pmArr(id,k,op,i){const q=pmQ(id);if(!q)return;commit(()=>{const a=q[k]=
 function pmOpen(id,open){const q=pmQ(id);if(!q)return;commit(()=>{if(open){q.type='open';q.answer=q.answer||((q.choices||[])[q.correct]||'');delete q.choices}else{q.type='mc';q.choices=[q.answer||'','','',''];q.correct=0}pmFix(q)},open?'เปลี่ยนเป็นตอบปากเปล่า':'เปลี่ยนเป็นมีช้อยส์')}
 function pmAutoType(gid){const g=G(gid);commit(()=>g.questions.forEach(q=>{const hi=(+q.pts||0)>=200;if(hi&&q.type==='mc'){q.answer=(q.choices||[])[q.correct]||q.answer||'';q.type='open';delete q.choices}else if(!hi&&q.type!=='mc'){q.type='mc';q.choices=[q.answer||'','','',''];q.correct=0}pmFix(q)}),'จัดชนิดคำถามตามคะแนน: ต่ำกว่า 200 = ตัวเลือก · 200 ขึ้นไป = ตอบสั้น')}
 function pmCorrect(id,i){const q=pmQ(id);if(!q)return;commit(()=>{q.correct=i;pmFix(q)},'เปลี่ยนข้อถูก')}
-function pmImg(id,inp){readImg(inp.files[0],1400,u=>{const q=pmQ(id);if(!q)return;commit(()=>q.img=u,'ใส่รูป')})}
+function pmImg(id,inp){readImg(inp.files[0],1920,u=>{const q=pmQ(id);if(!q)return;commit(()=>q.img=u,'ใส่รูป')})}
 function pmMode(gid,f,force){const g=G(gid),cur=pmOf(g);if(f===cur&&!force)return;
  if(g.questions.length&&!confirm(`เปลี่ยน “${g.name}” เป็นโหมด “${PM[f].n}”?\nคำถามเดิม ${g.questions.length} ข้อจะถูกแปลงให้เข้ากับโหมดใหม่ (ข้อความคำถามและเฉลยยังอยู่)`))return;
  commit(()=>{const s=skS();s.map=s.map||{};s.map[g.id]=f;g.tiles=f==='g1'||f==='g3';
@@ -1207,7 +1205,7 @@ function ftRosterApply(){if(S.cur){toast('จบคำถามที่กำ�
 function ftRosterAuto(){const yr=ftYear(evCur().name);if(!yr||S.cur)return;if(S.teams.length&&S.teams.every(t=>/^ผู้แข่งขัน \d+$/.test(t.name))&&ftTeams(S,yr))tileSave()}
 setTimeout(()=>{try{if(!MON&&!SW&&!(R&&R.viewer)){const b=S.teams.map(t=>t.name).join();ftRosterAuto();if(S.teams.map(t=>t.name).join()!==b)render()}}catch(e){}},0);
 // รูปผู้เข้าแข่งขัน: ครอปเป็นแนวตั้ง 3:4 เน้นช่วงบน (ใบหน้า) — ไม่แต่งภาพ
-function teamPhoto(id,f){const t=T(id);if(!t)return;if(!f)return commit(()=>{delete t.photo},'ลบรูป '+t.name);const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const W=540,H=720,sc=Math.max(W/im.width,H/im.height),cv=document.createElement('canvas');cv.width=W;cv.height=H;const w=im.width*sc,h=im.height*sc,x=cv.getContext('2d');x.drawImage(im,(W-w)/2,Math.min(0,(H-h)*.2),w,h);URL.revokeObjectURL(u);const png=/png|webp/.test(f.type)&&(()=>{try{return x.getImageData(2,2,1,1).data[3]<250}catch(e){return false}})();const d=png?cv.toDataURL('image/webp',.88):cv.toDataURL('image/jpeg',.86);commit(()=>{T(id).photo=d},'ใส่รูป '+t.name)};im.onerror=()=>toast('เปิดรูปนี้ไม่ได้ — ลองไฟล์ JPG หรือ PNG');im.src=u}
+function teamPhoto(id,f){const t=T(id);if(!t)return;if(!f)return commit(()=>{delete t.photo},'ลบรูป '+t.name);const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const W=720,H=960,sc=Math.max(W/im.width,H/im.height),cv=document.createElement('canvas');cv.width=W;cv.height=H;const w=im.width*sc,h=im.height*sc,x=cv.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(sc<.5?imgFit(im,Math.round(w),Math.round(h)):im,(W-w)/2,Math.min(0,(H-h)*.2),w,h);URL.revokeObjectURL(u);const png=/png|webp/.test(f.type)&&(()=>{try{return x.getImageData(2,2,1,1).data[3]<250}catch(e){return false}})();const d=png?cv.toDataURL('image/webp',.88):cv.toDataURL('image/jpeg',.86);commit(()=>{T(id).photo=d},'ใส่รูป '+t.name)};im.onerror=()=>toast('เปิดรูปนี้ไม่ได้ — ลองไฟล์ JPG หรือ PNG');im.src=u}
 function teamSet(id,k,v){const t=T(id);if(!t)return;v=String(v).trim();if(k==='name'&&!v)return render();commit(()=>t[k]=v,'แก้ข้อมูลผู้เข้าแข่งขัน')}
 // ===== ระบบเกมตามสไลด์ Canva FT20 (ปีที่ 1 / ปีที่ 2) =====
 function ft2Data(yr){const d=seed();d.teams=[1,2,3,4,5,6].map(i=>({id:'t'+i,name:'ผู้แข่งขัน '+i,score:0}));if(yr)ftTeams(d,yr);
@@ -1452,9 +1450,14 @@ function copyToGame(){if(!SC.qid)return;ensureDS();const src=JSON.parse(JSON.str
 function resetScope(){ensureDS();const p=partial(DS,SC);Object.keys(p).forEach(k=>delete p[k]);confirmThemeReset=false;themeMsg='';renderDesign()}
 function importTheme(){try{const o=JSON.parse($('thJson').value);if(!o||typeof o!=='object')throw 0;ensureDS();Object.assign(partial(DS,SC),o);themeMsg='นำเข้าเป็นร่างแล้ว ดูตัวอย่างแล้วกด “ใช้การออกแบบนี้จริง”';renderDesign()}catch(e){themeMsg='ข้อความไม่ใช่ JSON ที่ถูกต้อง';renderDesign()}}
 function copyTheme(){const el=$('thJson');const fb=()=>{el.focus();el.select()};try{navigator.clipboard.writeText(el.value).then(()=>{themeMsg='คัดลอกแล้ว';renderDesign()},fb)}catch(e){fb()}}
-function readImg(f,max,cb){if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
- const sc=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);
- cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);cb(f.type==='image/png'&&max<=400?cv.toDataURL('image/png'):cv.toDataURL('image/jpeg',.78))};im.src=r.result};r.readAsDataURL(f)}
+// ย่อรูปให้คม: ลดทีละครึ่ง + เกลี่ยภาพคุณภาพสูง · เก็บเป็น WebP (พื้นโปร่งใสได้) · cap = จำนวนตัวอักษรสูงสุด
+function imgFit(im,w,h){let c=im,cw=im.naturalWidth||im.width,ch=im.naturalHeight||im.height;const mk=(a,b)=>{const v=document.createElement('canvas');v.width=a;v.height=b;const x=v.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(c,0,0,cw,ch,0,0,a,b);c=v;cw=a;ch=b};
+ while(cw>w*2&&ch>h*2)mk(Math.ceil(cw/2),Math.ceil(ch/2));mk(w,h);return c}
+function imgEnc(im,max,cap){const iw=im.naturalWidth||im.width||max,ih=im.naturalHeight||im.height||max;let out='';for(const [m,q] of [[max,.92],[max,.85],[max,.78],[Math.min(max,1600),.8],[1280,.8],[1000,.78]]){const sc=Math.min(1,m/Math.max(iw,ih)),cv=imgFit(im,Math.max(1,Math.round(iw*sc)),Math.max(1,Math.round(ih*sc)));out=cv.toDataURL('image/webp',q);
+  if(!out.startsWith('data:image/webp')){const a=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;let t=0;for(let i=3;i<a.length;i+=397*4)if(a[i]<250){t=1;break}if(!t)out=cv.toDataURL('image/jpeg',q)}
+  if(!cap||out.length<=cap)break}return out}
+const IMCAP=340000; // รูปในข้อเก็บในเครื่องได้จำกัด จึงคุมขนาดไว้ราว 250 KB ต่อรูป
+function readImg(f,max,cb){if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onerror=()=>toast('เปิดรูปนี้ไม่ได้ — ลองไฟล์ JPG หรือ PNG');im.onload=()=>{const d=imgEnc(im,max,IMCAP);URL.revokeObjectURL(u);cb(d)};im.src=u}
 function themeImg(k,inp,max){readImg(inp.files[0],max,u=>{setTheme(k,u);renderDesign()})}
 let confirmThemeReset=false,themeMsg='';
 function updBar(){const el=$('dBar');if(!el)return;const d=dirty();
@@ -1846,8 +1849,8 @@ function skResetEl(){const L=((skS().L||{})[SKSCR]||{});delete L[SKSEL];tileSave
 function skResetScr(){const s=skS();if(s.L)delete s.L[SKSCR];tileSave();render()}
 function skBgReset(){const s=skS();if(s.bg)delete s.bg[SKSCR];tileSave();render()}
 function skBgUpload(inp){const f=inp.files[0];inp.value='';if(!f||!/^image\//.test(f.type))return toast('เลือกไฟล์รูป');const fr=new FileReader();
- fr.onload=()=>{const im=new Image();im.onload=()=>{const cv=document.createElement('canvas');cv.width=1920;cv.height=1080;const x=cv.getContext('2d'),sc=Math.max(1920/im.width,1080/im.height),w=im.width*sc,h=im.height*sc;x.drawImage(im,(1920-w)/2,(1080-h)/2,w,h);
-  const d=cv.toDataURL('image/webp',.86),key='c_'+SKSCR.replace(/\./g,'_')+'_'+Date.now().toString(36);toast('กำลังอัปโหลดพื้นหลัง…');
+ fr.onload=()=>{const im=new Image();im.onload=()=>{const cv=document.createElement('canvas');cv.width=1920;cv.height=1080;const x=cv.getContext('2d'),sc=Math.max(1920/im.width,1080/im.height),w=im.width*sc,h=im.height*sc;x.imageSmoothingQuality='high';x.drawImage(sc<.5?imgFit(im,Math.round(w),Math.round(h)):im,(1920-w)/2,(1080-h)/2,w,h);
+  const d=cv.toDataURL('image/webp',.92),key='c_'+SKSCR.replace(/\./g,'_')+'_'+Date.now().toString(36);toast('กำลังอัปโหลดพื้นหลัง…');
   fetch(SKDB+SKPATH+key+'.json',{method:'PUT',body:JSON.stringify({d,t:Date.now()})}).then(r=>{if(!r.ok)throw r.status;SKI[key]=d;const s=skS();s.bg=s.bg||{};s.bg[SKSCR]=key;tileSave();toast('✓ เปลี่ยนพื้นหลังแล้ว');render()}).catch(e=>toast('อัปโหลดไม่ได้ ('+e+')'))};im.src=fr.result};fr.readAsDataURL(f)}
 function skinEditor(){const s=skS(),ctx=skSample(SKSCR),o=SKSEL&&skEff(SKSCR,SKSEL);skPreload();
  const fams=['g1','g2','g3','fin'];const famOpt=v=>`<option value="auto">อัตโนมัติ (${esc(SKF[v]||'ไม่ใช้')})</option>`+fams.map(f=>`<option value="${f}">${esc(SKF[f])}</option>`).join('')+'<option value="none">ไม่ใช้สกินกับเกมนี้</option>';
@@ -1903,20 +1906,67 @@ function listenL(){if(!R||MON)return;try{esL&&esL.close()}catch(e){}
  esL.addEventListener('put',e=>{const d=JSON.parse(e.data);d.path==='/'?applyL(d.data):pullL()});esL.addEventListener('patch',pullL)}
 window.addEventListener('storage',e=>{if(e.key===LKEY){try{applyLobj(JSON.parse(e.newValue))}catch(_){}}});
 // ---- รูปกราฟิก (asset) ----
-function srcUrl(s){if(!s)return '';if(s.startsWith('a:')){const id=s.slice(2);if(A[id])return A[id];loadAsset(id);return ''}return s}
+// a:id = รูป · m:id.จำนวนชิ้น = คลิป/เสียง · อย่างอื่น = ลิงก์ — ทุกอย่างถูกเก็บเต็มคุณภาพไว้ในเครื่อง แล้วเล่นจากเครื่อง ไม่พึ่งเน็ตตอนขึ้นจอ
+function srcUrl(s){if(!s)return '';if(MC[s])return MC[s];if(s.startsWith('m:'))return '';if(s.startsWith('a:')){const id=s.slice(2);if(A[id])return A[id];loadAsset(id);return ''}return s}
+const MC={},MCS={},MCP=1048576,MCMAX=300; // MC=ไฟล์ที่พร้อมในเครื่อง · MCS=สถานะ {d:%โหลด u:%ส่ง e:พลาด} · ชิ้นละ 1 MB · ส่งเข้าห้องไม่เกิน 300 MB/ไฟล์
+const mcOn=()=>!MON&&!!self.caches&&(SW||view==='program'),mcC=()=>caches.open('quiz-media'),mcK=(s,i)=>location.origin+'/__m/'+encodeURIComponent(s)+(i==null?'':'/'+i),mcN=s=>+s.split('.').pop()||1,zz=ms=>new Promise(r=>setTimeout(r,ms));
+const gfxK=k=>R.db.replace(/\/+$/,'')+'/rooms/'+encodeURIComponent(R.room+'-gfx')+(k?'/'+encodeURIComponent(k).replace(/\./g,'_'):'')+'.json';
+async function mcFetch(u,o,ms){const ab=new AbortController(),t=setTimeout(()=>ab.abort(),ms||90000);try{const r=await fetch(u,{...o,signal:ab.signal});return {ok:r.ok,status:r.status,cr:r.headers.get('content-range'),blob:await r.blob()}}finally{clearTimeout(t)}}
+const mcText=b=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=j;f.readAsDataURL(b)});
+function mcSet(s,b){if(MC[s])return;MC[s]=URL.createObjectURL(b);delete MCS[s];render();if(mcF&&R&&view==='program'&&!mcSum().w.length)hbBeat()}
 function loadAsset(id){if(A[id]||aWait[id])return;try{const v=localStorage.getItem('quiz-gfx:'+id);if(v){A[id]=v;return}}catch(e){}
- if(MON||!R)return;aWait[id]=1;
- fetch(R.db.replace(/\/+$/,'')+'/rooms/'+encodeURIComponent(R.room+'-gfx')+'/'+id+'.json').then(r=>r.json()).then(v=>{delete aWait[id];if(v&&v.d){A[id]=v.d;PG.force=1;render()}}).catch(()=>{delete aWait[id]})}
-function gfxRead(f,cb){if(!f)return;if(!/^image\//.test(f.type)){toast('ใส่ได้เฉพาะไฟล์รูป (PNG/JPG/WebP/GIF) — วิดีโอให้ใช้ลิงก์ไฟล์แทน');return}
- const fr=new FileReader();fr.onload=()=>{const raw=fr.result;if(f.size<1.6e6&&/png|webp|gif/.test(f.type))return cb(raw);
-  const im=new Image();im.onload=()=>{const sc=Math.min(1,1920/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);
-   cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);cb(/png|webp|gif/.test(f.type)?cv.toDataURL('image/png'):cv.toDataURL('image/jpeg',.88))};im.src=raw};fr.readAsDataURL(f)}
-function gfxUpload(iid,inp){const f=inp.files[0];gfxRead(f,d=>{const id='g'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);A[id]=d;
- if(R){toast('กำลังอัปโหลดรูป…');fetch(R.db.replace(/\/+$/,'')+'/rooms/'+encodeURIComponent(R.room+'-gfx')+'/'+id+'.json',{method:'PUT',body:JSON.stringify({d,n:f.name})}).then(r=>toast(r.ok?'✓ อัปโหลดรูปแล้ว':'อัปโหลดไม่ได้ ('+r.status+')')).catch(()=>toast('อัปโหลดไม่ได้ — เช็กเน็ต'))}
- else{try{localStorage.setItem('quiz-gfx:'+id,d)}catch(e){toast('รูปใหญ่เกินเก็บในเครื่อง — เชื่อมห้องก่อน หรือใช้ลิงก์ไฟล์')}}
- const old=(itemOf(iid)||{}).src;if(!itemOf(iid))return;commitL(()=>{itemOf(iid).src='a:'+id},'ใส่รูปแล้ว');if(old&&!srcShared(old,iid))dropAsset(old)})}
-function dropAsset(s){if(!s||!s.startsWith('a:'))return;const id=s.slice(2);delete A[id];try{localStorage.removeItem('quiz-gfx:'+id)}catch(e){}
- if(R)fetch(R.db.replace(/\/+$/,'')+'/rooms/'+encodeURIComponent(R.room+'-gfx')+'/'+id+'.json',{method:'DELETE'}).catch(()=>{})}
+ if(MON)return;aWait[id]=1;const key=mcK('a:'+id);(async()=>{let d='';try{const r=self.caches&&await (await mcC()).match(key);if(r)d=await r.text()}catch(e){}
+  if(!d&&R){const v=await (await fetch(gfxK(id))).json();if(v&&v.d){d=v.d;try{await (await mcC()).put(key,new Response(d))}catch(e){}}}
+  if(!d)throw 0;delete aWait[id];A[id]=d;render()})().catch(()=>setTimeout(()=>{delete aWait[id]},2500))}
+function gfxRead(f,cb){if(!f)return;if(!/^image\//.test(f.type)){toast('ใส่ได้เฉพาะไฟล์รูป (PNG/JPG/WebP/GIF)');return}
+ if(f.size<1.6e6||/gif/.test(f.type)&&f.size<6e6)return mcText(f).then(cb);
+ const u=URL.createObjectURL(f),im=new Image();im.onerror=()=>toast('เปิดรูปนี้ไม่ได้ — ลองไฟล์ JPG หรือ PNG');im.onload=()=>{const d=imgEnc(im,1920);URL.revokeObjectURL(u);cb(d)};im.src=u}
+function gfxUpload(iid,inp){const f=inp.files[0];gfxRead(f,async d=>{const id='g'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);A[id]=d;
+ try{await (await mcC()).put(mcK('a:'+id),new Response(d))}catch(e){try{localStorage.setItem('quiz-gfx:'+id,d)}catch(_){toast('พื้นที่เก็บในเครื่องไม่พอ')}}
+ mcAttach(iid,{src:'a:'+id,fn:f.name,mb:0},'✓ ใส่รูปแล้ว')})}
+// ใส่คลิป/เสียง: เก็บต้นฉบับในเครื่องนี้ก่อน ใช้ได้ทันที แล้วค่อยทยอยส่งเข้าห้องให้เครื่องอื่น
+async function mcAdd(iid,inp){const f=inp.files[0];if(!f||!itemOf(iid))return;if(!/^(video|audio)\//.test(f.type))return toast('ใส่ได้เฉพาะไฟล์วิดีโอหรือเสียง');
+ const s='m:v'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)+'.'+Math.max(1,Math.ceil(f.size/MCP));toast('กำลังเก็บ '+f.name+' ไว้ในเครื่อง…');
+ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+ try{await (await mcC()).put(mcK(s),new Response(f,{headers:{'content-type':f.type}}))}catch(e){return toast('เก็บไฟล์ไม่ได้ — พื้นที่ในเครื่องไม่พอ')}
+ MC[s]=URL.createObjectURL(f);mcAttach(iid,{src:s,fn:f.name,ty:f.type,mb:+(f.size/1048576).toFixed(1)},'✓ ใส่ '+f.name+' แล้ว');probe(itemOf(iid),1)}
+function mcAttach(iid,o,msg){const it=itemOf(iid);if(!it)return;const old=it.src;commitL(()=>{delete it.rm;delete it.dur;delete it.vw;delete it.vh;Object.assign(it,o)},msg);toast(msg);if(old&&old!==o.src&&!srcShared(old,iid))dropAsset(old);mcUp()}
+function dropAsset(s){if(!s||!/^[am]:/.test(s))return;const id=s.slice(2);delete A[id];if(MC[s]){URL.revokeObjectURL(MC[s]);delete MC[s]}delete MCS[s];try{localStorage.removeItem('quiz-gfx:'+id);localStorage.removeItem('quiz-mup:'+s)}catch(e){}
+ if(self.caches)mcC().then(c=>c.delete(mcK(s))).catch(()=>{});
+ if(!R)return;if(s[0]==='a')fetch(gfxK(id),{method:'DELETE'}).catch(()=>{});else{const o={};for(let i=0;i<mcN(s);i++)o[(id+'_p'+i).replace(/\./g,'_')]=null;fetch(gfxK(''),{method:'PATCH',body:JSON.stringify(o)}).catch(()=>{})}}
+// ลำดับโหลด: ของที่กำลังจะขึ้นจอก่อน
+function mcItems(){const at=Math.max(0,(L.rd&&L.rd.at)||0),o=[L.pgm.src,L.pvw.src];((L.rd&&L.rd.steps)||[]).slice(at).forEach(x=>o.push(...(x.items||[])));const ix=id=>{const i=o.indexOf(id);return i<0?1e6:i};
+ return L.items.filter(x=>x.src).sort((a,b)=>ix(a.id)-ix(b.id))}
+const mcRdy=it=>!!(MC[it.src]||it.src[0]==='a'&&it.src[1]===':'&&A[it.src.slice(2)]);
+let mcSc=0,mcF=0;async function mcScan(){if(!mcOn()||mcSc)return;mcSc=1;try{const c=await mcC();for(const it of mcItems()){const s=it.src;if(mcRdy(it))continue;if(s.startsWith('a:')){if(Object.keys(aWait).length<3)loadAsset(s.slice(2));continue}
+   const r=await c.match(mcK(s));if(r)mcSet(s,await r.blob())}if(!mcF&&L.items.length){mcF=1;if(R&&view==='program')hbBeat()}}catch(e){}finally{mcSc=0}mcDown();mcUp()}
+// โหลดทีละชิ้น เก็บทุกชิ้นที่ได้แล้ว: เน็ตหลุดหรือปิดหน้าไป กลับมาโหลดต่อจากเดิม
+let mcDn=0;const mcWait={};async function mcDown(){if(mcDn||!mcOn())return;mcDn=1;try{for(const it of mcItems()){const s=it.src;if(mcRdy(it)||s.startsWith('a:')||(mcWait[s]||0)>Date.now())continue;if(s.startsWith('m:')&&(!R||it.rm!==R.room))continue;
+   try{await (navigator.locks?navigator.locks.request('mc|'+s,()=>mcPull(it)):mcPull(it))}catch(e){if(e!=='stop'){MCS[s]={...(MCS[s]||{}),e:1};mcWait[s]=Date.now()+(s.startsWith('m:')?3000:20000)}}break}}finally{mcDn=0}}
+async function mcPull(it){const s=it.src,c=await mcC(),w=await c.match(mcK(s));if(w)return mcSet(s,await w.blob());const m=s.startsWith('m:');let n=m?mcN(s):0,ty=it.ty||'',done=0;const P=m?MCP:4*MCP,gone=()=>!L.items.some(x=>x.src===s);
+ const one=async i=>{if(gone())throw 'stop';const k=mcK(s,i);if(!await c.match(k)){let b;
+   if(m){const r=await mcFetch(gfxK((s.slice(2)+'_p'+i)));if(!r.ok)throw r.status;const v=JSON.parse(await r.blob.text());if(!v||!v.d)throw 404;b=await (await fetch(v.d)).blob()}
+   else{const cur=itemOf(L.pgm.src);while(cur&&cur.src===s&&L.pgm.src===cur.id&&!SW)await zz(1000);const r=await mcFetch(s,{headers:{Range:`bytes=${i*P}-${(i+1)*P-1}`}});if(r.status===416){n=i;return}if(!r.ok)throw r.status;ty=ty||r.blob.type;if(r.status===200){mcSet(s,r.blob);await c.put(mcK(s),new Response(r.blob));n=-1;return}b=r.blob;const t=r.cr&&+r.cr.split('/')[1];n=t?Math.ceil(t/P):b.size<P?i+1:0}
+   await c.put(k,new Response(b))}else if(!m){const b=await (await c.match(k)).blob();if(b.size<P)n=i+1}
+  done++;MCS[s]={d:n>0?Math.floor(done/n*100):0}};
+ if(m){let i=0;const run=async()=>{while(i<n)await one(i++)};await Promise.all([run(),run(),run()])}else{for(let i=0;n!==-1&&(!n||i<n);i++)await one(i);if(n===-1)return}
+ const bs=[];for(let i=0;i<n;i++)bs.push(await (await c.match(mcK(s,i))).blob());const b=new Blob(bs,{type:ty||'video/mp4'});await c.put(mcK(s),new Response(b,{headers:{'content-type':b.type}}));mcSet(s,b);for(let i=0;i<n;i++)c.delete(mcK(s,i))}
+// ส่งไฟล์จากเครื่องนี้เข้าห้อง (เบื้องหลัง · ส่งต่อจากเดิมได้)
+let mcUpg=0;async function mcUp(){if(mcUpg||!SW||MON||!R)return;mcUpg=1;const rm=R.room;try{for(const it of L.items.slice()){const s=it.src||'';if(!R||R.room!==rm)break;if(!/^[am]:/.test(s)||it.rm===rm||(mcWait['u'+s]||0)>Date.now())continue;
+   try{const put=async(k,o)=>{const r=await mcFetch(gfxK(k),{method:'PUT',body:JSON.stringify(o)});if(!r.ok)throw r.status};
+    if(s[0]==='a'){const d=A[s.slice(2)];if(!d)continue;await put(s.slice(2),{d})}
+    else{if(it.mb>MCMAX)continue;const w=await (await mcC()).match(mcK(s));if(!w)continue;const b=await w.blob(),n=mcN(s),lk='quiz-mup:'+s;let i=0;try{const v=(localStorage.getItem(lk)||'').split('|');if(v[0]===rm)i=+v[1]||0}catch(e){}
+     for(;i<n;i++){if(!L.items.some(x=>x.src===s)||!R||R.room!==rm)throw 'stop';MCS[s]={u:Math.floor(i/n*100)};await put(s.slice(2)+'_p'+i,{d:await mcText(b.slice(i*MCP,(i+1)*MCP))});try{localStorage.setItem(lk,rm+'|'+(i+1))}catch(e){}}
+     delete MCS[s];try{localStorage.removeItem(lk)}catch(e){}}
+    if(R&&R.room===rm&&L.items.some(x=>x.src===s)){L.items.forEach(x=>{if(x.src===s)x.rm=rm});saveL()}}
+   catch(e){if(e!=='stop')mcWait['u'+s]=Date.now()+4000}}}finally{mcUpg=0}}
+// สรุปว่าจอนี้มีไฟล์ครบหรือยัง (ส่งไปกับสัญญาณ presence ให้คนคุมเห็น)
+function mcSum(){const a=mcItems(),w=a.filter(x=>!mcRdy(x));return {n:a.length,w:w.slice(0,40).map(x=>x.id),p:w.length&&MCS[w[0].src]&&MCS[w[0].src].d||0}}
+function mcOut(){if(!R)return null;const now=Date.now()+HB.off,ps=Object.values(HB.peers||{}).filter(p=>p&&p.v==='program'&&p.m&&now-p.t<16000);if(!ps.length)return null;return ps.map(p=>p.m).sort((a,b)=>((b.w||[]).length)-((a.w||[]).length))[0]}
+function mcTxt(it){const s=it.src;if(!s)return '';const m=MCS[s]||{};if(!mcRdy(it)){if(m.d!=null)return 'กำลังโหลด '+m.d+'%';if(s.startsWith('m:'))return it.mb>MCMAX?'ไฟล์ใหญ่ อยู่เฉพาะเครื่องที่ใส่':'รอไฟล์จากเครื่องที่ใส่';return m.e?'เล่นผ่านเน็ต':'กำลังโหลด…'}
+ if(m.u!=null)return 'ส่งเข้าห้อง '+m.u+'%';const o=mcOut();if(o&&(o.w||[]).includes(it.id))return it.mb>MCMAX?'ไฟล์ใหญ่ อยู่เฉพาะเครื่องนี้':'จอกำลังโหลด'+(o.w[0]===it.id&&o.p?' '+o.p+'%':'…');return ''}
+function mcDraw(){document.querySelectorAll('[data-mc]').forEach(e=>{const it=itemOf(e.dataset.mc),t=it?mcTxt(it):'';if(e.textContent!==t)e.textContent=t;e.hidden=!t})}
+if(!MON){setInterval(mcScan,1500);setInterval(mcDraw,500)}
 // ---- การสั่งงาน ----
 const BASES=[['game','🎮','จอเกม','คำถาม/แผ่นป้ายจากหน้าคุมเกม'],['board','🏆','คะแนน','บอร์ดคะแนนทุกทีม'],['scene','🎬','ฉากรวม','จอเกม+คะแนนตามที่ออกแบบ'],['none','⬛','ว่าง','ไม่แสดงอะไร (โปร่งใส)']];
 const sameStack=(a,b)=>['src','lt','logo','tk'].every(k=>(a[k]??null)===(b[k]??null));
@@ -1948,17 +1998,19 @@ function lvDup(id){const it=itemOf(id);if(!it)return;const n={...JSON.parse(JSON
 function lvAddFiles(files,g){let n=0;[...files].forEach((f,i)=>{const t=f.type||'',k=/^video\//.test(t)?'video':/^audio\//.test(t)?'audio':/^image\//.test(t)?(g==='ov'?'logo':'slide'):'';
  if(!k){toast('ข้าม '+f.name+' — ไม่ใช่ไฟล์ภาพ วิดีโอ หรือเสียง');return}
  const id='i'+Date.now().toString(36)+i,it=lvBlank(k,id);it.name=f.name.replace(/\.[^.]+$/,'').slice(0,40);commitL(()=>{L.items.push(it)});n++;
- if(k==='video'||k==='audio')stUpload(id,{files:[f]});else gfxUpload(id,{files:[f]})});if(n>1)toast('เพิ่ม '+n+' ไฟล์ — กำลังอัปโหลด')}
+ if(k==='video'||k==='audio')mcAdd(id,{files:[f]});else gfxUpload(id,{files:[f]})});if(n>1)toast('เพิ่ม '+n+' ไฟล์')}
 // สถานะความพร้อมของแต่ละสื่อ (เช็กก่อนไลฟ์)
 var BAD={},PROBED={};
-function itState(it){if(upPct[it.id]!=null)return['up','อัปโหลด '+upPct[it.id]+'%'];
+function itState(it){
  if(!it.src)return it.k==='break'||(it.k==='lt'&&(it.t1||it.t2))?['ok','พร้อม']:['miss',it.k==='lt'?'ยังไม่มีข้อความ':'ยังไม่มีไฟล์'];
- if(BAD[it.id]===it.src)return['bad','เปิดไฟล์ไม่ได้'];if(it.src.startsWith('a:')&&!A[it.src.slice(2)])return['chk','กำลังโหลด…'];return['ok','พร้อม']}
+ if(BAD[it.id]===it.src)return['bad','เปิดไฟล์ไม่ได้'];if(/^[am]:/.test(it.src)&&!mcRdy(it))return['chk','กำลังโหลด'];return['ok','พร้อม']}
 function probe(it,force){const u=srcUrl(it.src);if(!u)return;const key=it.id+'|'+it.src;if(PROBED[key]&&!force)return;PROBED[key]=1;const src=it.src;
  const bad=()=>{BAD[it.id]=src;render()},ok=()=>{if(BAD[it.id]){delete BAD[it.id];render()}};
  if(/^(video|audio)$/.test(it.k)){const m=document.createElement(it.k==='audio'?'audio':'video');m.preload='metadata';m.muted=true;m.onerror=bad;
-  m.onloadedmetadata=()=>{ok();if(isFinite(m.duration)){const d=Math.round(m.duration*10)/10;if(d!==it.dur){it.dur=d;saveL()}}};m.src=u}
- else{const im=new Image();im.onload=ok;im.onerror=bad;im.src=u}}
+  m.onloadedmetadata=()=>{if(it.k==='video'&&!m.videoWidth)return bad();ok();mcDim(it,src,m.videoWidth,m.videoHeight);if(isFinite(m.duration)){const d=Math.round(m.duration*10)/10;const x=itemOf(it.id);if(x&&x.src===src&&d!==x.dur){x.dur=d;saveL()}}};m.src=u}
+ else{const im=new Image();im.onload=()=>{ok();mcDim(it,src,im.naturalWidth,im.naturalHeight)};im.onerror=bad;im.src=u}}
+function mcDim(it,src,w,h){const x=itemOf(it.id);if(!SW||!w||!x||x.src!==src||x.vw===w&&x.vh===h)return;x.vw=w;x.vh=h;saveL()}
+const mcLow=it=>/^(video|slide|break)$/.test(it.k)&&it.vw>0&&Math.max(it.vw/1920,it.vh/1080)<.66;
 function probeAll(f){L.items.forEach(it=>probe(it,f));if(f)toast('กำลังตรวจไฟล์ทั้งหมด…')}
 // ---- ลากการ์ดสลับตำแหน่ง (เมาส์: กดค้างแล้วลาก · จอสัมผัส: แตะค้างครู่หนึ่งแล้วลาก หรือจับที่ไอคอนจุด) ----
 var DG=null,DGend=0,lvLock=(()=>{try{return localStorage.getItem('quiz-lvlock')==='1'}catch(e){return false}})();
@@ -1997,10 +2049,10 @@ function baseHtml(st){const s=st.src||'none';
   if(t.boardOn)inner+=`<div class="sc-el" style="${scPos(t,'bd')}">${boardHtml(t)}</div>`;
   return ['themed',`<div class="scene-wrap"><div class="scene-cv">${inner}</div></div>`]}
  const it=itemOf(s);if(!it)return ['',''];const u=srcUrl(it.src);
- if(it.k==='video'){if(!u)return ['pgfull',`<div class="pgbreak"><p>${esc(it.name)} (ยังไม่ใส่วิดีโอ)</p></div>`];
-  return ['pgfull',`<video class="pgimg pgvid" src="${esc(u)}" data-vt="${+st.vt||0}" data-vol="${it.vol!=null?+it.vol:100}" style="object-fit:${it.fit==='cover'?'cover':'contain'}" playsinline ${it.loop?'loop':''} ${it.mute||MON?'muted':''} preload="auto"></video>`]}
+ if(it.k==='video'){if(!u)return ['pgfull',it.src?'<div class="pgwait"></div>':`<div class="pgbreak"><p>${esc(it.name)} (ยังไม่ใส่วิดีโอ)</p></div>`];
+  return ['pgfull',`<video class="pgimg pgvid" data-s="${esc(it.src)}" src="${esc(u)}" data-vt="${+st.vt||0}" data-vol="${it.vol!=null?+it.vol:100}" style="object-fit:${it.fit==='cover'?'cover':'contain'}" playsinline ${it.loop?'loop':''} ${it.mute||MON?'muted':''} preload="auto"></video>`]}
  if(it.k==='break')return ['pgfull',`${u?`<img class="pgimg" src="${esc(u)}" alt="">`:''}<div class="pgbreak">${it.t1?`<h1>${esc(it.t1)}</h1>`:''}${it.t2?`<p>${esc(it.t2)}</p>`:''}${st.cdEnd?`<div class="cdv" data-end="${st.cdEnd}">--:--</div>`:''}</div>`];
- return ['pgfull',u?`<img class="pgimg" src="${esc(u)}" alt="">`:`<div class="pgbreak"><p>${esc(it.name)} (ยังไม่ใส่รูป)</p></div>`]}
+ return ['pgfull',u?`<img class="pgimg" data-s="${esc(it.src)}" src="${esc(u)}" alt="">`:it.src?'':`<div class="pgbreak"><p>${esc(it.name)} (ยังไม่ใส่รูป)</p></div>`]}
 const LTS=[['block','แถบแดงทึบ'],['stack','แดงบน ขาวล่าง'],['tab','กล่องขาว ขอบแดง'],['rule','เส้นแดงคู่'],['slant','เอียงพุ่ง'],['label','ป้ายเล็กด้านบน'],['split','ไฮไลต์คำแรก']];
 function lt3Html(it,x,y){const sty=it.sty||'block',t1=String(it.t1||''),t2=String(it.t2||'');
  let a=esc(t1),b=esc(t2);if(sty==='split'){const w=t1.trim().split(/\s+/);if(w.length>1)a=`<span class="w1">${esc(w[0])}</span>${esc(w.slice(1).join(' '))}`;const v=t2.trim().split(/\s+/);if(v.length>1)b=`${esc(v.slice(0,-1).join(' '))}<span class="hl">${esc(v[v.length-1])}</span>`;else if(t2)b=`<span class="hl">${esc(t2)}</span>`}
@@ -2030,8 +2082,9 @@ function renderProgram(){const root=$('v-program');if(!root)return;mmLoad();cons
   if(mm&&PG.pend&&PG.mm){stc=PG.mm;stc.cut=swap}else if(su){PG.pend=1;const c=stc={cut:swap,end:null};PG.mm=mm?c:null;playSting(su,sv,()=>c.cut(),()=>{const f=c.end;c.end=null;if(f)f()})}else swap()}
  else if(PG.pend){PG.html=html;PG.cls=cls}
  else if(html!==PG.html||PG.force){const d=base.lastElementChild,it=itemOf(st.src),v=d.querySelector('video.pgvid');
-  if(it&&it.k==='video'&&v&&v.getAttribute('src')===srcUrl(it.src)){v.loop=!!it.loop;v.muted=!!(it.mute||MON);v.volume=Math.min(1,Math.max(0,(it.vol!=null?+it.vol:100)/100));v.style.objectFit=it.fit==='cover'?'cover':'contain'}
-  else{d.className='pgl '+cls;d.innerHTML=html;medInit()}PG.html=html}
+  if(it&&it.k==='video'&&v&&v.dataset.s===it.src){v.loop=!!it.loop;v.muted=!!(it.mute||MON);v.volume=Math.min(1,Math.max(0,(it.vol!=null?+it.vol:100)/100));v.style.objectFit=it.fit==='cover'?'cover':'contain'}
+  else if(it&&it.k==='slide'&&(d.querySelector('img')||{dataset:{}}).dataset.s===it.src){}
+  else{d.className='pgl '+cls;d.innerHTML=html;const nv=d.querySelector('video.pgvid'),w=(+st.vt||0)-NOW();if(nv&&w>0&&MON!=='pvw'){d.classList.add('vhold');nv.dataset.hold=1;const no=PG.no;setTimeout(()=>{if(PG.no!==no||!nv.isConnected)return;delete nv.dataset.hold;d.classList.remove('vhold');medInit()},w)}medInit()}PG.html=html}
  const f=PG.force;PG.force=0;
  [['ovLt','lt'],['ovLogo','logo']].forEach(([eid,k])=>{const el=$(eid);if(f&&el)el.dataset.h='';setOv(el,st[k]||'',st[k]?ovHtml(k,st[k]):'')});
  const tk=st.tk!=null&&st.tk!=='';setOv($('ovTk'),tk?'tk:'+st.tk+'|'+(L.tkLabel||''):'',tk?`<div class="tk-bar">${L.tkLabel?`<div class="tk-lab">${esc(L.tkLabel)}</div>`:''}<div class="tk-wrap"><div class="tk-run" style="animation-duration:${Math.max(12,String(st.tk).length*0.28)}s">${esc(st.tk)}</div></div></div>`:'');
@@ -2064,28 +2117,14 @@ function auSync(){const want=L.au||{};
 setInterval(()=>{if(!isLv()||MON||!L.au)return;let ch=0;Object.entries(L.au).forEach(([id,o])=>{const it=itemOf(id);if(!it){delete L.au[id];ch=1;return}if(!it.loop&&+it.dur&&NOW()-o.at>(+it.dur+1)*1000){delete L.au[id];ch=1}});if(ch)saveL();
  document.querySelectorAll('.aupad[data-at]').forEach(b=>{const d=+b.dataset.dur,at=+b.dataset.at,i=b.querySelector('.aup i');if(i&&d)i.style.width=Math.min(100,(NOW()-at)/10/d)+'%'})},500);
 const fmtDur=d=>{d=Math.round(+d||0);return Math.floor(d/60)+':'+String(d%60).padStart(2,'0')};
-// อัปโหลดไฟล์ใหญ่ไป Firebase Storage (ต้องเปิด Storage ในโปรเจกต์)
-var upPct={};
-function stUpload(iid,inp){const f=inp.files[0];inp.value='';if(!f)return;const it=itemOf(iid);if(!it)return;
- if(!/^(video|audio|image)\//.test(f.type))return toast('ใส่ได้เฉพาะไฟล์ภาพ วิดีโอ หรือเสียง');
- const b=FB.bucket,path='media/'+Date.now().toString(36)+'_'+f.name.replace(/[^\w.\-]+/g,'_'),x=new XMLHttpRequest();
- x.open('POST','https://firebasestorage.googleapis.com/v0/b/'+b+'/o?uploadType=media&name='+encodeURIComponent(path));x.setRequestHeader('Content-Type',f.type);
- x.upload.onprogress=e=>{if(!e.total)return;upPct[iid]=Math.round(e.loaded/e.total*100);const el=$('up-'+iid);if(el)el.textContent='กำลังอัปโหลด '+upPct[iid]+'%'};
- x.onload=()=>{delete upPct[iid];let j={};try{j=JSON.parse(x.responseText)}catch(e){}
-  if(x.status>=200&&x.status<300&&j.downloadTokens){const u='https://firebasestorage.googleapis.com/v0/b/'+b+'/o/'+encodeURIComponent(path)+'?alt=media&token='+String(j.downloadTokens).split(',')[0];
-   commitL(()=>{it.src=u;it.fn=f.name;it.mb=+(f.size/1048576).toFixed(1)},'✓ อัปโหลดแล้ว');medProbe(it);toast('✓ อัปโหลด '+f.name+' แล้ว')}
-  else toast(x.status===401||x.status===403?'อัปโหลดไม่ได้ — Rules ของ Storage ไม่อนุญาต':x.status===404||x.status===400?'อัปโหลดไม่ได้ — ยังไม่ได้เปิด Firebase Storage (ใช้โฟลเดอร์ media แทนได้)':'อัปโหลดไม่ได้ ('+x.status+')');render()};
- x.onerror=()=>{delete upPct[iid];toast('อัปโหลดไม่ได้ — เช็กเน็ต หรือยังไม่ได้เปิด Storage');render()};upPct[iid]=0;x.send(f);render()}
-function medProbe(it){if(it)probe(it,1)}
-// ไฟล์ในโฟลเดอร์ public/media ของเว็บ (สร้างรายการอัตโนมัติตอน firebase deploy)
-var MF=null;function mfLoad(){MF=MF||[];fetch('/media/index.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(v=>{MF=Array.isArray(v)?v:[];render()}).catch(()=>{MF=[];render()})}
 const TRS=[['mm','MISSION : MIND'],['cut','ตัดทันที'],['fade','จาง'],['dip','จางผ่านโปร่งใส'],['slide','สไลด์ซ้าย'],['up','สไลด์ขึ้น'],['wipe','ปาด'],['bar','ปาดแถบแดง'],['zoom','ซูม'],['blur','เบลอ']];
 // จอตัวอย่างในหน้าคุมไลฟ์ (iframe) รับข้อมูลจากหน้าแม่โดยตรง ไม่ผ่านเน็ต
-if(MON)window.addEventListener('message',e=>{const m=e.data;if(!m||m.t!=='feed')return;if(m.off!=null)clkOff=m.off;if(m.S)S=JSON.parse(m.S);if(m.L)L=Object.assign(LDEF(),m.L);if(m.A){Object.assign(A,m.A);PG.force=1}render()});
+if(MON)window.addEventListener('message',e=>{const m=e.data;if(!m||m.t!=='feed')return;if(m.off!=null)clkOff=m.off;if(m.S)S=JSON.parse(m.S);if(m.L)L=Object.assign(LDEF(),m.L);if(m.A)Object.assign(A,m.A);if(m.M)Object.assign(MC,m.M);render()});
 let monSent={};
-function feedMons(){['monPvw','monPgm'].forEach(id=>{const f=$(id);if(!f||!f.contentWindow)return;const s=JSON.stringify(S),sent=monSent[id]||(monSent[id]={S:'',A:{}});
+function feedMons(){['monPvw','monPgm'].forEach(id=>{const f=$(id);if(!f||!f.contentWindow)return;const s=JSON.stringify(S),sent=monSent[id]||(monSent[id]={S:'',A:{},M:{}});
  const nA={};Object.keys(A).forEach(k=>{if(!sent.A[k]){nA[k]=A[k];sent.A[k]=1}});
- try{f.contentWindow.postMessage({t:'feed',off:clkOff,S:s!==sent.S?s:null,L,A:Object.keys(nA).length?nA:null},'*')}catch(e){}sent.S=s})}
+ const nM={};Object.keys(MC).forEach(k=>{if(sent.M[k]!==MC[k])nM[k]=sent.M[k]=MC[k]});
+ try{f.contentWindow.postMessage({t:'feed',off:clkOff,S:s!==sent.S?s:null,L,A:Object.keys(nA).length?nA:null,M:Object.keys(nM).length?nM:null},'*')}catch(e){}sent.S=s})}
 function monReload(){monSent={}}
 function fitMons(){document.querySelectorAll('.mon .scr').forEach(w=>{const f=w.firstElementChild;if(f)f.style.transform=`scale(${w.clientWidth/1920})`})}
 window.addEventListener('resize',fitMons);
@@ -2096,13 +2135,12 @@ function lvEditor(it){const on=['src','lt','logo'].some(k=>L.pgm[k]===it.id)||!!
  const num=(k,lab,min,max)=>`<label class="numf"><span>${lab}</span><input type="number" min="${min}" max="${max}" value="${it[k]}" onchange="lvSet('${it.id}','${k}',this.value)"></label>`;
  return `<div class="lved">${on?'<div class="warnline">● กราฟิกนี้ออนแอร์อยู่ — แก้แล้วจะเปลี่ยนบนไลฟ์ทันที</div>':''}
  <div class="row"><label class="numf" style="flex:2"><span>ชื่อ (เห็นเฉพาะคนคุม)</span><input value="${esc(it.name)}" onchange="lvSet('${it.id}','name',this.value)"></label></div>
- ${isM?`<div class="row" style="align-items:center">${it.src?`<span class="lvfile">${it.k==='video'?'🎞':'🔊'} ${esc(it.fn||decodeURIComponent(String(it.src).split('?')[0].split('/').pop()))}${it.dur?' · '+fmtDur(it.dur):''}${it.mb?' · '+it.mb+' MB':''}</span>`:''}<label class="upl sm">⤒ ${it.src?'เปลี่ยนไฟล์':'อัปโหลด'+(it.k==='video'?'วิดีโอ':'เสียง')} (Firebase Storage)<input type="file" accept="${it.k}/*" hidden onchange="stUpload('${it.id}',this)"></label><span id="up-${it.id}" class="warnline">${upPct[it.id]!=null?'กำลังอัปโหลด '+upPct[it.id]+'%':''}</span></div>
- <label class="numf"><span>หรือเลือกจากโฟลเดอร์ media ของเว็บ (แนะนำสำหรับไฟล์ใหญ่ · ไม่ต้องอัปโหลดผ่านหน้านี้)</span><select onfocus="if(!MF)mfLoad()" onchange="if(this.value){lvSet('${it.id}','src',this.value);itemOf('${it.id}').fn='';medProbe(itemOf('${it.id}'))}"><option value="">${MF===null?'แตะเพื่อโหลดรายการ…':MF.filter(f=>f.k===it.k).length?'— เลือกไฟล์ —':'ไม่พบไฟล์'+(it.k==='video'?'วิดีโอ':'เสียง')+'ใน public/media'}</option>${(MF||[]).filter(f=>f.k===it.k).map(f=>`<option value="${esc(f.p)}" ${it.src===f.p?'selected':''}>${esc(f.n)} · ${f.mb} MB</option>`).join('')}</select></label>
- <label class="numf"><span>หรือวางลิงก์ไฟล์โดยตรง</span><input value="${esc(it.src||'')}" placeholder="https://…/clip.mp4" onchange="lvSet('${it.id}','src',this.value.trim());itemOf('${it.id}').fn='';medProbe(itemOf('${it.id}'))"></label>
+ ${isM?`<div class="row" style="align-items:center">${it.src?`<span class="lvfile">${it.k==='video'?'🎞':'🔊'} ${esc(it.fn||decodeURIComponent(String(it.src).split('?')[0].split('/').pop()))}${it.dur?' · '+fmtDur(it.dur):''}${it.mb?' · '+it.mb+' MB':''}</span>`:''}<label class="upl sm">⤒ ${it.src?'เปลี่ยนไฟล์':'ใส่ไฟล์'+(it.k==='video'?'วิดีโอ':'เสียง')}<input type="file" accept="${it.k}/*" hidden onchange="mcAdd('${it.id}',this)"></label></div>
+ <label class="numf"><span>หรือวางลิงก์ไฟล์โดยตรง</span><input value="${/^[am]:/.test(it.src||'')?'':esc(it.src||'')}" placeholder="https://…/clip.mp4" onchange="if(this.value.trim()){mcAttach('${it.id}',{src:this.value.trim(),fn:'',mb:0},'✓ ใส่ลิงก์แล้ว');probe(itemOf('${it.id}'),1)}"></label>
  <div class="row" style="align-items:center"><label class="ck"><input type="checkbox" ${it.loop?'checked':''} onchange="lvSet('${it.id}','loop',this.checked)"> วนซ้ำ</label>${it.k==='video'?`<label class="ck"><input type="checkbox" ${it.mute?'checked':''} onchange="lvSet('${it.id}','mute',this.checked)"> ปิดเสียงวิดีโอ</label><label class="numf" style="min-width:150px"><span>การวางภาพ</span><select onchange="lvSet('${it.id}','fit',this.value)"><option value="contain" ${it.fit!=='cover'?'selected':''}>พอดีจอ (เห็นครบ)</option><option value="cover" ${it.fit==='cover'?'selected':''}>เต็มจอ (ตัดขอบ)</option></select></label>`:''}<label class="numf" style="min-width:180px"><span>ระดับเสียง ${it.vol!=null?+it.vol:100}%</span><input type="range" min="0" max="100" step="5" value="${it.vol!=null?+it.vol:100}" onchange="lvSet('${it.id}','vol',this.value);render()"></label></div>
  ${it.k==='video'?`<details><summary>ใช้เป็นภาพเปลี่ยนฉาก (Stinger)</summary><div style="font-size:13px;color:var(--mute)">เลือก “คลิป: ${esc(it.name)}” ที่ช่องเอฟเฟกต์ใต้ปุ่ม “ขึ้นจอ” · วิดีโอนี้จะเล่นทับจอ แล้วตัดเปลี่ยนจอตอนวินาทีที่กำหนด · ควรเป็น WebM/MOV ที่มีพื้นโปร่งใส</div><div class="row">${num('cut','ตัดเปลี่ยนจอที่วินาที',0,30)}</div></details>`:''}
  <div style="font-size:12px;color:var(--mute)">รองรับ MP4 (H.264) · WebM · MP3 · WAV · M4A — ใน OBS เสียงจะออกผ่าน Browser Source (ติ๊ก “Control audio via OBS” เพื่อปรับใน Audio Mixer)</div>`:`<div class="row" style="align-items:center">${u?`<img class="lvprev" src="${esc(u)}" alt="">`:''}<label class="upl sm">🖼 ${u?'เปลี่ยนรูป':'ใส่รูป'} (PNG โปร่งใสได้ · แนะนำ 1920×1080)<input type="file" accept="image/*" hidden onchange="gfxUpload('${it.id}',this)"></label></div>
- <label class="numf"><span>หรือใช้ลิงก์ไฟล์ (เช่น /media/lower1.png ในโฟลเดอร์ media ของเว็บ)</span><input value="${it.src&&!it.src.startsWith('a:')?esc(it.src):''}" placeholder="https://… หรือ /media/ชื่อไฟล์.png" onchange="const o=itemOf('${it.id}').src;lvSet('${it.id}','src',this.value.trim());srcShared(o,'${it.id}')||dropAsset(o)"></label>`}
+ <label class="numf"><span>หรือใช้ลิงก์ไฟล์</span><input value="${it.src&&!it.src.startsWith('a:')?esc(it.src):''}" placeholder="https://…" onchange="const o=itemOf('${it.id}').src;lvSet('${it.id}','src',this.value.trim());srcShared(o,'${it.id}')||dropAsset(o)"></label>`}
  ${it.k==='lt'||it.k==='break'?`<div class="row"><label class="numf" style="flex:1"><span>${it.k==='lt'?'บรรทัด 1 (ชื่อ)':'หัวข้อ'}</span><input value="${esc(it.t1)}" onchange="lvSet('${it.id}','t1',this.value)"></label><label class="numf" style="flex:1"><span>${it.k==='lt'?'บรรทัด 2 (ตำแหน่ง/คำอธิบาย)':'ข้อความรอง'}</span><input value="${esc(it.t2)}" onchange="lvSet('${it.id}','t2',this.value)"></label></div><small style="color:var(--mute)">ถ้ารูปมีตัวหนังสืออยู่แล้ว เว้นว่างได้</small>`:''}
  ${it.k==='break'?`<div class="row">${num('min','นับถอยหลัง (นาที) · 0 = ไม่นับ',0,240)}</div>`:''}
  ${it.k==='lt'?`<div class="lbl">รูปแบบแถบชื่อ (ใช้เมื่อพิมพ์ข้อความ)</div><div class="ltpick">${LTS.map(([k,n])=>`<button class="${(it.sty||'block')===k?'on':''}" onclick="lvSet('${it.id}','sty','${k}');render()"><span class="pvw">${lt3Html({sty:k,t1:it.t1||'ชื่อ นามสกุล',t2:it.t2||'ตำแหน่ง หน้าที่'},6,16)}</span><b>${n}</b></button>`).join('')}</div>`:''}
@@ -2233,8 +2271,8 @@ function rdBody(only){const r=RD(),s=r.steps;
  const miss=s.filter(st=>!rdInfo(st).ok).length;
  return (only?'':go)+`<section class="card lvsec"><h3>คิวงาน ${s.length} ขั้น ${miss?`<small class="w">ยังไม่พร้อม ${miss} ขั้น — ${rdEdit?'เลือกสื่อ/เกมให้ครบ':'กด “แก้คิวงาน” หรือใส่ไฟล์ที่ “เตรียมสื่อ”'}</small>`:'<small style="color:var(--good)">พร้อมทุกขั้น</small>'}</h3><div class="rdlist">${rows}</div>${add}</section>`}
 var LVKEYS=[];
-function prepTop(){const sts=L.items.map(itState),c=k=>sts.filter(s=>s[0]===k).length,nm=c('miss'),nb=c('bad'),nu=c('up'),tot=L.items.length;
- const sum=!tot?'ยังไม่มีสื่อ — ลากไฟล์จากคอมมาวาง หรือกดปุ่ม ＋ ในแต่ละกลุ่ม':`<b>พร้อมใช้ ${c('ok')}/${tot}</b>${nm?` · <span class="w">ยังไม่มีไฟล์ ${nm}</span>`:''}${nb?` · <span class="b">เปิดไฟล์ไม่ได้ ${nb}</span>`:''}${nu?` · กำลังอัปโหลด ${nu}`:''}${!nm&&!nb&&!nu?' · ทุกอย่างพร้อมขึ้นจอ':''}`;
+function prepTop(){const sts=L.items.map(itState),c=k=>sts.filter(s=>s[0]===k).length,nm=c('miss'),nb=c('bad'),tot=L.items.length;
+ const sum=!tot?'ยังไม่มีสื่อ — ลากไฟล์จากคอมมาวาง หรือกดปุ่ม ＋ ในแต่ละกลุ่ม':`<b>พร้อมใช้ ${c('ok')}/${tot}</b>${nm?` · <span class="w">ยังไม่มีไฟล์ ${nm}</span>`:''}${nb?` · <span class="b">เปิดไฟล์ไม่ได้ ${nb}</span>`:''}${!nm&&!nb?' · ทุกอย่างพร้อมขึ้นจอ':''}`;
  return `<section class="card prepbar ${nb?'bad':nm?'warn':tot?'ok':''}"><div class="psum">${sum}</div><div class="row" style="align-items:center"><label class="upl">${svi('upload')} เพิ่มไฟล์จากเครื่อง (เลือกหลายไฟล์ได้)<input type="file" multiple accept="image/*,video/*,audio/*" hidden onchange="lvAddFiles(this.files);this.value=''"></label><button onclick="probeAll(1)">${svi('check')} ตรวจไฟล์ทั้งหมดอีกครั้ง</button><span class="phint">หรือลากไฟล์ภาพ/วิดีโอ/เสียงจากคอมมาวางในกลุ่มที่ต้องการ · ลาก ${svi('grip')} เพื่อเรียงลำดับ — ลำดับนี้คือลำดับการ์ดและเลขคีย์ลัดในหน้าไลฟ์</span></div></section>`}
 function prepSec(g){const T={base:['จอหลัก','วิดีโอ สไลด์ จอพัก · เลข 1–9 คือคีย์ลัด',['video','slide','break']],ov:['กราฟิกซ้อน','แถบชื่อ โลโก้ · วางรูปตรงนี้ = โลโก้',['lt','logo']],au:['เสียง','เพลง เอฟเฟกต์เสียง',['audio']]}[g];
  const rows=grpList(g).map((x,i)=>prepRow(x,i,g)).join('');
@@ -2244,13 +2282,15 @@ function prepRow(x,i,g){const kn=g==='base'&&i<9?i+1:'',grip=`<span class="grip"
  if(x.sys)return `<div class="lvrow sys" data-id="${x.id}"><div class="row prow">${grip}${nb}<span class="lvk">${x.ic}</span><b class="pnm">${esc(x.n)}<small>${esc(x.s)}</small></b><span class="st sys">ในระบบ</span></div></div>`;
  const it=x.it,st=itState(it),u=srcUrl(it.src),isM=it.k==='video'||it.k==='audio';
  const th=isM?`<span class="lvmini none">${it.dur?fmtDur(it.dur):it.k==='video'?'VIDEO':'AUDIO'}</span>`:u?`<img class="lvmini" src="${esc(u)}" alt="" draggable="false">`:`<span class="lvmini none">${it.k==='lt'||it.k==='break'?'TEXT':'—'}</span>`;
- const meta=[LK[it.k].split(' ').slice(1).join(' ').replace(/\s*\(.*\)/,''),it.fn||'',it.mb?it.mb+' MB':'',it.k==='lt'?[it.t1,it.t2].filter(Boolean).join(' · '):'',it.loop?'วนซ้ำ':''].filter(Boolean).join(' · ');
- return `<div class="lvrow ${lvEdit===it.id?'open':''}" data-id="${it.id}"><div class="row prow">${grip}${nb}<span class="lvk">${LK[it.k].split(' ')[0]}</span>${th}<b class="pnm">${esc(it.name)}<small>${esc(meta)}</small></b><span class="st ${st[0]}">${st[1]}</span><button class="ib" title="ทำสำเนา" onclick="lvDup('${it.id}')">${svi('copy')}</button><button onclick="lvEdit=lvEdit==='${it.id}'?'':'${it.id}';render()">${lvEdit===it.id?'ปิด':'✏️ แก้ไข'}</button></div>${lvEdit===it.id?lvEditor(it):''}</div>`}
+ const meta=[LK[it.k].split(' ').slice(1).join(' ').replace(/\s*\(.*\)/,''),it.fn||'',it.mb?it.mb+' MB':'',it.vw?(mcLow(it)?'ไฟล์ภาพเล็ก อาจไม่ชัดบนจอใหญ่ ':'')+it.vw+'×'+it.vh:'',it.k==='lt'?[it.t1,it.t2].filter(Boolean).join(' · '):'',it.loop?'วนซ้ำ':''].filter(Boolean).join(' · ');
+ return `<div class="lvrow ${lvEdit===it.id?'open':''}" data-id="${it.id}"><div class="row prow">${grip}${nb}<span class="lvk">${LK[it.k].split(' ')[0]}</span>${th}<b class="pnm">${esc(it.name)}<small>${esc(meta)}</small></b><em class="mcb" data-mc="${it.id}" hidden></em><span class="st ${st[0]}">${st[1]}</span><button class="ib" title="ทำสำเนา" onclick="lvDup('${it.id}')">${svi('copy')}</button><button onclick="lvEdit=lvEdit==='${it.id}'?'':'${it.id}';render()">${lvEdit===it.id?'ปิด':'✏️ แก้ไข'}</button></div>${lvEdit===it.id?lvEditor(it):''}</div>`}
 // ===================== SWITCHER — หน้าแยกสำหรับคุมจออย่างเดียว (/switcher/ หรือ ?view=switcher) =====================
 // กติกาเดียว: เขียว = ถัดไป (PREVIEW) · แดง = ออกอากาศ (PROGRAM) · ปุ่ม "ขึ้นจอ" ส่งเขียวขึ้นแดงเสมอ
 // ปกติ PREVIEW ตามคิวงานเอง · เลือกแหล่งภาพนอกคิวได้ทุกเมื่อ แล้วกลับเข้าคิวต่อจากเดิม · หน้านี้ไม่แก้ข้อมูลเกม (S)
 var swF='all',swMan=null,swArm=null,swHist=[],swLock=0,swTab='',swHot=(()=>{try{return localStorage.getItem('quiz-swhot')==='1'}catch(e){return false}})();
 const swReady=src=>{if(!src)return false;const it=itemOf(src);return it?['ok','chk'].includes(itState(it)[0]):BASES.some(b=>b[0]===src)};
+// ไฟล์ของภาพถัดไปถึงจอหรือยัง
+function swNotYet(src){const it=itemOf(src);if(!it||!it.src)return '';const o=mcOut();return !mcRdy(it)&&/^[am]:/.test(it.src)||o&&(o.w||[]).includes(src)?'จอยังโหลดไฟล์นี้ไม่เสร็จ':''}
 const swBase=src=>BASES.find(b=>b[0]===src);
 const swName=src=>{const it=itemOf(src),b=swBase(src);return it?it.name:b?b[2]:'—'};
 function swPosOk(p){const st=p&&RD().steps[p[0]];if(!st)return false;return st.k==='game'?rdInfo(st).ok:swReady(rdSrc(p))}
@@ -2299,7 +2339,7 @@ const swSet=(id,h)=>{const e=$(id);if(!e||e._h===h)return;const a=document.activ
  e.scrollTop=sc;if(fid&&$(fid)){$(fid).focus();try{if(ss!=null)$(fid).setSelectionRange(ss,ss)}catch(_){}}};
 function swTile(x,i){const it=x.it,src=x.id,t=swTarget(),pv=t&&t.src===src&&!!swMan,nx=t&&t.src===src&&!swMan,pg=L.pgm.src===src,rdy=swReady(src),u=it&&srcUrl(it.src);
  const th=it&&it.k==='video'&&u?`<video src="${esc(u)}#t=1" muted preload="metadata" playsinline></video><em>${it.dur?fmtDur(it.dur):'วิดีโอ'}</em>`:u?`<img src="${esc(u)}" alt="" loading="lazy">`:svi(it?{video:'film',break:'pause'}[it.k]||'image':{game:'game',board:'trophy',scene:'monitor',none:'empty'}[src]||'monitor');
- return `<button class="swcard ${pg?'pg':''} ${pv||nx?'pv':''} ${rdy?'':'nf'}" onclick="swPick('${esc(src)}')" title="${esc(it?it.name:x.n+' — '+x.s)}"><span class="swth">${th}${i<9?`<kbd>${i+1}</kbd>`:''}</span><b>${esc(it?it.name:x.n)}</b>${rdy?'':'<i>ยังไม่มีไฟล์</i>'}</button>`}
+ return `<button class="swcard ${pg?'pg':''} ${pv||nx?'pv':''} ${rdy?'':'nf'}" onclick="swPick('${esc(src)}')" title="${esc(it?it.name:x.n+' — '+x.s)}"><span class="swth">${th}${i<9?`<kbd>${i+1}</kbd>`:''}</span><b>${esc(it?it.name:x.n)}</b>${rdy?'':'<i>ยังไม่มีไฟล์</i>'}${it?`<em class="mcb" data-mc="${it.id}" hidden></em>`:''}</button>`}
 function swRundown(){const r=RD(),s=r.steps,t=swTarget();if(!s.length)return `<div class="swempty"><b>ยังไม่มีคิวงาน</b><p>สร้างจากกำหนดการ 18 ขั้นได้เลย แล้วกดปุ่มเขียวไล่ทีละขั้น</p><button class="swgo" onclick="rdTemplate()">สร้างคิวงาน FT20</button></div>`;
  return s.map((st,i)=>{const on=i===r.at,ar=t&&t.pos&&t.pos[0]===i,ok=st.k==='game'?rdInfo(st).ok:st.items.length>0&&st.items.every(swReady),its=st.k==='media'?st.items:[];
   const sub=st.k==='game'?(ok?(on&&L.pgm.src==='game'||ar&&L.pgm.src!=='game'&&i===r.at+1)&&!swGameAt(st)?'<span class="w">เครื่องเกมยังไม่สลับมา</span>':'':'<span class="w">ยังไม่ได้เลือกเกม</span>'):!its.length?'<span class="w">ยังไม่มีสื่อ</span>':its.length>1?`${its.length} ชิ้น${+st.sec?` · รูปละ ${+st.sec} วิ`:''}${ok?'':` · <span class="w">ไม่มีไฟล์ ${its.filter(x=>!swReady(x)).length}</span>`}`:ok?'':'<span class="w">ยังไม่มีไฟล์</span>';
@@ -2320,7 +2360,7 @@ function renderSwitcher(){const root=$('v-switcher');if(!root)return;const sw=do
  swSet('swPvL',`<span>ถัดไป</span><b>${t?esc(t.pos?swPosName(t.pos):swName(t.src)+' (นอกคิว)'):r.steps.length?'จบคิวงาน':'เลือกแหล่งภาพ'}</b>`);
  const st=r.steps[r.at],inQ=st&&rdSrc([r.at,r.sub])===L.pgm.src;swSet('swPgL',`<span>${L.pgm.blk?'จอดำอยู่':'ออกอากาศ'}</span><b>${esc(inQ?swPosName([r.at,r.sub]):swName(L.pgm.src))}</b>`);
  const tr=lTr(),gp=t&&t.pos&&RD().steps[t.pos[0]].k==='game'&&t.ok&&L.pgm.src!=='game'&&t.pos[0]===r.at+1&&!swGameAt(RD().steps[t.pos[0]]);
- swSet('swCtl',t&&!t.ok&&t.pos?`<button id="swTake" class="swtake bad" onclick="swSkip()"><b>ข้าม</b><small>ขั้นนี้ยังไม่พร้อม</small></button>`:`<button id="swTake" class="swtake" onclick="swTake()" ${t?'':'disabled'}><b>ขึ้นจอ</b><small>${t?gp?'เครื่องเกมกำลังสลับ':'Space':r.steps.length?'จบคิว':'เลือกภาพก่อน'}</small></button>`);
+ swSet('swCtl',t&&!t.ok&&t.pos?`<button id="swTake" class="swtake bad" onclick="swSkip()"><b>ข้าม</b><small>ขั้นนี้ยังไม่พร้อม</small></button>`:`<button id="swTake" class="swtake" onclick="swTake()" ${t?'':'disabled'}><b>ขึ้นจอ</b><small>${t?gp?'เครื่องเกมกำลังสลับ':swNotYet(t.src)||'Space':r.steps.length?'จบคิว':'เลือกภาพก่อน'}</small></button>`);
  {const c=$('swCtl');if(!c._x||c._x!==c._h+tr.t+(tr.id||'')+tr.ms+L.items.length+!!L.pgm.blk+swHist.length+!!swMan+!!swArm){c.querySelectorAll('.swx').forEach(e=>e.remove());c.insertAdjacentHTML('beforeend',`<div class="swx"><div class="r2"><button onclick="swTake(1)" ${t&&t.ok?'':'disabled'} title="ขึ้นจอแบบตัดทันที ไม่มีเอฟเฟกต์ (X)">ตัดทันที</button><button onclick="swBack()" ${swHist.length?'':'disabled'} title="กลับไปภาพก่อนหน้า (Backspace)">ย้อนกลับ</button></div><div class="r2"><select aria-label="เอฟเฟกต์เปลี่ยนภาพ" onchange="lvTr(this.value)">${TRS.map(([k,n])=>`<option value="${k}" ${tr.t===k?'selected':''}>${esc(n)}</option>`).join('')}${L.items.filter(x=>x.k==='video'&&x.src).map(x=>`<option value="sting:${esc(x.id)}" ${tr.t==='sting'&&tr.id===x.id?'selected':''}>คลิป: ${esc(x.name)}</option>`).join('')}</select><select aria-label="ความเร็ว" ${['mm','cut','sting'].includes(tr.t)?'disabled':''} onchange="lvTrMs(this.value)">${[300,500,1000,2000].map(v=>`<option value="${v}" ${(+tr.ms||500)===v?'selected':''}>${v/1000} วิ</option>`).join('')}</select></div><button class="blk ${L.pgm.blk?'on':''}" onclick="swBlk()" title="B">${L.pgm.blk?'เปิดภาพกลับ':'จอดำ'}</button>${swMan||swArm?'<button class="aq" onclick="swAuto()">กลับเข้าคิว</button>':''}</div>`);c._x=c._h+tr.t+(tr.id||'')+tr.ms+L.items.length+!!L.pgm.blk+swHist.length+!!swMan+!!swArm}}
  const bl=baseList();LVKEYS=bl.slice(0,9).map(x=>x.id);
  const FT=[['all','ทั้งหมด'],['sys','ระบบ'],['video','คลิป'],['pic','รูป']],fk=x=>x.sys?'sys':x.it.k==='video'?'video':'pic';
@@ -2340,8 +2380,6 @@ document.addEventListener('keydown',e=>{if(view!=='switcher'||e.ctrlKey||e.metaK
 document.addEventListener('change',e=>{if(view==='switcher'&&!swTab&&e.target.tagName==='SELECT')e.target.blur()});
 document.addEventListener('click',e=>{if(view==='switcher'){const b=e.target.closest&&e.target.closest('button');if(b&&!swTab)b.blur();try{if(!window._wl&&navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>{window._wl=w;w.addEventListener('release',()=>window._wl=null)}).catch(()=>{})}catch(_){}}});
 // ===================== ล็อกระบบ · สำรองข้อมูลอัตโนมัติ · ไฟเตือนการเชื่อมต่อ =====================
-// โปรเจกต์ Firebase ของระบบเกม (Auth + Realtime Database + Hosting)
-const FB={bucket:'game-f57a0.firebasestorage.app'};
 try{localStorage.removeItem('quiz-auth')}catch(e){}
 // ---- รหัสผ่านเข้าเว็บ (หน้าแอดมิน / ออกแบบ / คุมไลฟ์) · ลิงก์จอ OBS ไม่ต้องใส่ ----
 const GATE_H='7cbe54dc4d6607d63b454709e5f78cfef92a921e903f1721d1ce1a9830b63fda';
@@ -2576,7 +2614,7 @@ const isCtl=()=>R&&(!R.viewer||isLv());
 const VN={program:'จอไลฟ์',stage:'จอเกม',board:'บอร์ดคะแนน',scene:'ฉากรวม'};
 function setClk(o){HB.off=o;const n=Math.abs(o)<250&&!clkOff?0:Math.abs(o-clkOff)<250?clkOff:Math.round(o);if(n!==clkOff){clkOff=n;PG.force=1;render()}}
 function hbBeat(){if(!R||(typeof MON!=='undefined'&&MON))return;const t0=Date.now();
- if(!isCtl()){fetch(pBase()+'/'+myId+'.json',{method:'PUT',body:JSON.stringify({t:{'.sv':'timestamp'},v:view,lt:+L.t||0,gt:hbGT})}).then(r=>r.json()).then(j=>{if(j&&typeof j.t==='number')setClk(j.t-(t0+Date.now())/2)}).catch(()=>{});return}
+ if(!isCtl()){fetch(pBase()+'/'+myId+'.json',{method:'PUT',body:JSON.stringify({t:{'.sv':'timestamp'},v:view,lt:+L.t||0,gt:hbGT,...(view==='program'&&mcF?{m:mcSum()}:{})})}).then(r=>r.json()).then(j=>{if(j&&typeof j.t==='number')setClk(j.t-(t0+Date.now())/2)}).catch(()=>{});return}
  fetch(pBase()+'/c_'+myId+'.json',{method:'PUT',body:JSON.stringify({t:{'.sv':'timestamp'},v:isLv()?'swc':'ctl'})}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{setClk(j.t-(t0+Date.now())/2);HB.ok=Date.now()}).catch(()=>{HB.fail=Date.now()})
  .then(()=>fetch(pBase()+'.json')).then(r=>r&&r.ok?r.json():null).then(v=>{if(v){HB.peers=v;HB.ok=Date.now()}}).catch(()=>{HB.fail=Date.now()}).finally(hbDraw)}
 function hbStatus(){const now=Date.now()+HB.off,ps=Object.entries(HB.peers||{}).filter(([k,p])=>p&&p.v&&p.v!=='ctl'&&p.v!=='swc'&&now-p.t<600000);
@@ -2587,6 +2625,7 @@ function hbStatus(){const now=Date.now()+HB.off,ps=Object.entries(HB.peers||{}).
  const cnt={};fresh.forEach(([k,p])=>cnt[p.v]=(cnt[p.v]||0)+1);const lst=Object.entries(cnt).map(([v,n])=>(VN[v]||v)+(n>1?' ×'+n:'')).join(' · ');
  const lag=isLv()?fresh.some(([k,p])=>(p.v==='program')&&(+p.lt||0)<(+L.t||0)&&Date.now()-L.t>5000):hbPT&&fresh.some(([k,p])=>p.v!=='program'&&(+p.gt||0)<hbPT&&Date.now()-hbPT>6000);
  if(lag)return ['warn',`⏳ จอ OBS ยังไม่ได้รับคำสั่งล่าสุด (${lst})`];
+ const mo=isLv()&&mcOut();if(mo&&(mo.w||[]).length)return ['warn',`⏳ จอกำลังโหลดสื่อเก็บไว้ในเครื่อง · พร้อม ${mo.n-mo.w.length}/${mo.n}`];
  return ['ok',`● OBS ออนไลน์ ${fresh.length} จอ · ${lst} · ตามทัน`]}
 function hbDraw(){let el=$('hb');if(!R||!isCtl()){if(el)el.hidden=true;return}
  if(!el){el=document.createElement('div');el.id='hb';el.setAttribute('role','status');document.body.appendChild(el)}
