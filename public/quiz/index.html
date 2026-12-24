@@ -654,16 +654,30 @@ const seed=()=>({
  history:[], logs:[]
 });
 let S; try{S=JSON.parse(LSR(SKEY))}catch(e){} if(!S)S=seed();
-let bc; try{bc=new BroadcastChannel(KEY);bc.onmessage=e=>{if(saveT&&!SW){clearTimeout(saveT);saveT=0}S=e.data;undoClr();if(SW)bcAt=Date.now();try{const v=JSON.parse(localStorage.getItem(EKEY));if(v)EV=v;Object.keys(ECAT).forEach(k=>delete ECAT[k])}catch(_){}if(!SW&&!G(selGame))selGame=(S.games[0]||{}).id||'';render()}}catch(e){}
+let bc; try{bc=new BroadcastChannel(SKEY);bc.onmessage=e=>{if(saveT&&!SW){clearTimeout(saveT);saveT=0}S=e.data;undoClr();if(SW)bcAt=Date.now();try{const v=JSON.parse(localStorage.getItem(EKEY));if(v)EV=v;Object.keys(ECAT).forEach(k=>delete ECAT[k])}catch(_){}if(!SW&&!G(selGame))selGame=(S.games[0]||{}).id||'';render()}}catch(e){}
 let undoStack=[];
 let saveT=0;const lsT=()=>{try{return +localStorage.getItem('quiz-v2-t')||0}catch(e){return 0}};
 const stamp=t=>{try{localStorage.setItem('quiz-v2-t',String(t||NOW()))}catch(e){}};
-function flushSave(){if(!SW)stamp();if(SW){clearTimeout(saveT);saveT=0;return}clearTimeout(saveT);saveT=0;try{bkSched()}catch(e){}try{LSW(KEY,JSON.stringify(S))}catch(e){} try{bc&&bc.postMessage(S)}catch(e){} pushRemote(); pushBoard()}
+function flushSave(){if(!SW)stamp();if(SW){clearTimeout(saveT);saveT=0;return}clearTimeout(saveT);saveT=0;try{bkSched()}catch(e){}try{LSW(KEY,JSON.stringify(S))}catch(e){} try{bc&&bc.postMessage(S)}catch(e){}rmSay('S',S); pushRemote(); pushBoard()}
 function save(){if(!SW)stamp();render();if(!saveT)saveT=setTimeout(flushSave,60)}
 addEventListener('pagehide',()=>{if(saveT)flushSave()});addEventListener('beforeunload',()=>{if(saveT)flushSave()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&saveT)flushSave()});
 // ---------- ซิงก์ผ่าน Firebase Realtime Database (สำหรับ OBS / เครื่องอื่น) ----------
 const SKDB='https://game-f57a0-default-rtdb.asia-southeast1.firebasedatabase.app';
+// Chrome ต่อฐานข้อมูลค้างไว้ได้ 6 สายต่อเบราว์เซอร์ (รวมทุกแท็บ) — ให้แท็บเดียวเป็นคนรับสาย แล้วกระจายให้แท็บอื่น
+function RtS(u){const h={},me=this;let src=null,ch=null,rel=null,dead=false,op=false,seen=Date.now(),iv=0;const T=['put','patch','keep-alive','cancel','auth_revoked'];
+ const fire=(t,d)=>{if(dead)return;seen=Date.now();const e={type:t,data:d};if(t==='open'&&me.onopen)me.onopen(e);if(t==='error'&&me.onerror)me.onerror(e);(h[t]||[]).forEach(f=>f(e))};
+ this.addEventListener=(t,f)=>{(h[t]=h[t]||[]).push(f)};
+ const start=()=>{if(dead||src)return;src=new EventSource(u);const out=(t,d)=>{if(ch)try{ch.postMessage({u,t,d})}catch(e){}fire(t,d)};src.onopen=()=>{op=true;out('open')};src.onerror=()=>{op=false;out('error')};T.forEach(t=>src.addEventListener(t,e=>out(t,e.data)))};
+ this.close=()=>{dead=true;clearInterval(iv);if(src)src.close();src=null;if(ch)ch.close();if(rel)rel()};
+ if(!navigator.locks||!self.BroadcastChannel){start();return}
+ ch=new BroadcastChannel('quiz-sse');ch.onmessage=e=>{const m=e.data;if(m.u!==u)return;if(m.t==='hi'){if(src&&op)ch.postMessage({u,t:'open'});return}if(!src)fire(m.t,m.d)};
+ ch.postMessage({u,t:'hi'});navigator.locks.request('sse|'+u,()=>dead?0:new Promise(r=>{rel=r;start()})).catch(start);
+ iv=setInterval(()=>{if(!src&&Date.now()-seen>50000){seen=Date.now();start()}},5000)}
 var PICK=0;
+// จอที่เปิดในเบราว์เซอร์เดียวกับคนคุม รับคำสั่งตรงในเครื่อง ไม่ต้องรอเน็ต
+var rmS=null,rmHb=0,bcR=null;const rmV=SKEY!==KEY;try{bcR=new BroadcastChannel('quiz-rm');bcR.onmessage=e=>{const m=e.data;if(!R||MON||m.r!==R.room)return;if(m.k==='hb'){rmHb=Date.now();return}if(!rmV){if(m.k==='ask'){if(SW)rmSay('L',L);else rmSay('S',S)}return}
+ if(m.k==='L'){applyLobj(m.d);try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(_){}return}if(m.k!=='S'||rmS&&(+m.t||0)<rmS.t)return;rmS={by:m.by,t:+m.t||0};rvLast=null;S=m.d;hbGT=rmS.t;try{LSW(SKEY,JSON.stringify(S))}catch(_){}render()}}catch(e){}
+function rmSay(k,d){if(R&&!MON&&bcR&&(k==='hb'||k==='ask'||!rmV))try{bcR.postMessage({r:R.room,k,d,by:myId,t:k==='S'?lsT():0})}catch(e){}}
 // เปิดลิงก์เชื่อมเครื่อง (#r=ชื่อห้อง) = เข้าห้องเอง แล้วลบชื่อห้องออกจากแถบที่อยู่
 try{const m=/^#r=([^&]+)/.exec(location.hash);if(m){const room=decodeURIComponent(m[1]);localStorage.setItem('quiz-remote',JSON.stringify({db:SKDB,room}));localStorage.removeItem('quiz-sw-room');localStorage.removeItem('quiz-noauto');if(!SW&&!GC)PICK=1;history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
 addEventListener('hashchange',()=>{if(/^#r=/.test(location.hash))location.reload()});
@@ -678,7 +692,7 @@ function pushRemote(){if(!R||R.viewer)return;clearTimeout(pushT);pushT=setTimeou
  hbPT=lsT()||NOW();fetch(rUrl()+'?print=silent',{method:'PUT',body:JSON.stringify({s:packStr(JSON.stringify(S),imSend),by:myId,t:hbPT,cat:evCatalog(),ev:EV.cur})})
  .then(r=>{sDirty=r.ok?0:1;setNet(r.ok?'ok':r.status===401||r.status===403?'ถูกปฏิเสธ — เช็ก Rules ของฐานข้อมูล':'บันทึกไม่ได้ ('+r.status+') เช็ก Rules')}).catch(()=>{sDirty=1;setNet('ส่งข้อมูลไม่ได้')})},120)}
 function pull(){fetch(rUrl()).then(r=>r.json()).then(apply).catch(()=>{})}
-function apply(v){if(!R)return;if(v&&v.t)hbGT=v.t;if(v&&v.cat)RCAT=v.cat;if(v&&v.ev)RCEV=v.ev;if(SW&&Date.now()-bcAt<4000)return;if(!v||!v.s){if(R&&!R.viewer)pushRemote();return}if(v.by===myId)return;
+function apply(v){if(!R)return;if(v&&v.t)hbGT=v.t;if(v&&v.cat)RCAT=v.cat;if(v&&v.ev)RCEV=v.ev;if(SW&&(Date.now()-bcAt<4000||bcAt&&v&&(+v.t||0)<lsT()))return;if(v&&rmS&&v.by===rmS.by&&(+v.t||0)<rmS.t)return;if(!v||!v.s){if(R&&!R.viewer)pushRemote();return}if(v.by===myId)return;
  if(!R.viewer&&v.ev&&!EV.list.some(e=>e.id===v.ev)){rvNew=v;adopt(v);return}
  if(!R.viewer){const lt=lsT();if(lt&&lt===+v.t)return;if(lt>(+v.t||0)&&(!v.ev||EV.list.some(e=>e.id===v.ev))){if(Date.now()-rvAt>1500){rvAt=Date.now();pushRemote()}return}} // ในเครื่องใหม่กว่า (เน็ตหลุดก่อนรีโหลด)
  rvLast=v;const miss=[],txt=unpackStr(v.s,miss);if(miss.length)Promise.all([...new Set(miss)].map(h=>fetch(gfxU(h)).then(r=>r.json()).then(x=>{if(!x||!x.d)throw 0;IMGS.set(h,x.d);IMGH.set(x.d,h)}))).then(()=>{if(rvLast===v)apply(v)}).catch(()=>setTimeout(()=>{if(rvLast===v)apply(v)},2500));
@@ -686,11 +700,11 @@ function apply(v){if(!R)return;if(v&&v.t)hbGT=v.t;if(v&&v.cat)RCAT=v.cat;if(v&&v
  try{const n=JSON.parse(txt);if(!R.viewer){if(v.ev&&v.ev!==EV.cur&&EV.list.some(e=>e.id===v.ev)){evStash();EV.cur=v.ev;evSaveMeta()}undoClr();stamp(v.t)}S=n;if(!SW&&!miss.length)LSW(SKEY,txt);render()}catch(e){}}
 var rvAt=1,rvLast=null;
 function listen(){try{es&&es.close()}catch(e){}
- try{es=new EventSource(rUrl())}catch(e){setNet('เชื่อมต่อไม่ได้');return}
+ try{es=new RtS(rUrl())}catch(e){setNet('เชื่อมต่อไม่ได้');return}
  setTimeout(hbBeat,60);es.onopen=()=>setNet('ok');es.onerror=()=>setNet('กำลังเชื่อมต่อใหม่…');
  es.addEventListener('put',e=>{const d=JSON.parse(e.data);d.path==='/'?apply(d.data):pull()});
  es.addEventListener('patch',pull);
- es.addEventListener('cancel',()=>setNet('ถูกปฏิเสธ เช็ก Rules'));}
+ es.addEventListener('cancel',()=>setNet('ถูกปฏิเสธ เช็ก Rules'));pull()}
 function connectRemote(){const db=cDb.trim();if(!/^https:\/\/.+/.test(db)){netState='ใส่ Database URL ที่ขึ้นต้นด้วย https://';return render()}
  if(!cRoom.trim())cRoom=gcRndRoom();noAuto(0);
  lRm='';R={db,room:cRoom.trim()};try{localStorage.setItem(RKEY,JSON.stringify(R))}catch(e){}
@@ -1442,7 +1456,7 @@ ${SE('.tiles.free')}{width:100%}
 ${SE('.tile .tn')}{font-size:calc(56px*var(--sz)*${+t.tileNumSize||1})}
 ${SE('.tile .tp')}{font-size:calc(18px*var(--sz)*${+t.tilePtsSize||1})}`}
 function applyTheme(){let st=$('themeCss');if(!st){st=document.createElement('style');st.id='themeCss';document.body.appendChild(st)}st.textContent=themeCss()}
-function saveQuiet(){stamp();try{LSW(KEY,JSON.stringify(S))}catch(e){} try{bc&&bc.postMessage(S)}catch(e){} pushRemote();applyTheme();refreshPrev()}
+function saveQuiet(){stamp();try{LSW(KEY,JSON.stringify(S))}catch(e){} try{bc&&bc.postMessage(S)}catch(e){}rmSay('S',S); pushRemote();applyTheme();refreshPrev()}
 // ---- แก้ร่าง ----
 function setTheme(k,v){ensureDS();partial(DS,SC)[k]=v;updOwn(k);refreshPrev();updBar()}
 function clearKey(k){ensureDS();delete partial(DS,SC)[k];renderDesign()}
@@ -1602,7 +1616,7 @@ const PRESETS=[
 function usePreset(i){ensureDS();Object.assign(partial(DS,SC),PRESETS[i].v);themeMsg='ลองธีม “'+PRESETS[i].n+'” ในช่องตัวอย่างแล้ว (ยังไม่ใช้จริง)';renderDesign()}
 const onKey=k=>k==='bd'?'boardOn':k+'On';
 const qById=id=>{for(const g of S.games){const q=g.questions.find(x=>x.id===id);if(q)return q}};
-function tileSave(){stamp();try{LSW(KEY,JSON.stringify(S))}catch(e){}try{bc&&bc.postMessage(S)}catch(e){}pushRemote()}
+function tileSave(){stamp();try{LSW(KEY,JSON.stringify(S))}catch(e){}try{bc&&bc.postMessage(S)}catch(e){}rmSay('S',S);pushRemote()}
 function tilePosSet(id,k,v){const q=qById(id);if(!q||v==='')return;q[{x:'tx',y:'ty',w:'tw',h:'th',r:'rot'}[k]]=+v;tileSave();refreshPrev()}
 function tileResetPos(){const {g}=pvResolve();if(!g)return;g.questions.forEach(q=>{delete q.tx;delete q.ty;delete q.tw;delete q.th;delete q.rot});tileSave();renderDesign()}
 function tileAllW(){const {g}=pvResolve(),v=+($('allW')||{}).value;if(!g||!(v>0))return;const P=tilePos(g,dth());g.questions.forEach((q,i)=>{q.tx=P[i].x;q.ty=P[i].y;q.tw=v;delete q.th});tileSave();renderDesign()}
@@ -1770,7 +1784,7 @@ async function skLoad(key){if(SKW[key])return;SKW[key]=1;const u=SKDB+SKPATH+enc
  try{let ca=null;try{ca=self.caches&&await caches.open('quiz-skin')}catch(e){}let r=ca&&await ca.match(u);
   if(!r){r=await fetch(u);if(!r.ok)throw r.status;if(ca){try{await ca.put(u,r.clone())}catch(e){}}}d=await r.json()}catch(e){setTimeout(()=>{delete SKW[key]},8000);return}
  if(!d)return;try{SKI[key]=URL.createObjectURL(await (await fetch(d)).blob())}catch(e){SKI[key]=d}PG.force=1;render()}
-let skPre=0;function skPreload(){if(skPre)return;skPre=1;const ks=[...new Set(Object.keys(SKS).map(skBgKey))];(async()=>{for(const k of ks){if(!SKI[k]){skLoad(k);await new Promise(r=>setTimeout(r,250))}}})()}
+let skPre=0;const skHas=k=>!!SKI[k]||/^(https?:|data:|blob:|\/)/.test(k);const skKeys=()=>[...new Set(Object.keys(SKS).map(skBgKey))].filter(Boolean);async function skPreload(){if(skPre)return;skPre=1;for(const k of skKeys())if(!SKI[k]&&!/^(https?:|data:|blob:|\/)/.test(k))await skLoad(k);skPre=0}
 // หน้าจอที่ควรแสดงตอนนี้
 function skScreen(){const c=S.cur;
  if(c){const g=G(c.gid),q=curQ();const f=skFam(g);if(!g||!q||!f)return null;const res=c.phase==='result';
@@ -1902,7 +1916,7 @@ try{bcL=new BroadcastChannel(LKEY);bcL.onmessage=e=>applyLobj(e.data)}catch(e){}
 const LK={video:'🎞 วิดีโอ',audio:'🔊 เสียง',slide:'🖼 สไลด์/อินโฟกราฟิกเต็มจอ',break:'⏸ จอพัก/เริ่มเร็วๆ นี้ (นับถอยหลัง)',lt:'🏷 แถบชื่อด้านล่าง (Lower third)',logo:'⭐ โลโก้/สปอนเซอร์'};
 const lUrl=p=>R.db.replace(/\/+$/,'')+'/rooms/'+encodeURIComponent(R.room+p)+'.json';
 const itemOf=id=>L.items.find(x=>x.id===id);
-function saveL(){L.t=Date.now();setTimeout(rdCueCheck);try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}try{bcL&&bcL.postMessage(L)}catch(e){}pushL();render()}
+function saveL(){L.t=Date.now();L.by=myId;setTimeout(rdCueCheck);try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}try{bcL&&bcL.postMessage(L)}catch(e){}rmSay('L',L);pushL();render()}
 function commitL(fn,msg){fn();if(msg)lvMsg=msg;saveL()}
 var lBusy=0,lDirty=0,sDirty=0;
 // ส่งทีละคำสั่ง (กันลำดับสลับ) · ส่งไม่ถึงจะลองใหม่ทุก 2 วิ จนกว่าจอจะได้รับ
@@ -1912,13 +1926,14 @@ setInterval(()=>{if(R&&!MON&&!lBusy&&lDirty&&isLv())pushL();if(sDirty&&R&&!R.vie
 function applyLobj(o,keep){if(!o||!o.pgm)return;if(!keep&&o.t&&L.t&&o.t<L.t)return;L=Object.assign(LDEF(),o);if(keep&&!MON){try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}}rdCueCheck();render()}
 // เครื่องเปล่าไม่ทับเครื่องที่มีสื่อ · เข้าห้องครั้งแรกแล้วต้องใช้ของห้อง จะเก็บของเดิมไว้ใน quiz-live-bak
 let lRm='',lRt=0;function applyL(v){if(!v||!v.s){if(isLv()&&L.items.length)pushL();return}if(v.by===myId||(SW&&(lDirty||lBusy)))return;let o=null;try{o=JSON.parse(v.s)}catch(e){return}
+ if(L.by&&v.by===L.by&&o.t<L.t)return; // ของเก่าที่เพิ่งมาถึงช้า
  if(R&&(lRm!==R.room||Date.now()-lRt<8000)){if(lRm!==R.room){lRm=R.room;lRt=Date.now()}const nf=x=>(x.items||[]).filter(i=>i.src).length,own=!R.viewer||SW;if(own&&!MON&&L.items.length){if(!(o.items||[]).length){if(isLv())pushL();return}if(nf(L)&&!nf(o)&&isLv()){pushL();return}
    if(nf(L)&&L.items.map(i=>i.id).join()!==o.items.map(i=>i.id).join())try{localStorage.setItem('quiz-live-bak',JSON.stringify(L))}catch(e){}}}
  applyLobj(o,1)}
 function pullL(){if(!R)return;fetch(lUrl('-live')).then(r=>r.json()).then(applyL).catch(()=>{})}
 function listenL(){if(!R||MON)return;try{esL&&esL.close()}catch(e){}
- try{esL=new EventSource(lUrl('-live'))}catch(e){return}
- esL.addEventListener('put',e=>{const d=JSON.parse(e.data);d.path==='/'?applyL(d.data):pullL()});esL.addEventListener('patch',pullL)}
+ try{esL=new RtS(lUrl('-live'))}catch(e){return}
+ esL.addEventListener('put',e=>{const d=JSON.parse(e.data);d.path==='/'?applyL(d.data):pullL()});esL.addEventListener('patch',pullL);pullL()}
 window.addEventListener('storage',e=>{if(e.key===LKEY){try{applyLobj(JSON.parse(e.newValue))}catch(_){}}});
 // ---- รูปกราฟิก (asset) ----
 // a:id = รูป · m:id.จำนวนชิ้น = คลิป/เสียง · อย่างอื่น = ลิงก์ — ทุกอย่างถูกเก็บเต็มคุณภาพไว้ในเครื่อง แล้วเล่นจากเครื่อง ไม่พึ่งเน็ตตอนขึ้นจอ
@@ -1976,7 +1991,7 @@ let mcUpg=0;async function mcUp(){if(mcUpg||!SW||MON||!R)return;mcUpg=1;const rm
     if(R&&R.room===rm&&L.items.some(x=>x.src===s)){L.items.forEach(x=>{if(x.src===s)x.rm=rm});saveL()}}
    catch(e){if(e!=='stop')mcWait['u'+s]=Date.now()+4000}}}finally{mcUpg=0}}
 // สรุปว่าจอนี้มีไฟล์ครบหรือยัง (ส่งไปกับสัญญาณ presence ให้คนคุมเห็น)
-function mcSum(){const a=mcItems(),w=a.filter(x=>!mcRdy(x));return {n:a.length,w:w.slice(0,40).map(x=>x.id),p:w.length&&MCS[w[0].src]&&MCS[w[0].src].d||0}}
+function mcSum(){const a=mcItems(),w=a.filter(x=>!mcRdy(x)),bg=skKeys(),bw=bg.filter(k=>!skHas(k)).length;return {n:a.length+bg.length,w:[...w.slice(0,40).map(x=>x.id),...Array(bw).fill('bg')],p:w.length&&MCS[w[0].src]&&MCS[w[0].src].d||0}}
 function mcOut(){if(!R)return null;const now=Date.now()+HB.off,ps=Object.values(HB.peers||{}).filter(p=>p&&p.v==='program'&&p.m&&now-p.t<16000);if(!ps.length)return null;return ps.map(p=>p.m).sort((a,b)=>((b.w||[]).length)-((a.w||[]).length))[0]}
 // ไฟล์ที่อยู่เครื่องนี้แต่ยังส่งเข้าห้องไม่ครบ
 const mcBig=()=>L.items.filter(x=>x.src&&x.src.startsWith('m:')&&x.mb>MCMAX);
@@ -2642,7 +2657,7 @@ function hbBeat(){if(!R||(typeof MON!=='undefined'&&MON))return;const t0=Date.no
  .then(()=>fetch(pBase()+'.json')).then(r=>r&&r.ok?r.json():null).then(v=>{if(v){HB.peers=v;HB.ok=Date.now()}}).catch(()=>{HB.fail=Date.now()}).finally(hbDraw)}
 function hbStatus(){const now=Date.now()+HB.off,ps=Object.entries(HB.peers||{}).filter(([k,p])=>p&&p.v&&p.v!=='ctl'&&p.v!=='swc'&&now-p.t<600000);
  const fresh=ps.filter(([k,p])=>now-p.t<16000);if(fresh.length)HB.seen=Date.now();
- if(!navigator.onLine||(HB.fail>HB.ok&&Date.now()-HB.ok>9000))return ['bad','⚠ เครื่องนี้หลุดเน็ต — คำสั่งยังไม่ถึงจอ OBS'];
+ if(!navigator.onLine||(HB.fail>HB.ok&&Date.now()-HB.ok>9000))return Date.now()-rmHb<7000?['warn','⚠ เน็ตหลุด — จอที่เปิดในเครื่องนี้ยังใช้ได้ปกติ']: ['bad','⚠ เครื่องนี้หลุดเน็ต — คำสั่งยังไม่ถึงจอ OBS'];
  if(netState&&netState!=='ok'&&!R.viewer)return ['bad','⚠ '+netState];
  if(!fresh.length){if(!ps.length)return ['idle','📺 ยังไม่ได้เปิดจอผู้ชม'];const last=Math.max(...ps.map(([k,p])=>p.t));return ['bad',`⚠ จอ OBS ไม่ได้รับข้อมูลมา ${Math.round((now-last)/1000)} วิ — เช็กเน็ตเครื่อง OBS / Browser Source`]}
  const cnt={};fresh.forEach(([k,p])=>cnt[p.v]=(cnt[p.v]||0)+1);const lst=Object.entries(cnt).map(([v,n])=>(VN[v]||v)+(n>1?' ×'+n:'')).join(' · ');
@@ -2676,4 +2691,7 @@ else if(P.get('db')&&P.get('room')){ // เปิดจากลิงก์ OBS
  if(cDb&&cRoom){R={db:cDb,room:cRoom};listen();pull();listenL();pullL()}
 }
 if(!MON){setTimeout(autoRoom,1200);setInterval(autoRoom,5000)}
+if(!MON&&(SW||view==='program'||view==='stage'||view==='scene')){const f=()=>{if(skKeys().some(k=>!skHas(k)))skPreload()};setTimeout(f,2500);setInterval(f,9000)}
+if(rmV){setTimeout(()=>rmSay('ask'),600);setInterval(()=>rmSay('hb'),2500)}
+if('serviceWorker'in navigator&&!MON&&/^\/(quiz|game|switcher)\b/.test(location.pathname)&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>{});
 </script>
