@@ -532,6 +532,7 @@ html.locked body>*:not(#gate){display:none!important}
 .gbrand{display:flex;font-weight:800;font-size:28px;margin-bottom:8px}.gbrand i{font-style:normal;background:#e1121e;padding:6px 10px}.gbrand span{background:#fff;color:#000;padding:6px 12px}
 .gbox input[type=password]{font-size:18px;padding:12px;background:#000;border:1px solid #333;color:#fff;border-radius:2px}
 .gbox button{padding:12px;font-size:17px;font-weight:700;background:#e1121e;color:#fff;border:0;border-radius:2px;cursor:pointer}
+#pick{position:fixed;inset:0;z-index:95;background:#000;display:grid;place-items:center;padding:16px;overflow:auto}#pick .gbox{display:flex;flex-direction:column;gap:10px}#pick h2{margin:0 0 6px;font-size:24px}#pick a{display:block;padding:16px 18px;background:#e1121e;color:#fff;text-decoration:none}#pick a:hover{background:#ff2a36}#pick b{display:block;font-size:22px}#pick small{opacity:.9;font-size:14px}
 #gateMsg{color:#ff4d55;min-height:1.2em;font-size:14px}
 .pgsting{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:20;pointer-events:none}
 #pgBase .pgl{--trd:500ms}#pgBase .vhold,.pgwait{background:#000}.pgwait{position:absolute;inset:0}.mcb{font-style:normal;font-size:12px;font-weight:600;color:#ffcf6b;white-space:nowrap}.swcard .mcb{display:block;padding:0 6px 4px}.mcb[hidden]{display:none!important}#pgBase .vhold video{visibility:hidden}
@@ -662,8 +663,9 @@ function save(){if(!SW)stamp();render();if(!saveT)saveT=setTimeout(flushSave,60)
 addEventListener('pagehide',()=>{if(saveT)flushSave()});addEventListener('beforeunload',()=>{if(saveT)flushSave()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&saveT)flushSave()});
 // ---------- ซิงก์ผ่าน Firebase Realtime Database (สำหรับ OBS / เครื่องอื่น) ----------
 const SKDB='https://game-f57a0-default-rtdb.asia-southeast1.firebasedatabase.app';
+var PICK=0;
 // เปิดลิงก์เชื่อมเครื่อง (#r=ชื่อห้อง) = เข้าห้องเอง แล้วลบชื่อห้องออกจากแถบที่อยู่
-try{const m=/^#r=([^&]+)/.exec(location.hash);if(m){const room=decodeURIComponent(m[1]);if(SW)localStorage.setItem('quiz-sw-room',room);else localStorage.setItem('quiz-remote',JSON.stringify({db:SKDB,room}));history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
+try{const m=/^#r=([^&]+)/.exec(location.hash);if(m){const room=decodeURIComponent(m[1]);localStorage.setItem('quiz-remote',JSON.stringify({db:SKDB,room}));localStorage.removeItem('quiz-sw-room');localStorage.removeItem('quiz-noauto');if(!SW&&!GC)PICK=1;history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
 addEventListener('hashchange',()=>{if(/^#r=/.test(location.hash))location.reload()});
 const RKEY='quiz-remote',myId=Math.random().toString(36).slice(2);
 let R=null,es=null,pushT=null,netState='',cDb='',cRoom='';
@@ -690,9 +692,17 @@ function listen(){try{es&&es.close()}catch(e){}
  es.addEventListener('patch',pull);
  es.addEventListener('cancel',()=>setNet('ถูกปฏิเสธ เช็ก Rules'));}
 function connectRemote(){const db=cDb.trim();if(!/^https:\/\/.+/.test(db)){netState='ใส่ Database URL ที่ขึ้นต้นด้วย https://';return render()}
- if(!cRoom.trim())cRoom=gcRndRoom();
- R={db,room:cRoom.trim()};try{localStorage.setItem(RKEY,JSON.stringify(R))}catch(e){}
+ if(!cRoom.trim())cRoom=gcRndRoom();noAuto(0);
+ lRm='';R={db,room:cRoom.trim()};try{localStorage.setItem(RKEY,JSON.stringify(R))}catch(e){}
  log(`เชื่อมห้อง ${R.room}`);listen();listenL();pullL();setTimeout(()=>{if(R&&!R.viewer&&!adBusy&&catNq(evCatalog()))bkAll()},2500);render()}
+// ห้องอัตโนมัติ: เครื่องที่มีโจทย์สร้างห้อง (ชื่อสุ่ม เดาไม่ได้) ให้เองครั้งเดียว · หน้าอื่นในเบราว์เซอร์เดียวกันเข้าห้องตาม
+const AUTO=1;let arB=0;
+function roomJoin(){let r=null;try{r=JSON.parse(localStorage.getItem(RKEY))}catch(e){}if(!r||!r.room||R)return;cDb=r.db;cRoom=r.room;if(!SW)return connectRemote();R={db:cDb,room:cRoom,viewer:true};hbGT=0;netState='';pull();listen();pullL();listenL();setTimeout(hbBeat,300);render()}
+function autoRoom(){if(!AUTO||arB||R||MON||!navigator.locks||location.protocol!=='https:'||gateNeed()||gateFree()||new URLSearchParams(location.search).get('db'))return;
+ try{if(localStorage.getItem('quiz-noauto')||SW&&localStorage.getItem('quiz-sw-room'))return;if(localStorage.getItem(RKEY))return roomJoin()}catch(e){return}
+ if(!catNq(evCatalog()))return;arB=1;navigator.locks.request('quiz-room',()=>{if(!localStorage.getItem(RKEY))localStorage.setItem(RKEY,JSON.stringify({db:SKDB,room:gcRndRoom()}))}).then(roomJoin).catch(()=>{}).finally(()=>{arB=0})}
+addEventListener('storage',e=>{if(e.key!==RKEY||MON||gateFree())return;if(e.newValue)autoRoom();else if(R&&!new URLSearchParams(location.search).get('db')){if(SW)swLeave();else gcLeave()}});
+const noAuto=v=>{try{v?localStorage.setItem('quiz-noauto','1'):localStorage.removeItem('quiz-noauto')}catch(e){}};
 function disconnectRemote(){try{es&&es.close()}catch(e){}R=null;netState='';render()}
 function linkFor(v,clear){const base=quizBase();
  return `${base}?view=${v}${clear?'&clear=1':''}&room=${encodeURIComponent(R.room)}&db=${encodeURIComponent(R.db)}`}
@@ -710,7 +720,7 @@ function obsCard0(){
  return `<section class="card"><div class="row"><h3 style="margin-right:auto">ลิงก์สำหรับ OBS</h3><span class="pill" style="color:var(--accent)">ห้อง ${esc(R.room)}</span></div>
   ${L.map(([id,name,v,c])=>`<label class="lbl" for="${id}">${name}</label><div class="row"><input id="${id}" readonly value="${esc(linkFor(v,c))}" style="flex:1" onclick="this.select()"><button id="${id}-b" onclick="copyLink('${id}')">คัดลอก</button></div>`).join('')}
   <div style="font-size:13px;color:var(--mute)">OBS: เพิ่ม Source → Browser → วางลิงก์ · ตั้ง Width 1920 Height 1080</div>
-  <div class="row"><button onclick="disconnectRemote()">ตัดการเชื่อมต่อ</button></div></section>`}
+  <div class="row"><button onclick="gcLeave()">ตัดการเชื่อมต่อ</button></div></section>`}
 // ---------- ส่งคะแนนไปบอร์ดคะแนนเดิม (Firestore: scores/{gameId}_{teamId}.points) ----------
 const BKEY='quiz-board';
 let BD={on:false,proj:'ft20-89c5b',key:'AIzaSyA00fwAcZ8PQLbe7kcxtK8UPFIa1uWbub8',email:'',gmap:{},tmap:{},manual:'',sbG:[],sbT:[]},bdState='',bdT=null,bdSent={},bdTok=null,bdPw='';
@@ -1663,7 +1673,7 @@ document.addEventListener('pointermove',e=>{if(!drag)return;
 document.addEventListener('pointerup',()=>{if(!drag)return;const d=drag;drag=null;const r=v=>Math.round(v*2)/2;
  if(d.mode==='move'&&d.nx!=null){setTheme(d.k+'X',r(d.nx));setTheme(d.k+'Y',r(d.ny));renderDesign()}
  else if(d.mode==='size'&&d.nw!=null){setTheme(d.k+'W',r(d.nw));renderDesign()}});
-function render(){if(SKD)return;if(typeof gateDraw==='function')gateDraw();if(typeof gateNeed==='function'&&gateNeed())return;applyTheme();if(view==='admin'){const a=document.activeElement?.id;renderAdmin();if(a&&$(a))$(a).focus()}if(view==='stage')renderStage();if(view==='board')renderBoard();if(view==='scene')renderScene();if(view==='design')renderDesign();if(view==='program')renderProgram();if(view==='switcher')renderSwitcher();if(view==='control')renderControl();if(view==='program'||view==='stage'||view==='scene')sfCheck();tick();try{iconize(document.body)}catch(e){}if(view==='admin'&&(atab==='skin'||atab==='play')&&skOn()){fitScene();skFit()}}
+function render(){if(SKD)return;if(typeof gateDraw==='function')gateDraw();if(typeof gateNeed==='function'&&gateNeed())return;if(typeof pickDraw==='function')pickDraw();applyTheme();if(view==='admin'){const a=document.activeElement?.id;renderAdmin();if(a&&$(a))$(a).focus()}if(view==='stage')renderStage();if(view==='board')renderBoard();if(view==='scene')renderScene();if(view==='design')renderDesign();if(view==='program')renderProgram();if(view==='switcher')renderSwitcher();if(view==='control')renderControl();if(view==='program'||view==='stage'||view==='scene')sfCheck();tick();try{iconize(document.body)}catch(e){}if(view==='admin'&&(atab==='skin'||atab==='play')&&skOn()){fitScene();skFit()}}
 function tick(){const c=S.cur;if(!c||(!c.timerEnd&&c.paused==null))return;const s=c.timerEnd?Math.max(0,Math.ceil((c.timerEnd-NOW())/1000)):Math.ceil(c.paused/1000);
  document.querySelectorAll(view==='admin'?'#admTimer,#stTimer,.sk-timer':'#stTimer,.sk-timer').forEach(el=>{const bx=el.closest('.ske'),tx=c.timerEnd?(s>0?tmFmt(s):'หมดเวลา'):tmFmt(s);if(el.textContent!==tx){const L0=el.textContent.length;el.textContent=tx;if(bx&&tx.length!==L0)skFit()}if(bx){bx.classList.toggle('tlow',s<=10);el.style.color=''}else el.style.color=s<=5?'var(--bad)':''})}
 setInterval(tick,250);
@@ -1896,11 +1906,15 @@ function saveL(){L.t=Date.now();setTimeout(rdCueCheck);try{localStorage.setItem(
 function commitL(fn,msg){fn();if(msg)lvMsg=msg;saveL()}
 var lBusy=0,lDirty=0,sDirty=0;
 // ส่งทีละคำสั่ง (กันลำดับสลับ) · ส่งไม่ถึงจะลองใหม่ทุก 2 วิ จนกว่าจอจะได้รับ
-function pushL(){if(!R||MON)return;if(lBusy){lDirty=1;return}lBusy=1;lDirty=0;let bad=0;const ab=new AbortController(),to=setTimeout(()=>ab.abort(),6000);
+function pushL(){if(!R||MON||(!isLv()&&!L.items.length))return;if(lBusy){lDirty=1;return}lBusy=1;lDirty=0;let bad=0;const ab=new AbortController(),to=setTimeout(()=>ab.abort(),6000);
  fetch(lUrl('-live')+'?print=silent',{method:'PUT',signal:ab.signal,body:JSON.stringify({s:JSON.stringify(L),by:myId,t:Date.now()})}).then(r=>{if(!r.ok){bad=1;setNet(r.status===401||r.status===403?'ถูกปฏิเสธ — เช็ก Rules ของฐานข้อมูล':'ส่งไลฟ์ไม่ได้ ('+r.status+')')}else if(netState!=='ok')setNet('ok')}).catch(()=>{bad=1;setNet('ส่งคำสั่งไม่ถึงจอ — กำลังส่งซ้ำ')}).finally(()=>{clearTimeout(to);lBusy=0;if(bad)lDirty=1;else if(lDirty)pushL();if(view==='switcher')render()})}
 setInterval(()=>{if(R&&!MON&&!lBusy&&lDirty&&isLv())pushL();if(sDirty&&R&&!R.viewer){sDirty=0;pushRemote()}},2000);
 function applyLobj(o,keep){if(!o||!o.pgm)return;if(!keep&&o.t&&L.t&&o.t<L.t)return;L=Object.assign(LDEF(),o);if(keep&&!MON){try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}}rdCueCheck();render()}
-function applyL(v){if(!v||!v.s){if(isLv())pushL();return}if(v.by===myId||(SW&&(lDirty||lBusy)))return;try{applyLobj(JSON.parse(v.s),1)}catch(e){}}
+// เครื่องเปล่าไม่ทับเครื่องที่มีสื่อ · เข้าห้องครั้งแรกแล้วต้องใช้ของห้อง จะเก็บของเดิมไว้ใน quiz-live-bak
+let lRm='',lRt=0;function applyL(v){if(!v||!v.s){if(isLv()&&L.items.length)pushL();return}if(v.by===myId||(SW&&(lDirty||lBusy)))return;let o=null;try{o=JSON.parse(v.s)}catch(e){return}
+ if(R&&(lRm!==R.room||Date.now()-lRt<8000)){if(lRm!==R.room){lRm=R.room;lRt=Date.now()}const nf=x=>(x.items||[]).filter(i=>i.src).length,own=!R.viewer||SW;if(own&&!MON&&L.items.length){if(!(o.items||[]).length){if(isLv())pushL();return}if(nf(L)&&!nf(o)&&isLv()){pushL();return}
+   if(nf(L)&&L.items.map(i=>i.id).join()!==o.items.map(i=>i.id).join())try{localStorage.setItem('quiz-live-bak',JSON.stringify(L))}catch(e){}}}
+ applyLobj(o,1)}
 function pullL(){if(!R)return;fetch(lUrl('-live')).then(r=>r.json()).then(applyL).catch(()=>{})}
 function listenL(){if(!R||MON)return;try{esL&&esL.close()}catch(e){}
  try{esL=new EventSource(lUrl('-live'))}catch(e){return}
@@ -1964,6 +1978,11 @@ let mcUpg=0;async function mcUp(){if(mcUpg||!SW||MON||!R)return;mcUpg=1;const rm
 // สรุปว่าจอนี้มีไฟล์ครบหรือยัง (ส่งไปกับสัญญาณ presence ให้คนคุมเห็น)
 function mcSum(){const a=mcItems(),w=a.filter(x=>!mcRdy(x));return {n:a.length,w:w.slice(0,40).map(x=>x.id),p:w.length&&MCS[w[0].src]&&MCS[w[0].src].d||0}}
 function mcOut(){if(!R)return null;const now=Date.now()+HB.off,ps=Object.values(HB.peers||{}).filter(p=>p&&p.v==='program'&&p.m&&now-p.t<16000);if(!ps.length)return null;return ps.map(p=>p.m).sort((a,b)=>((b.w||[]).length)-((a.w||[]).length))[0]}
+// ไฟล์ที่อยู่เครื่องนี้แต่ยังส่งเข้าห้องไม่ครบ
+const mcBig=()=>L.items.filter(x=>x.src&&x.src.startsWith('m:')&&x.mb>MCMAX);
+function mcLeft(){return !SW||!R?[]:L.items.filter(x=>/^[am]:/.test(x.src||'')&&x.rm!==R.room&&!(x.mb>MCMAX)&&mcRdy(x))}
+function mcLeftTx(){const n=mcLeft().length,b=mcBig().length;return (n?`<b style="color:#ffcf6b">ยังส่งไฟล์ไม่ครบ เหลือ ${n} ไฟล์ — อย่าเพิ่งปิดหน้านี้</b>`:netState==='ok'&&!lDirty?'<b style="color:#39d36a">ส่งครบแล้ว เปลี่ยนเครื่องได้เลย</b>':'')+(b?` · ไฟล์ใหญ่เกิน ${MCMAX} MB ${b} ไฟล์ ต้องใส่เองที่เครื่องใหม่`:'')}
+let mcWas=0;if(SW&&!MON){setInterval(()=>{const n=mcLeft().length;if(mcWas&&!n&&R){toast('✓ ส่งไฟล์เข้าห้องครบแล้ว เปลี่ยนเครื่องได้เลย');render()}mcWas=n},1000);addEventListener('beforeunload',e=>{if(mcLeft().length){e.preventDefault();e.returnValue=''}})}
 function mcTxt(it){const s=it.src;if(!s)return '';const m=MCS[s]||{};if(!mcRdy(it)){if(m.d!=null)return 'กำลังโหลด '+m.d+'%';if(s.startsWith('m:'))return it.mb>MCMAX?'ไฟล์ใหญ่ อยู่เฉพาะเครื่องที่ใส่':'รอไฟล์จากเครื่องที่ใส่';return m.e?'เล่นผ่านเน็ต':'กำลังโหลด…'}
  if(m.u!=null)return 'ส่งเข้าห้อง '+m.u+'%';const o=mcOut();if(o&&(o.w||[]).includes(it.id))return it.mb>MCMAX?'ไฟล์ใหญ่ อยู่เฉพาะเครื่องนี้':'จอกำลังโหลด'+(o.w[0]===it.id&&o.p?' '+o.p+'%':'…');return ''}
 function mcDraw(){document.querySelectorAll('[data-mc]').forEach(e=>{const it=itemOf(e.dataset.mc),t=it?mcTxt(it):'';if(e.textContent!==t)e.textContent=t;e.hidden=!t})}
@@ -2318,9 +2337,10 @@ function swTk(){const v=L.pgm.tk!=null&&L.pgm.tk!==''?null:(L.tkText||'').trim()
 function swHotT(v){swHot=v;try{localStorage.setItem('quiz-swhot',v?'1':'0')}catch(e){}render()}
 function swOpen(t){swTab=swTab===t?'':t;if(t!=='rd')rdEdit=false;render()}
 function swOut(){const u=quizBase()+(R?`?view=program&room=${encodeURIComponent(R.room)}&db=${encodeURIComponent(R.db)}`:'#program');const w=window.open(u,'quiz-program');if(!w)toast('เบราว์เซอร์บล็อกหน้าต่างใหม่ — อนุญาต pop-up ก่อน')}
-function swJoin(){const v=($('swRoom')||{}).value.trim();if(!v)return toast('ใส่ชื่อห้องก่อน');try{es&&es.close();esL&&esL.close()}catch(e){}
- R={db:SKDB,room:v,viewer:true};hbGT=0;RCAT=null;RCEV='';try{localStorage.setItem('quiz-sw-room',v)}catch(e){}netState='';pull();listen();pullL();listenL();setTimeout(hbBeat,300);render()}
-function swLeave(){try{es&&es.close();esL&&esL.close()}catch(e){}R=null;netState='';HB.peers={};try{localStorage.removeItem('quiz-sw-room')}catch(e){}render()}
+const roomOf=t=>{const m=/[#&?]r=([^&\s]+)/.exec(t)||/[?&]room=([^&\s]+)/.exec(t);return (m?decodeURIComponent(m[1]):t).trim()};
+function swJoin(){const v=roomOf(($('swRoom')||{}).value||'');if(!v)return toast('ใส่ชื่อห้องก่อน');try{es&&es.close();esL&&esL.close()}catch(e){}
+ lRm='';R={db:SKDB,room:v,viewer:true};hbGT=0;RCAT=null;RCEV='';try{localStorage.setItem('quiz-sw-room',v)}catch(e){}netState='';pull();listen();pullL();listenL();setTimeout(hbBeat,300);render()}
+function swLeave(){noAuto(1);try{es&&es.close();esL&&esL.close()}catch(e){}R=null;netState='';HB.peers={};cRoom='';try{localStorage.removeItem('quiz-sw-room');localStorage.removeItem(RKEY)}catch(e){}render()}
 // สถานะเครื่องคุมเกม: สลับมาถึงเกมของขั้นนี้หรือยัง
 function swGameAt(st){const ev=R&&!swLocal()?RCEV:EV.cur;if(ev!==st.ev)return false;return !!((S.cur&&S.cur.gid===st.gid)||(!S.cur&&(S.page?S.page.gid===st.gid:S.show===st.gid)))}
 const swLocal=()=>Date.now()-bcAt<8000;
@@ -2348,7 +2368,7 @@ function swRundown(){const r=RD(),s=r.steps,t=swTarget();if(!s.length)return `<d
 function swDrawer(){if(!swTab)return '';const T={media:'สื่อ',rd:'แก้คิวงาน',link:'ห้องและลิงก์จอ'};let b='';
  if(swTab==='media')b=`${prepTop()}<section class="card lvsec"><h3>ตัววิ่ง</h3><div class="row"><input id="swTkL" style="width:9em" value="${esc(L.tkLabel||'')}" placeholder="ป้ายหน้า" onchange="L.tkLabel=this.value;saveL()"><input id="swTkT" style="flex:1" value="${esc(L.tkText||'')}" placeholder="ข้อความตัววิ่ง เช่น ขอบคุณผู้สนับสนุน…" onchange="L.tkText=this.value;if(L.pgm.tk!=null)L.pgm.tk=this.value;saveL()"></div></section>${prepSec('base')}${prepSec('ov')}${prepSec('au')}`;
  else if(swTab==='rd'){rdEdit=true;b=rdBody(1)}
- else b=`<section class="card"><h3>ห้อง</h3>${R?`<div class="row" style="align-items:center"><span style="flex:1">เชื่อมห้อง <b>${esc(R.room)}</b> · ${netState==='ok'?'<b style="color:#39d36a">ออนไลน์</b>':esc(netState||'กำลังเชื่อมต่อ…')}</span><button onclick="swLeave()">ออกจากห้อง</button></div>`:`<p class="mute">ใช้เมื่อเครื่องคุมจอกับเครื่องคุมเกมเป็นคนละเครื่อง — ใส่ชื่อห้องเดียวกับที่ตั้งในหน้าคุมเกม › เชื่อมต่อ / ลิงก์ OBS<br>ถ้าเปิดสองหน้านี้ในเบราว์เซอร์เดียวกัน ไม่ต้องเชื่อมก็ใช้ได้</p><div class="row"><input id="swRoom" style="flex:1" placeholder="ชื่อห้อง" onkeydown="if(event.key==='Enter')swJoin()"><button class="pri" onclick="swJoin()">เข้าห้อง</button></div>`}</section><section class="card"><h3>จอที่คนดูเห็น</h3><div class="row"><button class="pri" onclick="swOut()">เปิดจอออกในหน้าต่างใหม่</button></div><p class="mute">ลากหน้าต่างไปที่จอโปรเจกเตอร์ แล้วกด F11 ให้เต็มจอ · คลิกบนจอนั้นหนึ่งครั้งเพื่อเปิดเสียง</p>${R?lvLinks():'<p class="mute">ลิงก์สำหรับ OBS จะขึ้นหลังเข้าห้อง</p>'}</section><section class="card"><h3>คีย์ลัด</h3><div class="swkeys">${[['Space / Enter','ขึ้นจอ'],['X','ตัดทันที'],['Backspace','ย้อนกลับภาพก่อนหน้า'],['1–9','เลือกแหล่งภาพ'],['B','จอดำ / เปิดกลับ'],['Esc','เอากราฟิกซ้อนลง']].map(([k,n])=>`<kbd>${k}</kbd><span>${n}</span>`).join('')}</div></section>`;
+ else b=`<section class="card"><h3>${R?'เปลี่ยนหรือเพิ่มเครื่อง':'เชื่อมเครื่อง'}</h3>${R?`<div class="row" style="align-items:center"><button class="pri" onclick="gcCopy('all',this)">คัดลอกลิงก์ไปเปิดเครื่องอื่น</button><span>${mcLeftTx()}</span></div><p class="mute">เปิดลิงก์นี้ในเครื่องไหนก็ได้ ข้อมูลและไฟล์มาครบเอง · ส่งเฉพาะทีมงาน คนที่มีลิงก์เห็นเฉลยได้</p><div class="row" style="align-items:center"><span style="flex:1">เชื่อมห้อง <b>${esc(R.room)}</b> · ${netState==='ok'?'<b style="color:#39d36a">ออนไลน์</b>':esc(netState||'กำลังเชื่อมต่อ…')}</span><button onclick="swLeave()">ออกจากห้อง</button></div>`:`<p class="mute">วางลิงก์ที่คัดลอกจากเครื่องเดิม (หรือชื่อห้อง)</p><div class="row"><input id="swRoom" style="flex:1" placeholder="ลิงก์ หรือชื่อห้อง" onkeydown="if(event.key==='Enter')swJoin()"><button class="pri" onclick="swJoin()">เข้าห้อง</button></div>`}</section><section class="card"><h3>จอที่คนดูเห็น</h3><div class="row"><button class="pri" onclick="swOut()">เปิดจอออกในหน้าต่างใหม่</button></div><p class="mute">ลากหน้าต่างไปที่จอโปรเจกเตอร์ แล้วกด F11 ให้เต็มจอ · คลิกบนจอนั้นหนึ่งครั้งเพื่อเปิดเสียง</p>${R?lvLinks():'<p class="mute">ลิงก์สำหรับ OBS จะขึ้นหลังเข้าห้อง</p>'}</section><section class="card"><h3>คีย์ลัด</h3><div class="swkeys">${[['Space / Enter','ขึ้นจอ'],['X','ตัดทันที'],['Backspace','ย้อนกลับภาพก่อนหน้า'],['1–9','เลือกแหล่งภาพ'],['B','จอดำ / เปิดกลับ'],['Esc','เอากราฟิกซ้อนลง']].map(([k,n])=>`<kbd>${k}</kbd><span>${n}</span>`).join('')}</div></section>`;
  return `<div class="swdh">${Object.keys(T).map(k=>`<button class="${swTab===k?'on':''}" onclick="swTab='${k}';rdEdit=false;render()">${T[k]}</button>`).join('')}<button class="cl" onclick="swOpen(swTab)">ปิด</button></div><div class="swdb" id="swDB">${b}</div>`}
 function renderSwitcher(){const root=$('v-switcher');if(!root)return;const sw=document.documentElement;sw.classList.add('sw');
  if(!$('swTop')){monSent={};const b=quizBase();root.innerHTML=`<header id="swTop"></header>
@@ -2357,7 +2377,7 @@ function renderSwitcher(){const root=$('v-switcher');if(!root)return;const sw=do
  <aside class="swrd"><div class="swh" id="swRdH"></div><div class="swrl" id="swRd"></div></aside><div id="swDr" class="swdr"></div>`;setTimeout(fitMons);new ResizeObserver(fitMons).observe(root)}
  swSync();const t=swTarget(),r=RD(),gs=swGameState();
  const nk=R?(lDirty&&!lBusy||/ส่งซ้ำ/.test(netState)?['bad','ส่งคำสั่งไม่ถึงจอ — กำลังส่งซ้ำ']:hbStatus()):['idle','ยังไม่เชื่อมห้อง · ใช้ในเบราว์เซอร์นี้'];
- swSet('swTop',`<b class="brand"><i>SCREEN</i><span>SWITCHER</span></b><button class="swc ${nk[0]}" onclick="swOpen('link')">${esc(nk[1].replace(/^[^\wก-๙]+/,''))}</button><span class="swc ${gs[0]}">${gs[1]}</span><span class="swg">${lvGameLine()}</span><span id="swClock" class="swclock"></span><button onclick="swOut()">เปิดจอออก</button><button class="${swTab==='media'?'on':''}" onclick="swOpen('media')">สื่อ</button><button class="${swTab==='link'?'on':''}" onclick="swOpen('link')">ห้อง / ลิงก์</button>`);
+ swSet('swTop',`<b class="brand"><i>SCREEN</i><span>SWITCHER</span></b><button class="swc ${nk[0]}" onclick="swOpen('link')">${esc(nk[1].replace(/^[^\wก-๙]+/,''))}</button>${mcLeft().length?`<span class="swc warn">ส่งไฟล์เข้าห้อง เหลือ ${mcLeft().length} · อย่าเพิ่งปิด</span>`:''}<span class="swc ${gs[0]}">${gs[1]}</span><span class="swg">${lvGameLine()}</span><span id="swClock" class="swclock"></span><button onclick="swOut()">เปิดจอออก</button><button class="${swTab==='media'?'on':''}" onclick="swOpen('media')">สื่อ</button><button class="${swTab==='link'?'on':''}" onclick="swOpen('link')">ห้อง / ลิงก์</button>`);
  swSet('swPvL',`<span>ถัดไป</span><b>${t?esc(t.pos?swPosName(t.pos):swName(t.src)+' (นอกคิว)'):r.steps.length?'จบคิวงาน':'เลือกแหล่งภาพ'}</b>`);
  const st=r.steps[r.at],inQ=st&&rdSrc([r.at,r.sub])===L.pgm.src;swSet('swPgL',`<span>${L.pgm.blk?'จอดำอยู่':'ออกอากาศ'}</span><b>${esc(inQ?swPosName([r.at,r.sub]):swName(L.pgm.src))}</b>`);
  const tr=lTr(),gp=t&&t.pos&&RD().steps[t.pos[0]].k==='game'&&t.ok&&L.pgm.src!=='game'&&t.pos[0]===r.at+1&&!swGameAt(RD().steps[t.pos[0]]);
@@ -2387,13 +2407,15 @@ const GATE_H='7cbe54dc4d6607d63b454709e5f78cfef92a921e903f1721d1ce1a9830b63fda';
 var gateOk=false;try{gateOk=sessionStorage.getItem('quiz-gate')===GATE_H;localStorage.removeItem('quiz-gate')}catch(e){}
 async function sha(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return ''}}
 function gateFree(){const q=new URLSearchParams(location.search);return q.has('mon')||(q.get('db')&&['program','board','stage','scene'].includes(q.get('view')))}
+// เปิดจากลิงก์ → เลือกว่าเครื่องนี้ทำหน้าที่อะไร
+function pickDraw(){let d=$('pick');if(!PICK||gateNeed()||!R){if(d)d.remove();return}if(d)return;const b=quizBase();d=document.createElement('div');d.id='pick';d.innerHTML=`<div class="gbox"><h2>เครื่องนี้ใช้ทำอะไร</h2><a href="${b}?view=switcher"><b>คุมจอ</b><small>เลือกภาพและคลิปขึ้นจอ</small></a><a href="${b}?view=control"><b>คุมเกม</b><small>เปิดแฟ้ม จับเวลา ให้คะแนน</small></a><a href="${esc(linkFor('program'))}"><b>จอผู้ชม</b><small>เปิดบนจอใหญ่</small></a><button onclick="PICK=0;pickDraw()">แก้คำถาม / ตั้งค่า</button></div>`;document.body.appendChild(d)}
 function gateNeed(){return !gateOk&&!gateFree()}
 function gateDraw(){let g=$('gate');if(!gateNeed()){if(g)g.remove();document.documentElement.classList.remove('locked');return}
  document.documentElement.classList.add('locked');if(g)return;
  g=document.createElement('div');g.id='gate';g.innerHTML=`<form class="gbox" onsubmit="event.preventDefault();gateTry()"><div class="gbrand"><i>QUIZ</i><span>CONTROL</span></div><label for="gatePw">ใส่รหัสผ่าน</label><input id="gatePw" type="password" autocomplete="current-password" autofocus><button class="pri" type="submit">เข้าเว็บ</button><div id="gateMsg" role="alert"></div></form>`;
  document.body.appendChild(g);setTimeout(()=>{const i=$('gatePw');i&&i.focus()},50)}
 async function gateTry(){const i=$('gatePw'),m=$('gateMsg');const h=await sha(i.value);
- if(h===GATE_H){gateOk=true;try{sessionStorage.setItem('quiz-gate',h)}catch(e){}gateDraw();render()}
+ if(h===GATE_H){gateOk=true;try{sessionStorage.setItem('quiz-gate',h)}catch(e){}gateDraw();render();autoRoom()}
  else{m.textContent=h?'รหัสผ่านไม่ถูกต้อง':'เบราว์เซอร์นี้ตรวจรหัสไม่ได้ — เปิดผ่าน https';i.value='';i.focus()}}
 // ---- สำรองข้อมูลขึ้นคลาวด์อัตโนมัติ (backups/{ห้อง}/ev/{รายการ}) ----
 var bkT=0,bkState='',bkLast=0,bkSent={},bkList=null,bkArm='',bkMsg='';
@@ -2526,13 +2548,13 @@ function gcCat(ev){if(ev===EV.cur)return S.games;const e=evCatalog().find(x=>x.i
 function gcTimeAdd(n){const c=S.cur;if(!c)return;if(c.timerEnd&&c.timerEnd<NOW()&&n>0)return commit(()=>{c.timerEnd=NOW()+n*1000},`ต่อเวลา ${n} วิ`);timerAdd(n)}
 function gcTimeRe(){const c=S.cur,q=curQ();if(!c||!q)return;const t=c.phase==='steal'?30:timeFor(q)||60;commit(()=>{c.paused=null;c.timerEnd=NOW()+t*1000},`เริ่มเวลาใหม่ ${t} วิ`)}
 function gcScore(tid,d){d=Math.round(+d);if(!d)return;commit(()=>{T(tid).score+=d},`แก้คะแนน ${T(tid).name} ${d>0?'+':''}${d}`)}
-function gcJoin(el){const v=(el.closest('.rm').querySelector('input').value||'').trim();if(!v)return toast('ใส่ชื่อห้องก่อน');try{es&&es.close();esL&&esL.close()}catch(e){}cDb=SKDB;cRoom=v;gcMenu=false;connectRemote();toast('กำลังเข้าห้อง '+v+'…')}
+function gcJoin(el){const v=roomOf(el.closest('.rm').querySelector('input').value||'');if(!v)return toast('ใส่ชื่อห้องก่อน');try{es&&es.close();esL&&esL.close()}catch(e){}cDb=SKDB;cRoom=v;gcMenu=false;connectRemote();toast('กำลังเข้าห้อง '+v+'…')}
 const gcRndRoom=()=>'ft20-'+[...crypto.getRandomValues(new Uint8Array(12))].map(x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');
 function gcShare(){gcEd=null;if(gcMenu==='link'){gcMenu=false;return render()}gcMenu='link';if(!R&&catNq(evCatalog())){cDb=SKDB;cRoom=gcRndRoom();return connectRemote()}render()}
-const gcLinks=()=>{const r='#r='+encodeURIComponent(R.room),b=quizBase();return [['sw','เครื่องคุมจอ (Switcher)',b+'?view=switcher'+r],['gc','มือถือ / เครื่องคุมเกมอีกเครื่อง',b+'?view=control'+r],['ob','จอผู้ชม (OBS)',linkFor('program')]]};
+const gcLinks=()=>[['all','ทุกเครื่อง (ลิงก์เดียว ใช้ได้ตลอด)',quizBase()+'#r='+encodeURIComponent(R.room)],['ob','เฉพาะ OBS (จอผู้ชม)',linkFor('program')]];
 function gcCopy(k,el){const u=gcLinks().find(x=>x[0]===k)[2],ok=()=>{el.textContent='คัดลอกแล้ว';setTimeout(render,1500)},fb=()=>{const t=document.createElement('textarea');t.value=u;document.body.append(t);t.select();try{document.execCommand('copy')?ok():prompt('คัดลอกลิงก์นี้',u)}catch(e){prompt('คัดลอกลิงก์นี้',u)}t.remove()};try{navigator.clipboard.writeText(u).then(ok,fb)}catch(e){fb()}}
-function gcLeave(){disconnectRemote();try{esL&&esL.close();localStorage.removeItem(RKEY)}catch(e){}cRoom='';gcMenu=false;render()}
-const gcLinkDlg=()=>`<div class="gcdlg" role="dialog" aria-label="เชื่อมเครื่องอื่น"><h3>เชื่อมเครื่องอื่น</h3>${R?`<p>ส่งลิงก์ให้แต่ละเครื่อง เปิดแล้วเชื่อมให้เอง</p>${gcLinks().map(l=>`<div class="lk"><span>${l[1]}</span><button onclick="gcCopy('${l[0]}',this)">คัดลอกลิงก์</button></div>`).join('')}<p>ส่งเฉพาะทีมงาน — คนที่มีลิงก์เห็นเฉลยได้</p><button onclick="gcLeave()">เลิกเชื่อม</button>`:`<p>เครื่องนี้ยังไม่มีโจทย์ — ให้เครื่องที่มีโจทย์กด “เชื่อมเครื่องอื่น” แล้วเปิดลิงก์ที่ส่งมา</p>`}<button class="cl" onclick="gcMenu=false;render()">ปิด (Esc)</button></div>`;
+function gcLeave(){noAuto(1);disconnectRemote();try{esL&&esL.close();localStorage.removeItem(RKEY)}catch(e){}cRoom='';gcMenu=false;render()}
+const gcLinkDlg=()=>`<div class="gcdlg" role="dialog" aria-label="เชื่อมเครื่องอื่น"><h3>เชื่อมเครื่องอื่น</h3>${R?`<p>เปิดลิงก์นี้ในเครื่องไหนก็ได้ ข้อมูลมาครบเอง — แนะนำให้ส่งเก็บไว้ในไลน์ตัวเอง</p>${gcLinks().map(l=>`<div class="lk"><span>${l[1]}</span><button onclick="gcCopy('${l[0]}',this)">คัดลอกลิงก์</button></div>`).join('')}<p>ส่งเฉพาะทีมงาน — คนที่มีลิงก์เห็นเฉลยได้</p><button onclick="gcLeave()">เลิกเชื่อม</button>`:`<p>เครื่องนี้ยังไม่มีโจทย์ — เปิดลิงก์ที่คัดลอกจากเครื่องเดิม ข้อมูลจะมาเอง</p>`}<button class="cl" onclick="gcMenu=false;render()">ปิด (Esc)</button></div>`;
 const gcRoomBox=id=>R?`<div class="rm">ห้อง <b>${esc(R.room)}</b>`:`<div class="rm"><input id="${id}" aria-label="ชื่อห้อง" placeholder="ชื่อห้อง" onkeydown="if(event.key==='Enter')gcJoin(this)"><button onclick="gcJoin(this)">เข้าห้อง</button></div>`;
 function gcEdit(tid){gcEd=tid;gcMenu=false;render()}
 function gcReset(){const g=gcGame();if(gcArm!=='reset'){gcArm='reset';setTimeout(()=>{gcArm='';render()},4000);return render()}gcArm='';gcMenu=false;commit(()=>{S.cur=null;if(gcFin(g)){S.fin=null;S.win=null}resetGame(g.id,true);S.show=g.id;S.page={gid:g.id,k:'title'}},`เริ่ม ${g.name} ใหม่ (ล้างแฟ้มและคะแนนของเกมนี้)`);toast('เริ่มเกมนี้ใหม่แล้ว — กดย้อนได้')}
@@ -2622,7 +2644,7 @@ function hbStatus(){const now=Date.now()+HB.off,ps=Object.entries(HB.peers||{}).
  const fresh=ps.filter(([k,p])=>now-p.t<16000);if(fresh.length)HB.seen=Date.now();
  if(!navigator.onLine||(HB.fail>HB.ok&&Date.now()-HB.ok>9000))return ['bad','⚠ เครื่องนี้หลุดเน็ต — คำสั่งยังไม่ถึงจอ OBS'];
  if(netState&&netState!=='ok'&&!R.viewer)return ['bad','⚠ '+netState];
- if(!fresh.length){if(!ps.length)return ['idle','📺 ยังไม่มีจอ OBS เชื่อมเข้าห้อง '+R.room];const last=Math.max(...ps.map(([k,p])=>p.t));return ['bad',`⚠ จอ OBS ไม่ได้รับข้อมูลมา ${Math.round((now-last)/1000)} วิ — เช็กเน็ตเครื่อง OBS / Browser Source`]}
+ if(!fresh.length){if(!ps.length)return ['idle','📺 ยังไม่ได้เปิดจอผู้ชม'];const last=Math.max(...ps.map(([k,p])=>p.t));return ['bad',`⚠ จอ OBS ไม่ได้รับข้อมูลมา ${Math.round((now-last)/1000)} วิ — เช็กเน็ตเครื่อง OBS / Browser Source`]}
  const cnt={};fresh.forEach(([k,p])=>cnt[p.v]=(cnt[p.v]||0)+1);const lst=Object.entries(cnt).map(([v,n])=>(VN[v]||v)+(n>1?' ×'+n:'')).join(' · ');
  const lag=isLv()?fresh.some(([k,p])=>(p.v==='program')&&(+p.lt||0)<(+L.t||0)&&Date.now()-L.t>5000):hbPT&&fresh.some(([k,p])=>p.v!=='program'&&(+p.gt||0)<hbPT&&Date.now()-hbPT>6000);
  if(lag)return ['warn',`⏳ จอ OBS ยังไม่ได้รับคำสั่งล่าสุด (${lst})`];
@@ -2653,4 +2675,5 @@ else if(P.get('db')&&P.get('room')){ // เปิดจากลิงก์ OBS
  const h=location.hash.slice(1),hv=h.replace(/-?clear$/,'');go(GC?'control':VW.includes(hv)?hv:'admin');if(/clear$/.test(h))setClear(true);
  if(cDb&&cRoom){R={db:cDb,room:cRoom};listen();pull();listenL();pullL()}
 }
+if(!MON){setTimeout(autoRoom,1200);setInterval(autoRoom,5000)}
 </script>
