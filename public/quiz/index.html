@@ -671,9 +671,9 @@ try{const r=JSON.parse(localStorage.getItem(RKEY));if(r){cDb=r.db;cRoom=r.room}}
 const rUrl=()=>R.db.replace(/\/+$/,'')+'/rooms/'+encodeURIComponent(R.room)+'.json';
 function setNet(s){netState=s;const el=$('net');if(el){el.textContent=s==='ok'?'● ออนไลน์':s?'● '+s:'';el.style.color=s==='ok'?'var(--good)':'var(--bad)'}}
 const gfxU=h=>R.db.replace(/\/+$/,'')+'/rooms/'+encodeURIComponent(R.room+'-gfx')+'/'+h+'.json';
-function imSend(h,d){const k=R.room+'|'+h;if(imUp[k])return;imUp[k]=1;fetch(gfxU(h),{method:'PUT',body:JSON.stringify({d})}).then(r=>{if(!r.ok)throw 0}).catch(()=>{delete imUp[k];sDirty=1})}
+function imSend(h,d){const k=R.room+'|'+h;if(imUp[k])return;imUp[k]=1;fetch(gfxU(h)+'?print=silent',{method:'PUT',body:JSON.stringify({d})}).then(r=>{if(!r.ok)throw 0}).catch(()=>{delete imUp[k];sDirty=1})}
 function pushRemote(){if(!R||R.viewer)return;clearTimeout(pushT);pushT=setTimeout(()=>{if(!R)return;
- hbPT=lsT()||NOW();fetch(rUrl(),{method:'PUT',body:JSON.stringify({s:packStr(JSON.stringify(S),imSend),by:myId,t:hbPT,cat:evCatalog(),ev:EV.cur})})
+ hbPT=lsT()||NOW();fetch(rUrl()+'?print=silent',{method:'PUT',body:JSON.stringify({s:packStr(JSON.stringify(S),imSend),by:myId,t:hbPT,cat:evCatalog(),ev:EV.cur})})
  .then(r=>{sDirty=r.ok?0:1;setNet(r.ok?'ok':r.status===401||r.status===403?'ถูกปฏิเสธ — เช็ก Rules ของฐานข้อมูล':'บันทึกไม่ได้ ('+r.status+') เช็ก Rules')}).catch(()=>{sDirty=1;setNet('ส่งข้อมูลไม่ได้')})},120)}
 function pull(){fetch(rUrl()).then(r=>r.json()).then(apply).catch(()=>{})}
 function apply(v){if(!R)return;if(v&&v.t)hbGT=v.t;if(v&&v.cat)RCAT=v.cat;if(v&&v.ev)RCEV=v.ev;if(SW&&Date.now()-bcAt<4000)return;if(!v||!v.s){if(R&&!R.viewer)pushRemote();return}if(v.by===myId)return;
@@ -1881,7 +1881,8 @@ document.addEventListener('pointerup',e=>{if(!SKD||e.pointerId!==SKD.pid)return;
 // ===================== คุมไลฟ์ (Live Control) =====================
 // แยกข้อมูลจากเกม: เกมเขียน rooms/{room} · ไลฟ์เขียน rooms/{room}-live · รูปกราฟิกเก็บ rooms/{room}-gfx/{id}
 // หลักการ: เลือก → ไปที่ PREVIEW (เขียว) → กด TAKE → ขึ้น PROGRAM (แดง/ออนแอร์)
-const LKEY='quiz-live',MON=new URLSearchParams(location.search).get('mon')||'';
+// จอที่เปิดจากลิงก์ห้องใช้ที่เก็บแยก จะได้ไม่ทับคิวงานของเครื่องนี้
+const LKEY=/[?&]db=/.test(location.search)&&/[?&]view=/.test(location.search)?'quiz-live-vw':'quiz-live',MON=new URLSearchParams(location.search).get('mon')||'';
 const LDEF=()=>({pgm:{src:'none'},pvw:{src:'game'},items:[],tkText:'',t:0,au:{},tr:null});
 // เอฟเฟกต์เปลี่ยนจอ: ค่าเริ่มต้นคือทรานซิชันของงาน (mm) · ค่าที่คนคุมเลือกเองมี v:1
 const MMT={t:'mm',ms:500,v:1},lTr=()=>L.tr&&L.tr.v?L.tr:MMT;
@@ -1896,7 +1897,7 @@ function commitL(fn,msg){fn();if(msg)lvMsg=msg;saveL()}
 var lBusy=0,lDirty=0,sDirty=0;
 // ส่งทีละคำสั่ง (กันลำดับสลับ) · ส่งไม่ถึงจะลองใหม่ทุก 2 วิ จนกว่าจอจะได้รับ
 function pushL(){if(!R||MON)return;if(lBusy){lDirty=1;return}lBusy=1;lDirty=0;let bad=0;const ab=new AbortController(),to=setTimeout(()=>ab.abort(),6000);
- fetch(lUrl('-live'),{method:'PUT',signal:ab.signal,body:JSON.stringify({s:JSON.stringify(L),by:myId,t:Date.now()})}).then(r=>{if(!r.ok){bad=1;setNet(r.status===401||r.status===403?'ถูกปฏิเสธ — เช็ก Rules ของฐานข้อมูล':'ส่งไลฟ์ไม่ได้ ('+r.status+')')}else if(netState!=='ok')setNet('ok')}).catch(()=>{bad=1;setNet('ส่งคำสั่งไม่ถึงจอ — กำลังส่งซ้ำ')}).finally(()=>{clearTimeout(to);lBusy=0;if(bad)lDirty=1;else if(lDirty)pushL();if(view==='switcher')render()})}
+ fetch(lUrl('-live')+'?print=silent',{method:'PUT',signal:ab.signal,body:JSON.stringify({s:JSON.stringify(L),by:myId,t:Date.now()})}).then(r=>{if(!r.ok){bad=1;setNet(r.status===401||r.status===403?'ถูกปฏิเสธ — เช็ก Rules ของฐานข้อมูล':'ส่งไลฟ์ไม่ได้ ('+r.status+')')}else if(netState!=='ok')setNet('ok')}).catch(()=>{bad=1;setNet('ส่งคำสั่งไม่ถึงจอ — กำลังส่งซ้ำ')}).finally(()=>{clearTimeout(to);lBusy=0;if(bad)lDirty=1;else if(lDirty)pushL();if(view==='switcher')render()})}
 setInterval(()=>{if(R&&!MON&&!lBusy&&lDirty&&isLv())pushL();if(sDirty&&R&&!R.viewer){sDirty=0;pushRemote()}},2000);
 function applyLobj(o,keep){if(!o||!o.pgm)return;if(!keep&&o.t&&L.t&&o.t<L.t)return;L=Object.assign(LDEF(),o);if(keep&&!MON){try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}}rdCueCheck();render()}
 function applyL(v){if(!v||!v.s){if(isLv())pushL();return}if(v.by===myId||(SW&&(lDirty||lBusy)))return;try{applyLobj(JSON.parse(v.s),1)}catch(e){}}
@@ -1953,7 +1954,7 @@ async function mcPull(it){const s=it.src,c=await mcC(),w=await c.match(mcK(s));i
  const bs=[];for(let i=0;i<n;i++)bs.push(await (await c.match(mcK(s,i))).blob());const b=new Blob(bs,{type:ty||'video/mp4'});await c.put(mcK(s),new Response(b,{headers:{'content-type':b.type}}));mcSet(s,b);for(let i=0;i<n;i++)c.delete(mcK(s,i))}
 // ส่งไฟล์จากเครื่องนี้เข้าห้อง (เบื้องหลัง · ส่งต่อจากเดิมได้)
 let mcUpg=0;async function mcUp(){if(mcUpg||!SW||MON||!R)return;mcUpg=1;const rm=R.room;try{for(const it of L.items.slice()){const s=it.src||'';if(!R||R.room!==rm)break;if(!/^[am]:/.test(s)||it.rm===rm||(mcWait['u'+s]||0)>Date.now())continue;
-   try{const put=async(k,o)=>{const r=await mcFetch(gfxK(k),{method:'PUT',body:JSON.stringify(o)});if(!r.ok)throw r.status};
+   try{const put=async(k,o)=>{const r=await mcFetch(gfxK(k)+'?print=silent',{method:'PUT',body:JSON.stringify(o)});if(!r.ok)throw r.status};
     if(s[0]==='a'){const d=A[s.slice(2)];if(!d)continue;await put(s.slice(2),{d})}
     else{if(it.mb>MCMAX)continue;const w=await (await mcC()).match(mcK(s));if(!w)continue;const b=await w.blob(),n=mcN(s),lk='quiz-mup:'+s;let i=0;try{const v=(localStorage.getItem(lk)||'').split('|');if(v[0]===rm)i=+v[1]||0}catch(e){}
      for(;i<n;i++){if(!L.items.some(x=>x.src===s)||!R||R.room!==rm)throw 'stop';MCS[s]={u:Math.floor(i/n*100)};await put(s.slice(2)+'_p'+i,{d:await mcText(b.slice(i*MCP,(i+1)*MCP))});try{localStorage.setItem(lk,rm+'|'+(i+1))}catch(e){}}
