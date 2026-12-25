@@ -537,6 +537,7 @@ html.locked body>*:not(#gate){display:none!important}
 #pick{position:fixed;inset:0;z-index:95;background:#000;display:grid;place-items:center;padding:16px;overflow:auto}#pick .gbox{display:flex;flex-direction:column;gap:10px}#pick h2{margin:0 0 6px;font-size:24px}#pick a{display:block;padding:16px 18px;background:#e1121e;color:#fff;text-decoration:none}#pick a:hover{background:#ff2a36}#pick b{display:block;font-size:22px}#pick small{opacity:.9;font-size:14px}
 .mcard{margin-bottom:14px}.mcard p{margin:0 0 10px;line-height:1.5}.mcard h3{margin:0 0 6px}#mCode{flex:1;min-width:220px;max-width:420px}.warnc{color:#ffcf6b}
 #load{position:fixed;inset:0;z-index:98;background:#000;color:#fff;display:grid;place-items:center;padding:16px;font-family:'Kanit',sans-serif}.ldb{width:min(100%,520px);display:flex;flex-direction:column;gap:14px}#ldP{font-size:32px;font-weight:800}.ldbar{height:12px;background:#2a2a2a}.ldbar i{display:block;height:100%;width:0;background:#e1121e;transition:width .25s}#ldT{margin:0;font-size:17px;color:#cfcfcf;min-height:1.6em;line-height:1.6}#ldM{display:flex;gap:10px;flex-wrap:wrap}
+#newV{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:90;padding:14px 22px;font:700 18px 'Kanit',sans-serif;background:#fff;color:#c00d18;border:0;border-radius:2px;cursor:pointer}
 #gateMsg{color:#ff4d55;min-height:1.2em;font-size:14px}
 .pgsting{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:20;pointer-events:none}
 #pgBase .pgl{--trd:500ms}#pgBase .vhold,.pgwait{background:#000}.pgwait{position:absolute;inset:0}.mcb{font-style:normal;font-size:12px;font-weight:600;color:#ffcf6b;white-space:nowrap}.swcard .mcb{display:block;padding:0 6px 4px}.mcb[hidden]{display:none!important}#pgBase .vhold video{visibility:hidden}
@@ -878,7 +879,7 @@ function obsEasy(){const nq=catNq(evCatalog());if(!R)return `<section class="car
   <p class="mute" style="margin:0">ใช้ลิงก์นี้อันเดียวพอ ภาพเปลี่ยนตามที่กดขึ้นจอใน Switcher</p></section>
  <section class="card"><h3>เปิดในเครื่องอื่น</h3>${mOn()?`<p style="margin:0">เปิด <b>${esc(location.host)}/quiz</b> แล้วใส่รหัสเดียวกัน</p>${mEd?mForm():'<div class="row"><button onclick="mEd=1;render()">เปลี่ยนรหัส</button></div>'}`:'<p style="margin:0">ตั้งรหัสเข้าเว็บใหม่ในหน้าเตรียมเกมก่อน</p>'}</section>`}
 function obsMake(){noAuto(0);cDb=SKDB;cRoom=gcRndRoom();connectRemote()}
-const obsCard=()=>AUTO&&skOn()?obsEasy()+bkCard():obsCard0()+bkCard()+ownBoardCard()+packCard()+`<details class="card"><summary style="cursor:pointer;color:var(--mute)">บอร์ดคะแนนเดิม (ไม่จำเป็น — ใช้บอร์ดของระบบนี้แทน)</summary>${boardCard()}</details>`;
+var bkOpen=false;const obsCard=()=>AUTO&&skOn()?obsEasy()+(R?`<details class="card" ${bkOpen?'open':''} ontoggle="bkOpen=this.open"><summary style="cursor:pointer;color:var(--mute)">กู้คืนข้อมูลเก่า (ใช้เฉพาะฉุกเฉิน)</summary>${bkCard()}</details>`:''):obsCard0()+bkCard()+ownBoardCard()+packCard()+`<details class="card"><summary style="cursor:pointer;color:var(--mute)">บอร์ดคะแนนเดิม (ไม่จำเป็น — ใช้บอร์ดของระบบนี้แทน)</summary>${boardCard()}</details>`;
 var cmN=0;
 // เก็บประวัติย้อน 8 ขั้นล่าสุดไว้ในแท็บ — เผลอรีเฟรชแล้วยังย้อนได้
 function undoClr(){undoStack.length=0;undoKeep()}
@@ -2793,6 +2794,8 @@ else if(P.get('db')&&P.get('room')){ // เปิดจากลิงก์ OBS
 if(!MON){setTimeout(autoRoom,1200);setInterval(autoRoom,5000)}
 if(!MON&&(SW||view==='program'||view==='stage'||view==='scene')){const f=()=>{if(skKeys().some(k=>!skHas(k)))skPreload()};setTimeout(f,2500);setInterval(f,9000)}
 if(rmV){setTimeout(()=>rmSay('ask'),600);setInterval(()=>rmSay('hb'),2500)}
+// แท็บที่เปิดค้างไว้: มีหน้าเว็บรุ่นใหม่แล้วบอกให้รู้ (เฉพาะหน้าเตรียมเกม ไม่รบกวนตอนแข่ง)
+if(AUTO&&!MON&&!SW&&!GC&&!P.get('db')&&location.protocol==='https:'){let v0='';const chk=async()=>{if(document.hidden||$('newV'))return;try{const r=await fetch(quizBase(),{method:'HEAD',cache:'no-store'}),v=r.ok&&(r.headers.get('etag')||r.headers.get('last-modified'));if(!v)return;if(!v0){v0=v;return}if(v!==v0&&view==='admin'){const b=document.createElement('button');b.id='newV';b.textContent='เว็บมีรุ่นใหม่ กดเพื่อโหลดใหม่';b.onclick=()=>location.reload();document.body.appendChild(b)}}catch(e){}};chk();setInterval(chk,120000);document.addEventListener('visibilitychange',chk)}
 if('serviceWorker'in navigator&&!MON&&/^\/(quiz|game|switcher)\b/.test(location.pathname)&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>{});
 if(AUTO&&skOn()&&view==='admin'&&!S.cur&&atab==='play'){atab='prep';render()}navOld();
 </script>
