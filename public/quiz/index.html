@@ -151,7 +151,7 @@ html.viewer .gbar{display:none!important}
 .ist{overflow:visible;width:9.5em;height:9.5em;filter:drop-shadow(0 .3em .4em rgba(0,0,0,.4))}.ist.a{left:6em;top:-4em;width:12em;height:12em}.ist.b{left:62em;top:-4em}.ist.c{left:103em;top:-3.4em;width:8.4em;height:8.4em;transform:rotate(16deg)}.ist.d{left:7.5em;top:63.5em;width:9em;height:11em}
 .idm{display:flex;height:100%;align-items:stretch;background:#efefec;border-radius:14px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.45);transform:rotate(-1.4deg);max-width:100%;color:#111}.idm .istp{font-size:3.4px;height:auto;top:0;border-radius:0;flex:none}.idm .iph{width:132px;flex:none;background:#ccc center 14%/cover;margin:10px 0 10px 10px;border-radius:12px}.idm .tx{display:flex;flex-direction:column;justify-content:center;padding:4px 24px 0 16px;text-align:left;line-height:1.05;min-width:150px}.idm small{font:800 28px/1.1 'Trirong',serif;color:#9b2323;white-space:nowrap}.idm .tx b{font:900 96px/1.28 'Kanit',sans-serif;white-space:nowrap;color:#111;margin:-6px 0 -8px}.idm em{font:800 23px/1.1 'Trirong',serif;color:#9b2323;font-style:normal}.idm .istp b{font-size:inherit}
 .whobox.col .idm{flex-direction:column;height:auto;width:100%;transform:rotate(-1.5deg)}.whobox.col .idm .istp{width:auto;height:12px;font-size:0}.whobox.col .idm .istp>*{display:none}.whobox.col .idm .iph{width:auto;height:200px;margin:8px 8px 0}.whobox.col .idm .tx{padding:4px 8px 8px;align-items:center;min-width:0}.whobox.col .idm .tx b{font-size:62px;margin:-2px 0}.whobox.col .idm small{font-size:26px}
-.skin-cv .skwn h2{font-size:84px;line-height:1.2}.skwn{gap:30px}.wn2{display:flex;margin-bottom:70px;align-items:flex-end;justify-content:center;gap:44px}.wn2>div{display:flex;flex-direction:column;align-items:center;gap:20px}.wn2 u{text-decoration:none;text-align:center;font:800 50px/1.2 'Kanit',sans-serif;color:#9f1717}.wn2 u b{display:block;font-size:72px;color:#111}.wn2 .w1 .idc{font-size:5.8px}.wn2 .w2 .idc{font-size:4.5px}.wn2 .w2 u{font-size:40px}.wn2 .w2 u b{font-size:52px}
+.skin-cv .skwn h2{font-size:84px;line-height:1.2}.skwn{gap:30px}.wn2{display:flex;justify-content:center;gap:40px;margin-bottom:90px}.wn2>div{display:flex;flex-direction:column;align-items:center;gap:26px}.wn2 .idc{font-size:5.7px}.wn2 .s{font-size:58px}
 .rkr .up{font:800 50px/1 'League Spartan',sans-serif;color:#3ddc6f;padding-top:8px;min-width:190px;text-align:right}.rkr.top .up{color:#fff}.skrk h2 small{font:600 34px 'Kanit',sans-serif;color:#3ddc6f;margin-left:26px}.rkr .s{min-width:210px;text-align:right}
 /* ===== คุมเกม ===== */
 html.gc,html.gc body{height:100%;overflow:hidden;background:#0b0b0c!important}html.gc body{padding:0!important;margin:0}html.gc nav,html.gc #hb,html.gc #gbar{display:none!important}
@@ -1751,7 +1751,7 @@ const SKF={g1:'เกม 1 · เปิดรหัสลับ',g2:'เกม 2
 const SKS={'g1.title':['ชื่อเกม','p01'],'g1.rules':['กติกา','p02'],'g1.board':['กระดานแฟ้ม','p03'],'g1.q.mc':['คำถามมีตัวเลือก','p04'],'g1.q.open':['คำถามตอบสั้น','p05'],'g1.ans':['เฉลย','p06'],
  'g2.title':['ชื่อเกม','p07'],'g2.rules':['กติกา','p08'],'g2.board':['จอคำใบ้ก่อนเริ่ม','p09'],'g2.q':['เปิดคำใบ้','p10'],'g2.ans':['เฉลย (รูปในทีวี)','p11'],
  'g3.title':['ชื่อเกม','p12'],'g3.rules':['กติกา','p13'],'g3.board':['กระดานภาพ 1–6','p14'],'g3.q':['ภาพปริศนา','p15'],'g3.ans':['เฉลย','p16'],
- 'fin.title':['ชื่อรอบ','p17'],'fin.q':['คำถามไฟนอล','p18'],'fin.ans':['เฉลยไฟนอล','p18'],'fin.win':['ประกาศผู้ชนะ','p18'],'g1.rank':['อันดับคะแนน','p18'],'g2.rank':['อันดับคะแนน','p18'],'g3.rank':['อันดับคะแนน','p18'],'fin.rank':['อันดับคะแนน','p18']};
+ 'fin.title':['ชื่อรอบ','p17'],'fin.top':['ผู้ผ่านเข้ารอบ FINAL','p18'],'fin.q':['คำถามไฟนอล','p18'],'fin.ans':['เฉลยไฟนอล','p18'],'fin.win':['ประกาศผู้ชนะ','p18'],'g1.rank':['อันดับคะแนน','p18'],'g2.rank':['อันดับคะแนน','p18'],'g3.rank':['อันดับคะแนน','p18'],'fin.rank':['อันดับคะแนน','p18']};
 const ske=(x,y,w,h,o)=>Object.assign({x,y,w,h,fs:56,c:'#111111',al:'center',ff:'th',fw:700,bg:'',r:0},o||{});
 const SKBOX={bg:'rgba(10,10,10,.78)',c:'#ffffff',r:18};
 const SKE={
@@ -1768,7 +1768,7 @@ const SKE={
  'g3.ans':{vd:ske(1450,300,440,180,{fs:86,fw:900}),img:ske(552,37,869,456),ans:ske(80,700,1760,340,{fs:48,al:'left'}),st:ske(1460,500,440,100,Object.assign({fs:36},SKBOX,{bg:'rgba(159,23,23,.94)'}))},
  'fin.q':{story:ske(170,190,1580,850,{fs:46,al:'left',c:'#111111',bg:'rgba(255,255,255,.96)',r:16,pt:24}),q:ske(300,200,1260,560,{fs:62}),f0:ske(330,800,560,170,{fs:44,c:'#ffffff',bg:'#9f1717',r:14}),f1:ske(1000,800,560,170,{fs:44,c:'#ffffff',bg:'#9f1717',r:14}),timer:ske(1590,30,300,140,Object.assign({fs:112,ff:'num',fw:800,pt:12},SKBOX))},
  'fin.ans':{ans:ske(300,230,1260,470,{fs:70}),st:ske(300,760,1260,200,{fs:56,c:'#9f1717'})},
- RANK:{rk:ske(270,190,1380,850,{fs:60,c:'#ffffff'})},'fin.win':{wn:ske(330,182,1260,800,{fs:64,c:'#111111'})}};
+ RANK:{rk:ske(270,190,1380,850,{fs:60,c:'#ffffff'})},'fin.win':{wn:ske(330,182,1260,800,{fs:64,c:'#111111'})},'fin.top':{wn:ske(230,182,1360,800,{fs:64,c:'#111111'})}};
 ['g1','g2','g3','fin'].forEach(f=>SKE[f+'.rank']=SKE.RANK);delete SKE.RANK;
 const SKN={story:'สถานการณ์',meta:'ป้ายข้อ/คะแนน',timer:'เวลา',q:'คำถาม',c0:'ตัวเลือก 1',c1:'ตัวเลือก 2',c2:'ตัวเลือก 3',c3:'ตัวเลือก 4',st:'สถานะ / ผู้ได้คะแนน',ans:'เฉลย',img:'รูป',parts:'ส่วนที่ตอบ',pts:'คะแนน/คำใบ้',who:'คนที่กำลังตอบ',vd:'ตราถูกต้อง/ผิด',rk:'ตารางอันดับ',wn:'ผู้ชนะ',f0:'ผู้เข้ารอบ 1',f1:'ผู้เข้ารอบ 2'};
 const skN=(scr,k)=>/^[xy]\d$/.test(k)?'ป้ายแกน '+skAx(k):/^t\d+$/.test(k)?'ช่อง '+(+k.slice(1)+1):scr==='g2.q'&&/^c\d$/.test(k)?'คำใบ้ '+(+k.slice(1)+1):SKN[k]||k;
@@ -1797,7 +1797,7 @@ function skScreen(){const c=S.cur;
  if(S.show&&G(S.show)){const f=skFam(G(S.show));if(f)return SKS[f+'.board']?f+'.board':f+'.title'}
  const g0=S.games.find(g=>skFam(g));return g0?skFam(g0)+'.title':null}
 function skAdmClick(e){if(S.cur)return;const el=e.target.closest('.sktile');if(!el)return;const g=G(e.currentTarget.dataset.g);const i=+String(el.dataset.k).slice(1);const q=g&&g.questions[i];if(q&&!q.done&&g.status!=='lock')startQ(g.id,q.id)}
-function skPage(gid,k){commit(()=>{S.show=gid;S.page=k==='board'?null:{gid,k}},'ขึ้นหน้า'+({title:'ชื่อเกม',rules:'กติกา',board:'กระดาน',rank:'อันดับคะแนน',win:'ประกาศผู้ชนะ'}[k]||k))}
+function skPage(gid,k){commit(()=>{if(k==='top'&&!(S.fin&&S.fin.length===2))S.fin=skTop2().map(t=>t.id);S.show=gid;S.page=k==='board'?null:{gid,k}},'ขึ้นหน้า'+({title:'ชื่อเกม',rules:'กติกา',board:'กระดาน',top:'ผู้ผ่านเข้ารอบ FINAL',rank:'อันดับคะแนน',win:'ประกาศผู้ชนะ'}[k]||k))}
 const tmFmt=s=>s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
 const skTm=c=>{if(!c||(!c.timerEnd&&c.paused==null))return '';const s=c.timerEnd?Math.max(0,Math.ceil((c.timerEnd-NOW())/1000)):Math.ceil(c.paused/1000);return c.timerEnd?(s>0?tmFmt(s):'หมดเวลา'):tmFmt(s)};
 const skPts=(q,c)=>qType(q)==='clue'?Math.max(0,q.pts-(q.clueStep||0)*(Math.max(1,(c&&c.clues)||0)-1)):q.pts;
@@ -1812,7 +1812,8 @@ const skWho=(t,sub)=>{if(!t)return '';return `<span class="idm${t.photo?'':' np'
 const skRt=c=>{const d=c&&c.rt?Math.max(0,NOW()-c.rt):9999;return d<900?`animation-delay:-${d}ms`:'animation:none'};
 const skVd=c=>{const r=c&&c.result;if(!r)return '';const ok=r.type==='parts'?(r.awards||[]).length>0:r.type!=='none';return `<b class="vd ${ok?'ok':'no'}" style="${skRt(c)}">${ok?'ถูกต้อง':'ผิด'}</b>`};
 function skRank(){const cg=S.page?S.page.gid:S.show,gi=S.games.findIndex(g=>g.id===cg),up=t=>gi<1?0:(S.history||[]).filter(h=>h.gid===cg&&h.tid===t.id).reduce((n,h)=>n+(+h.pts||0),0),any=S.teams.some(t=>up(t));const a=[...S.teams].sort((x,y)=>y.score-x.score),n=a.length||1;return `<div class="skrk"><h2>อันดับคะแนน${any?`<small>ได้เพิ่มจาก${esc((S.games[gi].name||'').split('·')[0].trim())}</small>`:''}</h2>${a.slice(0,8).map(t=>{const r=a.findIndex(x=>x.score===t.score)+1;return `<div class="rkr ${r===1&&t.score>0?'top':''}"><b class="n">${r}</b>${skPhoto(t)}<span class="m">${esc(t.name)}</span><span class="c">${t.code?'AGENT '+esc(t.code):''}</span>${any?`<b class="up">${up(t)?(up(t)>0?'+':'−')+Math.abs(up(t)):''}</b>`:''}<b class="s">${t.score}</b></div>`}).join('')}</div>`}
-function skWinner(){const t=T(S.win);if(!t)return '';const r2=S.fin&&S.fin.includes(t.id)?T(S.fin.find(x=>x!==t.id)):null;return `<div class="skwn"><h2>ผู้ชนะ${evCur().name?' '+esc(evCur().name):''}</h2>${r2?`<div class="wn2">${[t,r2].map((x,i)=>`<div class="w${i+1}"><u>อันดับ ${i+1}<b>${x.score} คะแนน</b></u>${idCard(x)}</div>`).join('')}</div>`:idCard(t)+`<b class="s">${t.score} คะแนน</b>`}</div>`}
+function skWinner(){const t=T(S.win);return t?`<div class="skwn"><h2>ผู้ชนะ${evCur().name?' '+esc(evCur().name):''}</h2>${idCard(t)}<b class="s">${t.score} คะแนน</b></div>`:''}
+function skTopPage(){const a=skTop2().slice().sort((x,y)=>y.score-x.score);return `<div class="skwn"><h2>ผู้ผ่านเข้ารอบ FINAL</h2><div class="wn2">${a.map(x=>`<div><b class="s">${x.score} คะแนน</b>${idCard(x)}</div>`).join('')}</div></div>`}
 const skTn=id=>esc((T(id)||{}).name||'');
 function skStatus(g,q,c){if(!c)return '';const qq=(c.buzz||[]).length?' · คิว: '+c.buzz.map(skTn).join(' → '):'';
  if(c.phase==='answering')return skTn(c.answerer)+' ตอบ';
@@ -1836,6 +1837,7 @@ function skBody(scr,g,q,c){const o=[],t=(k,h,cl)=>o.push([k,h,cl||'']);const qs=
   if(qs.length)for(let i=qs.length;i<(scr==='g1.board'?12:6);i++)t('t'+i,'','sktile empty');if(scr==='g1.board'&&qs.length>1)['x0','x1','x2','x3','y0','y1','y2'].forEach(k=>t(k,skAx(k),'skax'));return o}
  if(/\.rank$/.test(scr)){t('rk',skRank());return o}
  if(scr==='fin.win'){t('wn',skWinner());return o}
+ if(scr==='fin.top'){t('wn',skTopPage());return o}
  if(!q)return o;const tm=g&&timeFor(q)>0||(c&&(c.timerEnd||c.paused!=null));
  const timer=()=>{if(tm)t('timer',`<span class="sk-timer">${esc(skTm(c))}</span>`,'')};
  if(scr==='g1.q.mc'||scr==='g1.q.open'||scr==='g1.ans')t('meta',`${q.tileLabel?esc(q.tileLabel)+' · ':''}${esc(skPts(q,c))} คะแนน`);
@@ -2472,7 +2474,7 @@ function sfPlay(n){let a=SFA[n]||(SFA[n]=new Audio(sfUrl(n)));if(!a.paused&&n!==
 const sfOut=()=>!MON&&S.sfx!==false&&(view==='program'?L.pgm&&L.pgm.src==='game'&&!L.pgm.blk:view==='stage'||view==='scene');
 function sfSnap(){const c=S.cur,q=c&&curQ();return {q:c?c.gid+c.qid:'',ph:c?c.phase:'',cl:c&&c.clues||0,pp:c&&q&&qType(q)==='parts'?ppSum(q,c.pp||[]):0,rt:c&&c.result?c.result.type+(c.result.awards||[]).length:'',pg:S.page?S.page.gid+'.'+S.page.k:'',n:(S.history||[]).length,wr:c?(c.wrong||[]).length:0}}
 function sfCheck(){const b=sfSnap(),a=sfP;sfP=b;if(!a||!sfOut())return;let n='';
- if(b.pg!==a.pg&&/\.rank$/.test(b.pg))n='rank';else if(b.pg!==a.pg&&/\.win$/.test(b.pg))n='win';
+ if(b.pg!==a.pg&&/\.(rank|top)$/.test(b.pg))n='rank';else if(b.pg!==a.pg&&/\.win$/.test(b.pg))n='win';
  else if(b.q&&b.q!==a.q&&b.ph!=='result')n='open';
  else if(b.q&&b.q===a.q){if(b.ph==='result'&&a.ph!=='result'){const r=S.cur.result||{};n=r.type==='none'||r.type==='parts'&&!(r.awards||[]).length?(a.ph==='steal'&&!((S.cur.buzz||[]).length)?'':'no'):r.type==='parts'&&b.n<=a.n?(a.ph==='steal'&&(S.cur.buzz||[]).length?'no':''):'ok'}
   else if(b.ph==='steal'&&a.ph==='answering')n=b.n>a.n?'ok':'no';else if(b.cl>a.cl)n=b.cl>1||a.ph==='answering'?'open':''}
@@ -2488,10 +2490,10 @@ const gcPref=(k,d)=>{try{const v=localStorage.getItem('quiz-gc-'+k);return v==nu
 var gcAuto=gcPref('auto',false),gcHide=gcPref('hide',false);
 function gcSet(k,v){if(k==='auto')gcAuto=v;else gcHide=v;try{localStorage.setItem('quiz-gc-'+k,v?'1':'0')}catch(e){}render()}
 const gcGame=()=>G(S.cur?S.cur.gid:S.page?S.page.gid:S.show)||S.games.find(g=>skFam(g))||S.games[0];
-const gcPgs=g=>['title','rules','board'].filter(k=>SKS[skFam(g)+'.'+k]);
+const gcPgs=g=>['title','rules','board','top'].filter(k=>SKS[skFam(g)+'.'+k]);
 const gcPgB=g=>gcPgs(g).concat('rank',gcFin(g)&&S.win?['win']:[]);
 const gcPg=()=>S.page?S.page.k:gcPgs(gcGame()).includes('board')&&S.show?'board':'title';
-const gcPN={title:'ชื่อเกม',rules:'กติกา',board:'กระดาน',rank:'อันดับ',win:'ผู้ชนะ'};
+const gcPN={title:'ชื่อเกม',rules:'กติกา',board:'กระดาน',top:'ผู้เข้ารอบ',rank:'อันดับ',win:'ผู้ชนะ'};
 const gcFin=g=>skFam(g)==='fin';
 const gcNo=(g,q)=>g.questions.indexOf(q)+1;
 const gcN=(g,tid)=>g.questions.filter(q=>q.by===tid).length;
@@ -2516,6 +2518,7 @@ function gcStep(){const g=gcGame(),c=S.cur,q=c&&curQ();
   if(gcA&&gcA.k==='page')return {t:'ขึ้น'+gcPN[gcA.p],s:g.name,f:()=>skPage(g.id,gcA.p)};
   const pgs=gcPgs(g),pg=gcPg(),i=pgs.indexOf(pg),fin=gcFin(g);
   if((pg==='rank'||pg==='win')&&!(gcA&&gcA.k==='q')){if(!g.questions.some(x=>!x.done))return {t:'จบเกมนี้แล้ว',s:gcRd()?'รอคนคุมจอกด: '+gcRd():'เลือกเกมถัดไปด้านบน'};const k=pgs[pgs.length-1];return {t:'กลับ'+gcPN[k],s:'ตอนนี้จออยู่ที่'+gcPN[pg],f:()=>skPage(g.id,k)}}
+  if(fin&&gcTie()&&pgs[i+1]==='top')return {t:'เลือก 2 คน',s:'คะแนนเท่ากัน — แตะชื่อ 2 คนที่เข้ารอบ'};
   if(!(gcA&&gcA.k==='q')&&i<pgs.length-1&&i>=0)return {t:'ขึ้น'+gcPN[pgs[i+1]],s:'ตอนนี้จออยู่ที่'+gcPN[pg],f:()=>skPage(g.id,pgs[i+1])};
   const left=g.questions.filter(x=>!x.done);
   if(fin&&gcTie())return {t:'เลือก 2 คน',s:'คะแนนเท่ากัน — แตะชื่อ 2 คนที่เข้ารอบ'};
@@ -2535,8 +2538,7 @@ function gcStep(){const g=gcGame(),c=S.cur,q=c&&curQ();
  if(fin){if(gcA&&gcA.k==='win'){const t=T(gcA.tid);return {t:t?t.name+' ชนะ':'ไม่มีผู้ชนะ',s:(q.rub||[]).length&&!finAll(q,c)?'ยังให้คะแนนไม่ครบ · ขึ้นเฉลย':'ขึ้นเฉลย'+(t&&+q.pts&&!(q.rub||[]).length?` · +${q.pts}`:''),f:()=>gcWin(gcA.tid)}}
   if(q.story&&!c.fp)return {t:'ขึ้นคำถาม',s:'ตอนนี้จออยู่ที่สถานการณ์',f:()=>finPage(1)};
   if(timeFor(q)>0&&!c.timerEnd&&c.paused==null)return {t:'เริ่มจับเวลา',s:swMs(timeFor(q)),f:()=>commit(()=>{c.timerEnd=NOW()+timeFor(q)*1000},'เริ่มจับเวลาไฟนอล')};
-  if((q.rub||[]).length){if(!finAll(q,c))return {t:'ให้คะแนน',s:'แตะคะแนนของทั้ง 2 คนให้ครบทุกหัวข้อ'};const [a,b]=skTop2().map(t=>({t,n:t.score+finSum(q,c,t.id)})).sort((x,y)=>y.n-x.n);
-   if(b&&a.n===b.n)return {t:'คะแนนเท่ากัน',s:'ให้กรรมการตัดสิน แล้วแตะชื่อผู้ชนะ'};return {t:a.t.name+' ชนะ',s:`รวม ${a.n}${b?` ต่อ ${b.n}`:''} · ขึ้นเฉลย`,f:()=>gcWin(a.t.id)}}
+  if((q.rub||[]).length)return finAll(q,c)?{t:'เลือกผู้ชนะ',s:skTop2().map(t=>t.name+' '+(t.score+finSum(q,c,t.id))).join(' · ')}:{t:'ให้คะแนน',s:'หรือแตะชื่อผู้ชนะได้เลย'};
   return {t:'เลือกผู้ชนะ',s:'แตะชื่อคนที่ตอบถูก'}}
  if(c.phase==='shown'){const w=gcWho();if(!w)return {t:'เลือกคนตอบ',s:'แตะชื่อด้านล่าง'};const tm=timeFor(q);return ty==='clue'?{t:'เปิดคำใบ้ 1',s:`${w.name} · จับเวลา ${swMs(tm)}`,f:()=>gcStart(w.id)}:{t:tm?'เริ่มจับเวลา':'เริ่มตอบ',s:`${w.name}${tm?' · '+swMs(tm):''}`,f:()=>gcStart(w.id)}}
  const st=c.phase==='steal',who=T(st?c.buzz[0]:c.answerer),v=gcA&&gcA.k==='v'?gcA.v:null;
