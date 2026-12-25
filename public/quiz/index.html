@@ -2465,7 +2465,7 @@ async function gateTry(){const i=$('gatePw'),m=$('gateMsg');const h=await sha(i.
  else if(h&&i.value.trim().length>=MLEN){m.textContent='กำลังตรวจรหัส…';const r=await mTry(i.value);if(r==='ok'){gateOk=true;try{sessionStorage.setItem('quiz-gate',GATE_H)}catch(e){}if(R&&R.room!==mGet().room)return location.reload();if(!SW&&!GC&&!R)PICK=1;gateDraw();render();autoRoom()}else{m.textContent=r==='net'?'ต่อเน็ตไม่ได้ และเครื่องนี้ยังไม่เคยใช้รหัสนี้':'รหัสไม่ถูกต้อง';i.focus()}}
  else{m.textContent=h?'รหัสผ่านไม่ถูกต้อง':'เบราว์เซอร์นี้ตรวจรหัสไม่ได้ — เปิดผ่าน https';i.value='';i.focus()}}
 // ---- ข้อมูลหลักในเว็บ: รหัสทีมงาน → กุญแจ (PBKDF2) → ชื่อห้องสุ่ม · รหัสและชื่อห้องไม่อยู่ในโค้ดเว็บ ----
-const MKEY='quiz-main',MLEN=8,mFU=SKDB+'/rooms/ft20-site-gate.json',mBU=SKDB+'/rooms/ft20-site-boot.json';let mFl=0;const mOn=()=>{const o=mGet();return !!(o&&R&&o.room===R.room)};
+const MKEY='quiz-main',MLEN=8,mFU=SKDB+'/rooms/ft20-site-gate.json';let mFl=0;const mOn=()=>{const o=mGet();return !!(o&&R&&o.room===R.room)};
 function mFlag(){if(mFl||!mOn()||mGet().o)return;mFl=1;mNet(mFU,{method:'PUT',body:'{"on":1}'}).catch(()=>{mFl=0})} // ตั้งรหัสใหม่แล้ว รหัสเดิมใช้เปิดเครื่องใหม่ไม่ได้
 var mTx='',mMsg='',mBusy=0,mEd=0;
 const mGet=()=>{try{return JSON.parse(localStorage.getItem(MKEY))||null}catch(e){return null}},mUrl=k=>SKDB+'/rooms/'+k+'-main.json';
@@ -2475,9 +2475,9 @@ const mNet=(u,o)=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),1200
 async function mTry(c){let k;try{k=await mKeyOf(c)}catch(e){return 'bad'}const o=mGet();let v;try{v=await mNet(mUrl(k))}catch(e){return o&&o.k===k?'ok':'net'}
  if(!v||!v.room){if(o&&o.k===k)localStorage.removeItem(MKEY);return 'bad'}
  try{localStorage.setItem(MKEY,JSON.stringify({k,room:v.room}));localStorage.setItem(RKEY,JSON.stringify({db:SKDB,room:v.room}));localStorage.removeItem('quiz-sw-room')}catch(e){}noAuto(0);return 'ok'}
-// รหัสเข้าเว็บเดิม = รหัสของข้อมูลชุดเดียวในเว็บ · คนแรกที่เข้าด้วยรหัสถูก ระบบผูกรหัสกับข้อมูลกลางให้ แล้วลบตัวชี้ชั่วคราว (mBU) ทิ้ง
+// รหัสเข้าเว็บเดิม = รหัสของข้อมูลชุดเดียวในเว็บ · คนแรกที่เข้าด้วยรหัสถูก ระบบผูกรหัสกับข้อมูลกลางให้
 async function mBind(c){let f,k,v;try{k=await mKeyOf(c);[f,v]=await Promise.all([mNet(mFU),mNet(mUrl(k))])}catch(e){return 'net'}if(f&&f.on)return localStorage.getItem(RKEY)?'keep':'old';
- try{if(!v||!v.room){const b=await mNet(mBU),l=JSON.parse(localStorage.getItem(RKEY)),r=b&&b.room?b:l;if(!r||!r.room)return 'none';await mNet(mUrl(k),{method:'PUT',body:JSON.stringify({room:r.room,t:{'.sv':'timestamp'}})});v={room:r.room};if(b)mNet(mBU,{method:'DELETE'}).catch(()=>{})}
+ try{if(!v||!v.room){const r=JSON.parse(localStorage.getItem(RKEY));if(!r||!r.room)return 'none';await mNet(mUrl(k),{method:'PUT',body:JSON.stringify({room:r.room,t:{'.sv':'timestamp'}})});v={room:r.room}}
   localStorage.setItem(MKEY,JSON.stringify({k,room:v.room,o:1}));localStorage.setItem(RKEY,JSON.stringify({db:SKDB,room:v.room}));localStorage.removeItem('quiz-sw-room');noAuto(0);return 'ok'}catch(e){return 'net'}}
 async function mSet(){const c=mTx.trim();if(mBusy)return;const say=m=>{mMsg=m;mBusy=0;render()};if(c.length<MLEN)return say('ตั้งอย่างน้อย '+MLEN+' ตัว');if(await sha(c)===GATE_H)return say('ใช้รหัสเข้าเว็บเดิมไม่ได้ ตั้งรหัสใหม่');mBusy=1;mMsg='กำลังเก็บขึ้นเว็บ…';render();try{for(let i=0;i<30&&!R;i++){autoRoom();await zz(500)}if(!R)return say('ต่อเน็ตไม่ได้ เช็กเน็ตแล้วกดใหม่');const room=R.room,k=await mKeyOf(c),v=await mNet(mUrl(k));if(v&&v.room&&v.room!==room)return say('รหัสนี้ใช้ไม่ได้ ตั้งรหัสอื่น');pushRemote();if(!await evSync())return say('เก็บขึ้นเว็บไม่ครบ เช็กเน็ตแล้วกดใหม่');
   await mNet(mUrl(k),{method:'PUT',body:JSON.stringify({room,t:{'.sv':'timestamp'}})});const o=mGet();if(o&&o.k!==k&&o.room===room)fetch(mUrl(o.k),{method:'DELETE'}).catch(()=>{});mFl=0;setTimeout(mFlag);localStorage.setItem(MKEY,JSON.stringify({k,room}));mTx='';if(!mEd&&view==='admin'&&$('start'))PICK=1;mEd=0;say('');toast('✓ ตั้งรหัสแล้ว ใช้ได้ทุกเครื่อง')}catch(e){say('เก็บขึ้นเว็บไม่สำเร็จ เช็กเน็ตแล้วกดใหม่')}}
