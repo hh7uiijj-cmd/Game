@@ -535,6 +535,7 @@ html.locked body>*:not(#gate){display:none!important}
 .gbox input[type=password]{font-size:18px;padding:12px;background:#000;border:1px solid #333;color:#fff;border-radius:2px}
 .gbox button{padding:12px;font-size:17px;font-weight:700;background:#e1121e;color:#fff;border:0;border-radius:2px;cursor:pointer}
 #pick{position:fixed;inset:0;z-index:95;background:#000;display:grid;place-items:center;padding:16px;overflow:auto}#pick .gbox{display:flex;flex-direction:column;gap:10px}#pick h2{margin:0 0 6px;font-size:24px}#pick a{display:block;padding:16px 18px;background:#e1121e;color:#fff;text-decoration:none}#pick a:hover{background:#ff2a36}#pick b{display:block;font-size:22px}#pick small{opacity:.9;font-size:14px}
+.mcard,.mnew{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px}.mcard{margin-bottom:14px}.mcard p,.mnew p,.offbx p{margin:0 0 10px;line-height:1.5}.mcard h3{margin:0 0 6px}.mcard input,.mnew input:not([type=file]){flex:1;min-width:200px}.okc{color:#39d36a}.warnc{color:#ffcf6b}.offbar{height:8px;background:#333}.offbar i{display:block;height:100%;background:#e1121e;transition:width .2s}@media(max-width:760px){.mcard,.mnew{grid-template-columns:1fr}}
 #gateMsg{color:#ff4d55;min-height:1.2em;font-size:14px}
 .pgsting{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:20;pointer-events:none}
 #pgBase .pgl{--trd:500ms}#pgBase .vhold,.pgwait{background:#000}.pgwait{position:absolute;inset:0}.mcb{font-style:normal;font-size:12px;font-weight:600;color:#ffcf6b;white-space:nowrap}.swcard .mcb{display:block;padding:0 6px 4px}.mcb[hidden]{display:none!important}#pgBase .vhold video{visibility:hidden}
@@ -602,7 +603,8 @@ svg.svi.m1{color:#f5c542}svg.svi.m2{color:#cfd4dc}svg.svi.m3{color:#d38b4a}.tyti
 </style>
 
 <nav><b class="brand"><i>QUIZ</i><span>CONTROL</span></b>
-<button id="t-admin" class="on" onclick="go('admin')">เตรียมเกม</button>
+<button id="t-admin" class="on" onclick="go('admin');if(atab==='conn')setAtab('prep')">เตรียมเกม</button>
+<button id="t-obs" onclick="goObs()" hidden>ลิงก์ OBS</button>
 <button id="t-stage" onclick="go('stage')">จอเกม</button>
 <button id="t-board" onclick="go('board')">บอร์ดคะแนน</button>
 <button id="t-scene" onclick="go('scene')">ฉากรวม OBS</button>
@@ -710,7 +712,7 @@ function listen(){try{es&&es.close()}catch(e){}
 function connectRemote(){const db=cDb.trim();if(!/^https:\/\/.+/.test(db)){netState='ใส่ Database URL ที่ขึ้นต้นด้วย https://';return render()}
  if(!cRoom.trim())cRoom=gcRndRoom();noAuto(0);
  lRm='';R={db,room:cRoom.trim()};try{localStorage.setItem(RKEY,JSON.stringify(R))}catch(e){}
- log(`เชื่อมห้อง ${R.room}`);listen();listenL();pullL();setTimeout(()=>{if(R&&!R.viewer&&!adBusy&&catNq(evCatalog()))bkAll()},2500);render()}
+ log(`เชื่อมห้อง ${R.room}`);listen();listenL();pullL();setTimeout(()=>{if(R&&!R.viewer&&!adBusy&&catNq(evCatalog()))evSync()},2500);render()}
 // ห้องอัตโนมัติ: เครื่องที่มีโจทย์สร้างห้อง (ชื่อสุ่ม เดาไม่ได้) ให้เองครั้งเดียว · หน้าอื่นในเบราว์เซอร์เดียวกันเข้าห้องตาม
 const AUTO=1;let arB=0;
 function roomJoin(){let r=null;try{r=JSON.parse(localStorage.getItem(RKEY))}catch(e){}if(!r||!r.room||R)return;cDb=r.db;cRoom=r.room;if(!SW)return connectRemote();R={db:cDb,room:cRoom,viewer:true};hbGT=0;netState='';pull();listen();pullL();listenL();setTimeout(hbBeat,300);render()}
@@ -869,11 +871,11 @@ function packCard(){return `<section class="card"><h3>📦 ชุดเนื้
  <div style="font-size:12px;color:var(--mute)">ส่งขึ้นคลาวด์ใช้ Firebase Realtime Database URL เดียวกับห้อง OBS (ที่ /packs) · รูปขนาดใหญ่ทำให้ชุดใหญ่ ควรย่อรูปก่อนใส่</div></section>`}
 const ownBoardCard=()=>`<section class="card"><h3>🏆 บอร์ดคะแนนของระบบนี้</h3><div style="font-size:13px;color:var(--mute);line-height:1.6">คะแนนทุกทีมอัปเดตบนบอร์ดนี้อัตโนมัติ ไม่ต้องเชื่อมเว็บอื่น · ใน OBS ให้เพิ่ม Browser Source ด้วยลิงก์ “บอร์ดคะแนน” จากการ์ดลิงก์ด้านบน (ต้องเชื่อมห้องก่อน)</div><div class="row"><button class="pri" onclick="go('board')">ดูบอร์ดคะแนน</button><button onclick="go('design')">ตั้งหน้าตาบอร์ด (ออกแบบ)</button></div></section>`;
 // การ์ดลิงก์ OBS แบบสั้น: ลิงก์เดียว ไม่ต้องกรอกอะไร
-function obsEasy(){const nq=catNq(evCatalog());if(!R)return `<section class="card"><h3>ลิงก์ OBS</h3>${nq?`<p style="margin:0">กดปุ่มนี้ครั้งเดียว ระบบเชื่อมต่อและสร้างลิงก์ให้เอง</p><div class="row"><button class="pri" style="font-size:18px;padding:12px 20px" onclick="obsMake()">สร้างลิงก์ OBS</button></div>${netState&&netState!=='ok'?`<div class="warnline">${esc(netState)}</div>`:''}`:`<p style="margin:0">ยังสร้างไม่ได้ เพราะเครื่องนี้ยังไม่มีข้อสอบ — ดูกล่องด้านบน พอมีข้อสอบแล้วลิงก์จะขึ้นที่นี่เอง</p>`}</section>`;
+function obsEasy(){const nq=catNq(evCatalog());if(!R)return `<section class="card"><h3>ลิงก์ OBS</h3>${nq?`<p style="margin:0">กดปุ่มนี้ครั้งเดียว ระบบเชื่อมต่อและสร้างลิงก์ให้เอง</p><div class="row"><button class="pri" style="font-size:18px;padding:12px 20px" onclick="obsMake()">สร้างลิงก์ OBS</button></div>${netState&&netState!=='ok'?`<div class="warnline">${esc(netState)}</div>`:''}`:`<p style="margin:0">ยังสร้างไม่ได้ เพราะเครื่องนี้ยังไม่มีข้อสอบ — ใส่รหัสทีมงานหรือไฟล์ข้อสอบในกล่องด้านบน แล้วลิงก์จะขึ้นที่นี่เอง</p>`}</section>`;
  return `<section class="card"><h3>ลิงก์ OBS (จอผู้ชม)</h3><div class="row"><input id="lpg" readonly value="${esc(linkFor('program',1))}" style="flex:1;min-width:220px" onclick="this.select()" aria-label="ลิงก์ OBS"><button id="lpg-b" class="pri" onclick="copyLink('lpg')">คัดลอก</button></div>
   <ol style="margin:0;padding-left:22px;line-height:1.8"><li>ใน OBS ที่ช่อง Sources กด + แล้วเลือก Browser</li><li>วางลิงก์นี้ในช่อง URL</li><li>ตั้ง Width 1920 และ Height 1080</li><li>ติ๊ก Control audio via OBS เพื่อให้มีเสียง แล้วกด OK</li></ol>
   <p class="mute" style="margin:0">ใช้ลิงก์นี้อันเดียวพอ ภาพเปลี่ยนตามที่กดขึ้นจอใน Switcher</p></section>
- <section class="card"><h3>เปิดในเครื่องอื่น</h3><p style="margin:0">เปิดลิงก์นี้ในเครื่องไหนก็ได้ ข้อมูลมาครบเอง · ส่งเฉพาะทีมงาน เพราะเห็นเฉลยได้</p><div class="row"><button onclick="gcCopy('all',this)">คัดลอกลิงก์เปิดเครื่องอื่น</button><button onclick="gcLeave()">ตัดการเชื่อมต่อ</button></div></section>`}
+ <section class="card"><h3>เปิดในเครื่องอื่นด้วยลิงก์</h3><p style="margin:0">ใช้แทนการใส่รหัสทีมงานได้ ข้อมูลมาครบเอง · ส่งเฉพาะทีมงาน เพราะเห็นเฉลยได้</p><div class="row"><button onclick="gcCopy('all',this)">คัดลอกลิงก์เปิดเครื่องอื่น</button><button onclick="gcLeave()">ตัดการเชื่อมต่อ</button></div></section>`}
 function obsMake(){noAuto(0);cDb=SKDB;cRoom=gcRndRoom();connectRemote()}
 const obsCard=()=>AUTO&&skOn()?obsEasy()+bkCard():obsCard0()+bkCard()+ownBoardCard()+packCard()+`<details class="card"><summary style="cursor:pointer;color:var(--mute)">บอร์ดคะแนนเดิม (ไม่จำเป็น — ใช้บอร์ดของระบบนี้แทน)</summary>${boardCard()}</details>`;
 var cmN=0;
@@ -993,7 +995,7 @@ function evLoad(id,data){EV.cur=id;evSaveMeta();
  S=n||seed();S.evName=evCur().name;
  let b=null;try{b=JSON.parse(localStorage.getItem('quiz-board:'+id))}catch(e){}
  BD=Object.assign({on:false,proj:'ft20-89c5b',key:BD.key,email:BD.email,gmap:{},tmap:{},manual:'',sbG:BD.sbG,sbT:BD.sbT},b||{});bdSent={};bdSave();
- undoClr();selGame=(S.games[0]||{}).id||'';DS=null;editing=null;confirmReset=null;atab='play';try{ftRosterAuto()}catch(_){}save();pulse('v-admin','anim',700)}
+ undoClr();selGame=(S.games[0]||{}).id||'';DS=null;editing=null;confirmReset=null;if(!(AUTO&&skOn()))atab='play';try{ftRosterAuto()}catch(_){}save();pulse('v-admin','anim',700)}
 function evSwitch(id){if(id===EV.cur)return;evStash();try{bkPush(EV.cur,JSON.stringify(S))}catch(e){}evLoad(id)}
 function evNew(copy){const name=prompt_('evName')||(copy?evCur().name+' (สำเนา)':'รายการที่ '+(EV.list.length+1));evStash();
  const id='e'+Date.now();EV.list.push({id,name});
@@ -1339,9 +1341,10 @@ function admScreen(){admMode=true;let h;try{h=stageContent().html}finally{admMod
  ${lv?h:`<div class="themed admframe"><div class="stage">${h}</div></div>`}${S.cur?`<div style="font-size:13px;color:var(--mute)">เฉลย: ${esc(ansText(curQ())||'—')} <span id="admTimer" style="margin-left:12px"></span></div><div style="font-size:12px;color:var(--mute)">คีย์ลัด: 1–9 = เลือกทีมตามลำดับ · Y = ถูก · N = ผิด · Space = เปิดคำใบ้ถัดไป · Enter = จบรอบ</div>`:''}</section>`}
 let atab='play';function setAtab(v){if(v!=='prep'&&prepOn){prepSetOn(false);qOpen=false;editing=null}atab=v;render();pulse('v-admin','anim',700)}
 // ใช้หน้าจอ FT20 อยู่: ซ่อนเมนูของระบบออกแบบเดิมที่ไม่มีผลกับจอจริง
-function navOld(){const on=skOn();['t-board','t-scene','t-design','t-clear'].forEach(k=>{const e=$(k);if(e)e.hidden=on});}
+function navOld(){const on=skOn();['t-board','t-scene','t-design','t-clear'].forEach(k=>{const e=$(k);if(e)e.hidden=on});const o=$('t-obs');if(o){o.hidden=!on;const c=on&&view==='admin'&&atab==='conn';o.classList.toggle('on',c);$('t-admin').classList.toggle('on',view==='admin'&&!c)}}
+function goObs(){if(view!=='admin')go('admin');setAtab('conn')}
 // เบราว์เซอร์นี้ยังไม่มีข้อสอบ
-const noExam=()=>catNq(evCatalog())?'':`<section class="card" style="margin-bottom:14px;border-top-color:#ffcf6b"><h3>เครื่องนี้ยังไม่มีข้อสอบ</h3><p style="margin:0 0 10px">เลือกไฟล์ข้อสอบ FT20 ที่ได้รับไป ข้อสอบและรูปผู้เข้าแข่งขันจะเข้ามาครบเอง</p><div class="row"><label class="upl exup" style="font-size:18px;padding:12px 20px">เลือกไฟล์ข้อสอบ<input type="file" accept=".json,application/json" hidden onchange="examFile(this.files[0]);this.value=''"></label></div><details style="margin-top:10px"><summary style="cursor:pointer;color:var(--mute)">มีลิงก์จากเครื่องอื่นอยู่แล้ว</summary><div class="row rm" style="margin-top:8px"><input placeholder="วางลิงก์ที่นี่" aria-label="ลิงก์เชื่อมเครื่อง" style="flex:1;min-width:220px"><button onclick="gcJoin(this)">ดึงข้อมูลมา</button></div></details></section>`;
+const noExam=()=>catNq(evCatalog())?'':`<section class="card" style="margin-bottom:14px;border-top-color:#ffcf6b"><h3>เครื่องนี้ยังไม่มีข้อสอบ</h3><div class="mnew"><div><b>เคยใส่ข้อสอบในเว็บแล้ว</b><p>ใส่รหัสทีมงาน ข้อมูลจะมาครบเอง</p><div class="row rm"><input id="mJoin" value="${esc(mTx)}" oninput="mTx=this.value" autocomplete="off" placeholder="รหัสทีมงาน หรือลิงก์จากเครื่องอื่น" aria-label="รหัสทีมงาน หรือลิงก์จากเครื่องอื่น" onkeydown="if(event.key==='Enter')mJoinGo(this)"><button class="pri" onclick="mJoinGo(this)">ดึงข้อมูลมา</button></div></div><div><b>ใส่ครั้งแรก</b><p>เลือกไฟล์ข้อสอบ FT20 ข้อสอบและรูปผู้เข้าแข่งขันจะเข้ามาครบเอง</p><label class="upl exup">เลือกไฟล์ข้อสอบ<input type="file" accept=".json,application/json" hidden onchange="examFile(this.files[0]);this.value=''"></label></div></div></section>`;
 function renderAdmin(){navOld();
   const g=G(selGame)||S.games[0];if(g)selGame=g.id;
   const rk=[...S.teams].sort((a,b)=>b.score-a.score),mx=Math.max(1,...rk.map(t=>t.score)),medal=['🥇','🥈','🥉'];
@@ -1357,9 +1360,9 @@ function renderAdmin(){navOld();
    ${ab('clrsc',`ล้างคะแนน<small>ทุกคนกลับเป็น 0</small>`,'กดอีกครั้ง: ล้างคะแนน',`clearScores`,!!S.cur||!anyScore,'ตั้งคะแนนทุกคนเป็น 0 เกมยังอยู่')}
    ${ab('clrall',`ล้างทั้งหมด<small>คะแนน+กระดานทุกเกม+ประวัติ</small>`,'กดอีกครั้ง: เริ่มงานใหม่',`wipeAll`,!!S.cur,'เริ่มงานใหม่ทั้งหมด คำถามยังอยู่')}</div></section>`;
   const col=(...a)=>`<div style="display:flex;flex-direction:column;gap:16px;min-width:0">${a.join('')}</div>`;
-  const tabs=`<div class="row" style="margin-bottom:14px">${(skOn()?[['prep','📝 คำถาม / ผู้เข้าแข่งขัน'],['skin','🖼 หน้าจอเกม'],['conn','🔗 ลิงก์ OBS'],['play','🏆 คะแนน / ล้างข้อมูล']]:[['play','🎮 คุมเกม'],['prep','📝 เตรียมเกม (คำถาม/ทีม)'],['skin','🖼 หน้าจอ Canva'],['conn','🔗 เชื่อมต่อ / ลิงก์ OBS']]).map(([k,n])=>`<button ${atab===k?'class="pri"':''} style="font-size:16px;padding:10px 18px" onclick="setAtab('${k}')">${n}</button>`).join('')}</div>`;
+  const tabs=`<div class="row" style="margin-bottom:14px">${(skOn()?[['prep','📝 คำถาม / ผู้เข้าแข่งขัน'],['skin','🖼 หน้าจอเกม'],['play','🏆 คะแนน / ล้างข้อมูล']]:[['play','🎮 คุมเกม'],['prep','📝 เตรียมเกม (คำถาม/ทีม)'],['skin','🖼 หน้าจอ Canva'],['conn','🔗 เชื่อมต่อ / ลิงก์ OBS']]).map(([k,n])=>`<button ${atab===k?'class="pri"':''} style="font-size:16px;padding:10px 18px" onclick="setAtab('${k}')">${n}</button>`).join('')}</div>`;
   const body=atab==='prep'?prepBody():atab==='skin'?skinEditor():atab==='conn'?`<div style="max-width:760px;display:flex;flex-direction:column;gap:16px">${obsCard()}</div>`:`<div class="grid">${col(preflight(),admScreen())}${col(scoreCard,clearCard,logCard)}</div>`;
-  $('v-admin').innerHTML=rdStrip()+noExam()+evBar()+evDash()+tabs+body;
+  $('v-admin').innerHTML=AUTO&&skOn()&&atab==='conn'?noExam()+body:rdStrip()+noExam()+mCard()+evBar()+evDash()+tabs+body;
  }
 let admMode=false;
 function stageContent(){const c=S.cur,q=curQ();let h;
@@ -2225,7 +2228,7 @@ async function adopt(v){if(adBusy)return;const mine=catNq(evCatalog());let d=nul
   for(const e of cat){if(e.id===v.ev)continue;for(let k=0;k<4&&!got[e.id];k++){try{const x=await fetch(bkBase()+'/ev/'+encodeURIComponent(e.id)+'.json').then(r=>r.json());if(x&&x.s)got[e.id]=x.s}catch(_){}if(got[e.id]||!catNq([e]))break;await new Promise(r=>setTimeout(r,2500))}if(!R||R.room!==room)return}
   if(mine)ft2Backup();EV.list.forEach(e=>{try{localStorage.removeItem('quiz-ev:'+e.id)}catch(_){}});
   cat.forEach(e=>{if(e.id===v.ev)return;const yr=ftYear(e.name);let t=got[e.id];if(!t&&yr){const y=ft2Data(yr);y.evName=e.name;t=JSON.stringify(y)}if(t)LSW('quiz-ev:'+e.id,t)});
-  Object.keys(ECAT).forEach(k=>delete ECAT[k]);EV={list:cat.map(e=>({id:e.id,name:e.name})),cur:v.ev};evSaveMeta();selGame='';stamp(1);toast('ได้ข้อมูลจากห้อง '+room+' แล้ว')}finally{adBusy=0}apply(rvNew||v)}
+  Object.keys(ECAT).forEach(k=>delete ECAT[k]);EV={list:cat.map(e=>({id:e.id,name:e.name})),cur:v.ev};evSaveMeta();selGame='';stamp(1);toast('ดึงข้อมูลจากเว็บมาครบแล้ว')}finally{adBusy=0}apply(rvNew||v)}
 var rvNew=null;
 function evCatalog(){return EV.list.map(e=>{let gs;if(e.id===EV.cur)gs=(S.games||[]).map(g=>({id:g.id,name:g.name,nq:dNq({games:[g]})}));
  else{if(!ECAT[e.id]){let d=null;try{d=JSON.parse(LSR('quiz-ev:'+e.id))}catch(_){}ECAT[e.id]=(d&&d.games||[]).map(g=>({id:g.id,name:g.name,nq:dNq({games:[g]})}))}gs=ECAT[e.id]}
@@ -2405,7 +2408,7 @@ function swRundown(){const r=RD(),s=r.steps,t=swTarget();if(!s.length)return `<d
 function swDrawer(){if(!swTab)return '';const T={media:'สื่อ',rd:'แก้คิวงาน',link:'ห้องและลิงก์จอ'};let b='';
  if(swTab==='media')b=`${prepTop()}<section class="card lvsec"><h3>ตัววิ่ง</h3><div class="row"><input id="swTkL" style="width:9em" value="${esc(L.tkLabel||'')}" placeholder="ป้ายหน้า" onchange="L.tkLabel=this.value;saveL()"><input id="swTkT" style="flex:1" value="${esc(L.tkText||'')}" placeholder="ข้อความตัววิ่ง เช่น ขอบคุณผู้สนับสนุน…" onchange="L.tkText=this.value;if(L.pgm.tk!=null)L.pgm.tk=this.value;saveL()"></div></section>${prepSec('base')}${prepSec('ov')}${prepSec('au')}`;
  else if(swTab==='rd'){rdEdit=true;b=rdBody(1)}
- else b=`<section class="card"><h3>${R?'เปลี่ยนหรือเพิ่มเครื่อง':'เชื่อมเครื่อง'}</h3>${R?`<div class="row" style="align-items:center"><button class="pri" onclick="gcCopy('all',this)">คัดลอกลิงก์ไปเปิดเครื่องอื่น</button><span>${mcLeftTx()}</span></div><p class="mute">เปิดลิงก์นี้ในเครื่องไหนก็ได้ ข้อมูลและไฟล์มาครบเอง · ส่งเฉพาะทีมงาน คนที่มีลิงก์เห็นเฉลยได้</p><div class="row" style="align-items:center"><span style="flex:1">เชื่อมห้อง <b>${esc(R.room)}</b> · ${netState==='ok'?'<b style="color:#39d36a">ออนไลน์</b>':esc(netState||'กำลังเชื่อมต่อ…')}</span><button onclick="swLeave()">ออกจากห้อง</button></div>`:`<p class="mute">วางลิงก์ที่คัดลอกจากเครื่องเดิม (หรือชื่อห้อง)</p><div class="row"><input id="swRoom" style="flex:1" placeholder="ลิงก์ หรือชื่อห้อง" onkeydown="if(event.key==='Enter')swJoin()"><button class="pri" onclick="swJoin()">เข้าห้อง</button></div>`}</section><section class="card"><h3>จอที่คนดูเห็น</h3><div class="row"><button class="pri" onclick="swOut()">เปิดจอออกในหน้าต่างใหม่</button></div><p class="mute">ลากหน้าต่างไปที่จอโปรเจกเตอร์ แล้วกด F11 ให้เต็มจอ · คลิกบนจอนั้นหนึ่งครั้งเพื่อเปิดเสียง</p>${R?lvLinks():'<p class="mute">ลิงก์สำหรับ OBS จะขึ้นหลังเข้าห้อง</p>'}</section><section class="card"><h3>คีย์ลัด</h3><div class="swkeys">${[['Space / Enter','ขึ้นจอ'],['X','ตัดทันที'],['Backspace','ย้อนกลับภาพก่อนหน้า'],['1–9','เลือกแหล่งภาพ'],['B','จอดำ / เปิดกลับ'],['Esc','เอากราฟิกซ้อนลง']].map(([k,n])=>`<kbd>${k}</kbd><span>${n}</span>`).join('')}</div></section>`;
+ else b=`<section class="card"><h3>${R?'เปลี่ยนหรือเพิ่มเครื่อง':'เชื่อมเครื่อง'}</h3>${R?`<div class="row" style="align-items:center"><button class="pri" onclick="gcCopy('all',this)">คัดลอกลิงก์ไปเปิดเครื่องอื่น</button><span>${mcLeftTx()}</span></div><p class="mute">เปิดลิงก์นี้ในเครื่องไหนก็ได้ ข้อมูลและไฟล์มาครบเอง · ส่งเฉพาะทีมงาน คนที่มีลิงก์เห็นเฉลยได้</p><div class="row" style="align-items:center"><span style="flex:1">เชื่อมห้อง <b>${esc(R.room)}</b> · ${netState==='ok'?'<b style="color:#39d36a">ออนไลน์</b>':esc(netState||'กำลังเชื่อมต่อ…')}</span><button onclick="swLeave()">ออกจากห้อง</button></div>`:`<p class="mute">วางลิงก์ที่คัดลอกจากเครื่องเดิม (หรือชื่อห้อง)</p><div class="row"><input id="swRoom" style="flex:1" placeholder="ลิงก์ หรือชื่อห้อง" onkeydown="if(event.key==='Enter')swJoin()"><button class="pri" onclick="swJoin()">เข้าห้อง</button></div>`}</section>${R?`<section class="card"><h3>ใช้แบบไม่มีเน็ต</h3>${offBox()}</section>`:""}<section class="card"><h3>จอที่คนดูเห็น</h3><div class="row"><button class="pri" onclick="swOut()">เปิดจอออกในหน้าต่างใหม่</button></div><p class="mute">ลากหน้าต่างไปที่จอโปรเจกเตอร์ แล้วกด F11 ให้เต็มจอ · คลิกบนจอนั้นหนึ่งครั้งเพื่อเปิดเสียง</p>${R?lvLinks():'<p class="mute">ลิงก์สำหรับ OBS จะขึ้นหลังเข้าห้อง</p>'}</section><section class="card"><h3>คีย์ลัด</h3><div class="swkeys">${[['Space / Enter','ขึ้นจอ'],['X','ตัดทันที'],['Backspace','ย้อนกลับภาพก่อนหน้า'],['1–9','เลือกแหล่งภาพ'],['B','จอดำ / เปิดกลับ'],['Esc','เอากราฟิกซ้อนลง']].map(([k,n])=>`<kbd>${k}</kbd><span>${n}</span>`).join('')}</div></section>`;
  return `<div class="swdh">${Object.keys(T).map(k=>`<button class="${swTab===k?'on':''}" onclick="swTab='${k}';rdEdit=false;render()">${T[k]}</button>`).join('')}<button class="cl" onclick="swOpen(swTab)">ปิด</button></div><div class="swdb" id="swDB">${b}</div>`}
 function renderSwitcher(){const root=$('v-switcher');if(!root)return;const sw=document.documentElement;sw.classList.add('sw');
  if(!$('swTop')){monSent={};const b=quizBase();root.innerHTML=`<header id="swTop"></header>
@@ -2449,11 +2452,61 @@ function pickDraw(){let d=$('pick');if(!PICK||gateNeed()||!R){if(d)d.remove();re
 function gateNeed(){return !gateOk&&!gateFree()}
 function gateDraw(){let g=$('gate');if(!gateNeed()){if(g)g.remove();document.documentElement.classList.remove('locked');return}
  document.documentElement.classList.add('locked');if(g)return;
- g=document.createElement('div');g.id='gate';g.innerHTML=`<form class="gbox" onsubmit="event.preventDefault();gateTry()"><div class="gbrand"><i>QUIZ</i><span>CONTROL</span></div><label for="gatePw">ใส่รหัสผ่าน</label><input id="gatePw" type="password" autocomplete="current-password" autofocus><button class="pri" type="submit">เข้าเว็บ</button><div id="gateMsg" role="alert"></div></form>`;
+ g=document.createElement('div');g.id='gate';g.innerHTML=`<form class="gbox" onsubmit="event.preventDefault();gateTry()"><div class="gbrand"><i>QUIZ</i><span>CONTROL</span></div><label for="gatePw">รหัสทีมงาน หรือรหัสเข้าเว็บ</label><input id="gatePw" type="password" autocomplete="current-password" autofocus><button class="pri" type="submit">เข้าเว็บ</button><div id="gateMsg" role="alert"></div></form>`;
  document.body.appendChild(g);setTimeout(()=>{const i=$('gatePw');i&&i.focus()},50)}
 async function gateTry(){const i=$('gatePw'),m=$('gateMsg');const h=await sha(i.value);
  if(h===GATE_H){gateOk=true;try{sessionStorage.setItem('quiz-gate',h)}catch(e){}gateDraw();render();autoRoom()}
+ else if(h&&i.value.trim().length>=MLEN){m.textContent='กำลังตรวจรหัส…';const r=await mTry(i.value);if(r==='ok'){gateOk=true;try{sessionStorage.setItem('quiz-gate',GATE_H)}catch(e){}if(R&&R.room!==mGet().room)return location.reload();if(!SW&&!GC&&!R)PICK=1;gateDraw();render();autoRoom()}else{m.textContent=r==='net'?'ต่อเน็ตไม่ได้ และเครื่องนี้ยังไม่เคยใช้รหัสนี้':'รหัสไม่ถูกต้อง';i.focus()}}
  else{m.textContent=h?'รหัสผ่านไม่ถูกต้อง':'เบราว์เซอร์นี้ตรวจรหัสไม่ได้ — เปิดผ่าน https';i.value='';i.focus()}}
+// ---- ข้อมูลหลักในเว็บ: รหัสทีมงาน → กุญแจ (PBKDF2) → ชื่อห้องสุ่ม · รหัสและชื่อห้องไม่อยู่ในโค้ดเว็บ ----
+const MKEY='quiz-main',MLEN=8;var mTx='',mMsg='',mBusy=0,mEd=0;
+const mGet=()=>{try{return JSON.parse(localStorage.getItem(MKEY))||null}catch(e){return null}},mUrl=k=>SKDB+'/rooms/'+k+'-main.json';
+async function mKeyOf(c){const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(c.trim().normalize('NFC')),'PBKDF2',false,['deriveBits']);return [...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode('ft20-main-v1'),iterations:600000},k,256))].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const mNet=(u,o)=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),12000);return fetch(u,{...o,signal:a.signal}).then(async r=>{if(!r.ok)throw r.status;return r.json()}).finally(()=>clearTimeout(t))};
+// ใส่รหัสถูก = จำห้องไว้ในเครื่องนี้ ครั้งต่อไปใช้รหัสเดิมเข้าได้แม้ไม่มีเน็ต
+async function mTry(c){let k;try{k=await mKeyOf(c)}catch(e){return 'bad'}const o=mGet();let v;try{v=await mNet(mUrl(k))}catch(e){return o&&o.k===k?'ok':'net'}
+ if(!v||!v.room){if(o&&o.k===k)localStorage.removeItem(MKEY);return 'bad'}
+ try{localStorage.setItem(MKEY,JSON.stringify({k,room:v.room}));localStorage.setItem(RKEY,JSON.stringify({db:SKDB,room:v.room}));localStorage.removeItem('quiz-sw-room')}catch(e){}noAuto(0);return 'ok'}
+async function mJoinGo(el){const v=mTx.trim();if(!v||mBusy)return;if(/[#&?](r|room)=/.test(v)||/^ft20-[a-z0-9]{12}$/.test(v)){mTx='';return gcJoin(el)}mBusy=1;toast('กำลังตรวจรหัส…');const r=await mTry(v);mBusy=0;if(r!=='ok')return toast(r==='net'?'ต่อเน็ตไม่ได้ ลองใหม่อีกครั้ง':'ไม่พบรหัสนี้');mTx='';cDb='';cRoom='';try{es&&es.close();esL&&esL.close()}catch(e){}R=null;roomJoin()}
+async function mSet(){const c=mTx.trim();if(mBusy)return;const say=m=>{mMsg=m;mBusy=0;render()};if(c.length<MLEN)return say('ตั้งอย่างน้อย '+MLEN+' ตัว');if(await sha(c)===GATE_H)return say('ใช้รหัสเข้าเว็บเดิมไม่ได้ ตั้งรหัสใหม่');if(!R)return say('ยังไม่ต่อเน็ต รอสักครู่แล้วกดใหม่');
+ mBusy=1;mMsg='กำลังเก็บขึ้นเว็บ…';render();try{const room=R.room,k=await mKeyOf(c),v=await mNet(mUrl(k));if(v&&v.room&&v.room!==room)return say('รหัสนี้ใช้ไม่ได้ ตั้งรหัสอื่น');pushRemote();if(!await evSync())return say('เก็บขึ้นเว็บไม่ครบ เช็กเน็ตแล้วกดใหม่');
+  await mNet(mUrl(k),{method:'PUT',body:JSON.stringify({room,t:{'.sv':'timestamp'}})});const o=mGet();if(o&&o.k!==k&&o.room===room)fetch(mUrl(o.k),{method:'DELETE'}).catch(()=>{});localStorage.setItem(MKEY,JSON.stringify({k,room}));mTx='';mEd=0;say('');toast('✓ ข้อมูลหลักอยู่ในเว็บแล้ว')}catch(e){say('เก็บขึ้นเว็บไม่สำเร็จ เช็กเน็ตแล้วกดใหม่')}}
+function mCard(){if(!AUTO||!skOn()||!catNq(evCatalog()))return '';const o=mGet(),on=o&&R&&o.room===R.room;
+ return `<section class="card mcard"><div><h3>ข้อมูลหลักในเว็บ</h3>${on&&!mEd?`<p><b class="okc">เก็บในเว็บแล้ว</b> เครื่องอื่นเปิดเว็บแล้วใส่รหัสทีมงาน ข้อมูลจะมาเอง</p><div class="row"><button onclick="mEd=1;render()">เปลี่ยนรหัสทีมงาน</button></div>`:`<p>ตั้งรหัสทีมงานครั้งเดียว เครื่องไหนใส่รหัสนี้ก็ได้ข้อมูลชุดเดียวกัน (คนที่มีรหัสเห็นเฉลยได้)</p><div class="row"><input id="mCode" autocomplete="off" value="${esc(mTx)}" oninput="mTx=this.value" placeholder="ตั้งรหัสทีมงาน อย่างน้อย ${MLEN} ตัว" aria-label="ตั้งรหัสทีมงาน" onkeydown="if(event.key==='Enter')mSet()"><button class="pri" onclick="mSet()" ${mBusy?'disabled':''}>เก็บขึ้นเว็บ</button>${on?`<button onclick="mEd=0;mTx='';mMsg='';render()">ยกเลิก</button>`:''}</div>`}${mMsg?`<p role="status" class="warnc">${esc(mMsg)}</p>`:''}</div><div><h3>ใช้แบบไม่มีเน็ต</h3>${offBox()}</div></section>`}
+// ---- รายการที่ไม่ได้เปิดอยู่ (เช่น ปี 2): เทียบกับในเว็บ ของใหม่กว่าชนะ · เครื่องที่ค้างของเก่าไม่ทับของในเว็บ ----
+const evH=t=>{let a=2166136261,b=5381;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b,33)^c}return (a>>>0).toString(36)+(b>>>0).toString(36)+t.length},evSeen=()=>{try{return JSON.parse(localStorage.getItem('quiz-evt'))||{}}catch(e){return {}}},evMark=(id,t,str)=>{const m=evSeen();m[R.room+'|'+id]={t:+t||0,h:evH(str)};try{localStorage.setItem('quiz-evt',JSON.stringify(m))}catch(e){}};
+const evAuto=()=>{if(R&&!R.viewer&&!adBusy&&catNq(evCatalog()))evSync()};let evSy=null;function evSync(){return evSy||(evSy=evSync0().finally(()=>{evSy=null}))}
+async function evSync0(){if(!R||R.viewer||adBusy)return false;const room=R.room;let ok=true;evStash();for(const e of EV.list.slice()){if(!R||R.room!==room)return false;const cur=()=>e.id===EV.cur,loc=()=>{try{return cur()?JSON.stringify(S):LSR('quiz-ev:'+e.id)}catch(_){return null}};
+  try{let l=loc();if(cur()){bkState='';if(l)await bkPush(e.id,l,true);ok=ok&&bkState==='ok';continue}
+   const ix=await mNet(bkBase()+'/idx/'+encodeURIComponent(e.id)+'.json'),seen=evSeen()[room+'|'+e.id],ct=+(ix&&ix.t)||0;
+   if(ct&&(!seen||ct>seen.t)){const v=await mNet(bkBase()+'/ev/'+encodeURIComponent(e.id)+'.json');if(!v||!v.s)continue;const mine=(()=>{try{return dNq(JSON.parse(l))}catch(_){return 0}})();if(!seen&&mine&&dNq(JSON.parse(v.s))<mine){}else{if(!cur()&&v.s!==l){if(l&&mine)LSW('quiz-ev-bak',l);LSW('quiz-ev:'+e.id,v.s);delete ECAT[e.id]}evMark(e.id,ct,v.s);continue}}
+   if(l&&(!ct||!seen||seen.h!==evH(l))){bkState='';await bkPush(e.id,l,true);ok=ok&&bkState==='ok'}}catch(_){ok=false}}
+ render();return ok}
+// ---- โหลดเก็บไว้ใช้ออฟไลน์: ข้อสอบ รูป คลิป เสียง ตัวอักษร พื้นหลัง และหน้าเว็บ แล้วเช็กว่าครบจริง ----
+const OKEY='quiz-off';var OF={on:0,d:0,n:0,miss:null};
+const offSig=()=>L.items.filter(i=>i.src).map(i=>i.src).sort().join('|'),offGet=()=>{try{return JSON.parse(localStorage.getItem(OKEY))}catch(e){return null}};
+function offIn(){const o=offGet();if(OF.on)return `<p role="status">กำลังโหลด ${OF.d}/${OF.n||'…'} อย่าเพิ่งปิดหน้านี้</p><div class="offbar"><i style="width:${OF.n?Math.round(OF.d/OF.n*100):0}%"></i></div>`;
+ const b=(t,c)=>`<div class="row"><button class="${c||''}" onclick="offGo()">${t}</button></div>`;
+ if(OF.miss)return `<p class="warnc" role="status">ยังไม่ครบ: ${esc(OF.miss.slice(0,4).join(', '))}${OF.miss.length>4?' และอีก '+(OF.miss.length-4):''}</p>${b('โหลดอีกครั้ง','pri')}`;
+ if(o&&R&&o.r===R.room&&o.g===offSig())return `<p><b class="okc">เครื่องนี้พร้อมใช้ออฟไลน์</b> โหลดเมื่อ ${new Date(o.t).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'})}</p>${b('โหลดใหม่')}`;
+ return `<p>${o&&R&&o.r===R.room?'<b class="warnc">มีภาพหรือคลิปใหม่ที่ยังไม่ได้โหลด</b>':'โหลดข้อสอบ รูป คลิป เสียง และหน้าจอทั้งหมดเก็บไว้ในเครื่องนี้'}</p>${b('โหลดเก็บไว้ใช้ออฟไลน์','pri')}`}
+const offBox=()=>`<div class="offbx">${offIn()}</div>`,offDraw=()=>document.querySelectorAll('.offbx').forEach(e=>{e.innerHTML=offIn()});
+async function offGo(){if(OF.on)return;if(!self.caches)return toast('เบราว์เซอร์นี้เก็บไฟล์ไม่ได้ ใช้ Chrome หรือ Edge');if(!R)return toast('ยังไม่เชื่อมเว็บ รอสักครู่แล้วกดใหม่');OF={on:1,d:0,n:0,miss:null};offDraw();const miss=[],room=R.room;
+ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{});
+  try{const v=await mNet(rUrl());apply(v);if(!R.viewer&&!await evSync())miss.push('ข้อสอบบางรายการ');applyL(await mNet(lUrl('-live')))}catch(e){miss.push('ข้อมูลล่าสุดจากเว็บ (เช็กเน็ต)')}
+  const c=await mcC(),pc=await caches.open('quiz-app-1'),base=quizBase().replace(/[^/]*$/,''),J=[];
+  J.push(['หน้าเว็บ',async()=>{const r=await fetch(quizBase(),{cache:'no-cache'});if(!r.ok)throw 0;await pc.put('/__page',new Response(await r.blob(),{headers:{'content-type':'text/html; charset=utf-8'}}))}]);
+  const keep=async u=>{if(await pc.match(u))return;const r=await fetch(u,/^https:\/\/fonts/.test(u)?{mode:'cors',credentials:'omit'}:{});if(r.status!==200)throw 0;await pc.put(u,r.clone())};
+  ['ok','no','open','rank','tick','timeout','win'].forEach(n=>J.push(['เสียง',()=>keep(sfUrl(n))]));J.push(['ทรานซิชัน',()=>keep(base+'tr/mission-mind.webm')]);
+  for(const l of document.querySelectorAll('link[rel=stylesheet][href*="fonts.googleapis.com"]'))try{await keep(l.href);const t=await (await pc.match(l.href)).text();for(const m of t.matchAll(/\/\*\s*(thai|latin)\s*\*\/[^}]*?url\((https:[^)]+)\)/g))J.push(['ตัวอักษร',()=>keep(m[2])])}catch(e){miss.push('ตัวอักษร')}
+  skKeys().filter(k=>!/^(https?:|data:|blob:|\/)/.test(k)).forEach(k=>J.push(['พื้นหลัง',async()=>{const u=SKDB+SKPATH+encodeURIComponent(k)+'/d.json',a=await caches.open('quiz-skin');if(await a.match(u))return;const r=await fetch(u);if(!r.ok)throw 0;await a.put(u,r)}]));
+  const seen=new Set();L.items.filter(i=>i.src&&!seen.has(i.src)&&seen.add(i.src)).forEach(it=>{const s=it.src;if(/^(data:|blob:)/.test(s))return;J.push([it.name||it.fn||'สื่อ',async()=>{const k=mcK(s);if(await c.match(k))return;
+   if(s.startsWith('a:')){const v=await mNet(gfxK(s.slice(2)));if(!v||!v.d)throw 0;return c.put(k,new Response(v.d))}
+   if(s.startsWith('m:')&&it.rm!==room)throw 0;await (navigator.locks?navigator.locks.request('mc|'+s,()=>mcPull(it)):mcPull(it));if(!await c.match(k))throw 0}])});
+  OF.n=J.length;let i=0;const run=async()=>{while(i<J.length){const [n,f]=J[i++];let ok=0;for(let k=0;k<3&&!ok;k++)try{await f();ok=1}catch(e){if(k<2)await zz(800)}if(!ok&&!miss.includes(n))miss.push(n);OF.d++;offDraw()}};await Promise.all([run(),run(),run(),run()]);
+  if(!('serviceWorker'in navigator)||!await Promise.race([navigator.serviceWorker.ready.then(()=>1),zz(4000)]))miss.push('ตัวเปิดเว็บแบบไม่มีเน็ต');
+ }catch(e){miss.push('พื้นที่ในเครื่องอาจไม่พอ')}
+ OF={on:0,d:0,n:0,miss:miss.length?miss:null};if(!miss.length)try{localStorage.setItem(OKEY,JSON.stringify({t:Date.now(),r:room,g:offSig()}));toast('✓ เครื่องนี้พร้อมใช้ออฟไลน์')}catch(e){}offDraw()}
 // ---- สำรองข้อมูลขึ้นคลาวด์อัตโนมัติ (backups/{ห้อง}/ev/{รายการ}) ----
 var bkT=0,bkState='',bkLast=0,bkSent={},bkList=null,bkArm='',bkMsg='';
 const bkBase=()=>R.db.replace(/\/+$/,'')+'/backups/'+encodeURIComponent(R.room);
@@ -2461,7 +2514,7 @@ function bkSched(){if(!R||R.viewer||typeof MON!=='undefined'&&MON)return;if(bkT)
 function bkPush(id,s,force){if(!R||R.viewer)return Promise.resolve();id=id||EV.cur;s=s||JSON.stringify(S);if(!force&&bkSent[id]===s)return Promise.resolve();
  const ev=EV.list.find(e=>e.id===id),name=(ev&&ev.name)||id,nq=(()=>{try{return JSON.parse(s).games.reduce((n,g)=>n+g.questions.length,0)}catch(e){return 0}})();
  bkState='กำลังสำรอง…';return fetch(bkBase()+'/ev/'+encodeURIComponent(id)+'.json',{method:'PUT',body:JSON.stringify({s,name,t:{'.sv':'timestamp'}})})
- .then(r=>{if(!r.ok)throw r.status;bkSent[id]=s;bkLast=Date.now();bkState='ok';return fetch(bkBase()+'/idx/'+encodeURIComponent(id)+'.json',{method:'PUT',body:JSON.stringify({name,nq,kb:Math.round(s.length/1024),t:{'.sv':'timestamp'}})})})
+ .then(r=>{if(!r.ok)throw r.status;bkSent[id]=s;bkLast=Date.now();bkState='ok';return fetch(bkBase()+'/idx/'+encodeURIComponent(id)+'.json',{method:'PUT',body:JSON.stringify({name,nq,kb:Math.round(s.length/1024),t:{'.sv':'timestamp'}})}).then(r=>r.json()).then(v=>{if(R&&v)evMark(id,v.t,s)})})
  .catch(e=>{bkState=e===401||e===403?'สำรองไม่ได้ — เช็ก Rules':'สำรองไม่ได้'+(typeof e==='number'?' ('+e+')':' (เน็ต?)')}).finally(()=>{if(view==='admin'&&atab==='conn')render()})}
 async function bkAll(){evStash();let n=0;for(const e of EV.list){let s=null;try{s=LSR('quiz-ev:'+e.id)}catch(_){}if(e.id===EV.cur)s=JSON.stringify(S);if(s){await bkPush(e.id,s,true);if(bkState==='ok')n++}}bkMsg=`สำรองแล้ว ${n}/${EV.list.length} รายการ`;bkLoad()}
 function bkLoad(){if(!R)return;bkMsg=bkMsg||'กำลังโหลด…';fetch(bkBase()+'/idx.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(v=>{bkList=Object.entries(v||{}).map(([id,x])=>({id,...x})).sort((a,b)=>b.t-a.t);if(bkMsg==='กำลังโหลด…')bkMsg='';render()}).catch(e=>{bkMsg=e===401||e===403?'ดูรายการไม่ได้ — เช็ก Rules':'โหลดรายการไม่ได้';render()})}
@@ -2597,7 +2650,7 @@ function gcShare(){gcEd=null;if(gcMenu==='link'){gcMenu=false;return render()}gc
 const gcLinks=()=>[['all','ทุกเครื่อง (ลิงก์เดียว ใช้ได้ตลอด)',quizBase()+'#r='+encodeURIComponent(R.room)],['ob','เฉพาะ OBS (จอผู้ชม)',linkFor('program')]];
 function gcCopy(k,el){const u=gcLinks().find(x=>x[0]===k)[2],ok=()=>{el.textContent='คัดลอกแล้ว';setTimeout(render,1500)},fb=()=>{const t=document.createElement('textarea');t.value=u;document.body.append(t);t.select();try{document.execCommand('copy')?ok():prompt('คัดลอกลิงก์นี้',u)}catch(e){prompt('คัดลอกลิงก์นี้',u)}t.remove()};try{navigator.clipboard.writeText(u).then(ok,fb)}catch(e){fb()}}
 function gcLeave(){noAuto(1);disconnectRemote();try{esL&&esL.close();localStorage.removeItem(RKEY)}catch(e){}cRoom='';gcMenu=false;render()}
-const gcLinkDlg=()=>`<div class="gcdlg" role="dialog" aria-label="เชื่อมเครื่องอื่น"><h3>เชื่อมเครื่องอื่น</h3>${R?`<p>เปิดลิงก์นี้ในเครื่องไหนก็ได้ ข้อมูลมาครบเอง — แนะนำให้ส่งเก็บไว้ในไลน์ตัวเอง</p>${gcLinks().map(l=>`<div class="lk"><span>${l[1]}</span><button onclick="gcCopy('${l[0]}',this)">คัดลอกลิงก์</button></div>`).join('')}<p>ส่งเฉพาะทีมงาน — คนที่มีลิงก์เห็นเฉลยได้</p><button onclick="gcLeave()">เลิกเชื่อม</button>`:`<p>เครื่องนี้ยังไม่มีโจทย์ — เปิดลิงก์ที่คัดลอกจากเครื่องเดิม ข้อมูลจะมาเอง</p>`}<button class="cl" onclick="gcMenu=false;render()">ปิด (Esc)</button></div>`;
+const gcLinkDlg=()=>`<div class="gcdlg" role="dialog" aria-label="เชื่อมเครื่องอื่น"><h3>เชื่อมเครื่องอื่น</h3>${R?`<p>เปิดลิงก์นี้ในเครื่องไหนก็ได้ ข้อมูลมาครบเอง — แนะนำให้ส่งเก็บไว้ในไลน์ตัวเอง</p>${gcLinks().map(l=>`<div class="lk"><span>${l[1]}</span><button onclick="gcCopy('${l[0]}',this)">คัดลอกลิงก์</button></div>`).join('')}<p>ส่งเฉพาะทีมงาน — คนที่มีลิงก์เห็นเฉลยได้</p>${offBox()}<button onclick="gcLeave()">เลิกเชื่อม</button>`:`<p>เครื่องนี้ยังไม่มีโจทย์ — เปิดลิงก์ที่คัดลอกจากเครื่องเดิม ข้อมูลจะมาเอง</p>`}<button class="cl" onclick="gcMenu=false;render()">ปิด (Esc)</button></div>`;
 const gcRoomBox=id=>R?`<div class="rm">ห้อง <b>${esc(R.room)}</b>`:`<div class="rm"><input id="${id}" aria-label="ชื่อห้อง" placeholder="ชื่อห้อง" onkeydown="if(event.key==='Enter')gcJoin(this)"><button onclick="gcJoin(this)">เข้าห้อง</button></div>`;
 function gcEdit(tid){gcEd=tid;gcMenu=false;render()}
 function gcReset(){const g=gcGame();if(gcArm!=='reset'){gcArm='reset';setTimeout(()=>{gcArm='';render()},4000);return render()}gcArm='';gcMenu=false;commit(()=>{S.cur=null;if(gcFin(g)){S.fin=null;S.win=null}resetGame(g.id,true);S.show=g.id;S.page={gid:g.id,k:'title'}},`เริ่ม ${g.name} ใหม่ (ล้างแฟ้มและคะแนนของเกมนี้)`);toast('เริ่มเกมนี้ใหม่แล้ว — กดย้อนได้')}
@@ -2724,7 +2777,8 @@ else if(P.get('db')&&P.get('room')){ // เปิดจากลิงก์ OBS
  go('switcher');if(R){pull();listen();pullL();listenL()}
 }else{
  const h=location.hash.slice(1),hv=h.replace(/-?clear$/,'');go(GC?'control':VW.includes(hv)?hv:'admin');if(/clear$/.test(h))setClear(true);
- if(cDb&&cRoom){R={db:cDb,room:cRoom};listen();pull();listenL();pullL()}
+ if(cDb&&cRoom){R={db:cDb,room:cRoom};listen();pull();listenL();pullL();if(AUTO)setTimeout(evAuto,3500)}
+ if(AUTO)addEventListener('online',()=>setTimeout(evAuto,3000))
 }
 if(!MON){setTimeout(autoRoom,1200);setInterval(autoRoom,5000)}
 if(!MON&&(SW||view==='program'||view==='stage'||view==='scene')){const f=()=>{if(skKeys().some(k=>!skHas(k)))skPreload()};setTimeout(f,2500);setInterval(f,9000)}
