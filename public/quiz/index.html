@@ -538,6 +538,7 @@ html.locked body>*:not(#gate){display:none!important}
 .mcard{margin-bottom:14px}.mcard p{margin:0 0 10px;line-height:1.5}.mcard h3{margin:0 0 6px}#mCode{flex:1;min-width:220px;max-width:420px}.warnc{color:#ffcf6b}
 #load{position:fixed;inset:0;z-index:98;background:#000;color:#fff;display:grid;place-items:center;padding:16px;font-family:'Kanit',sans-serif}.ldb{width:min(100%,520px);display:flex;flex-direction:column;gap:14px}#ldP{font-size:32px;font-weight:800}.ldbar{height:12px;background:#2a2a2a}.ldbar i{display:block;height:100%;width:0;background:#e1121e;transition:width .25s}#ldT{margin:0;font-size:17px;color:#cfcfcf;min-height:1.6em;line-height:1.6}#ldM{display:flex;gap:10px;flex-wrap:wrap}
 #start{position:fixed;inset:0;z-index:94;background:#000;color:#fff;display:grid;place-items:center;padding:16px;font-family:'Kanit',sans-serif;overflow:auto}#start p{margin:0;font-size:16px;line-height:1.6;color:#cfcfcf}#start label.stl{text-align:center}#start .sth{font-size:28px;line-height:1.35}#start input[type=file]{position:absolute;opacity:0;width:1px;height:1px}#start #mCode2{font-size:20px;padding:14px;background:#000;border:1px solid #555;color:#fff;border-radius:2px}.stb{display:block;text-align:center;padding:16px 18px;font:700 19px 'Kanit',sans-serif;background:#1c1c1c;color:#fff;border:1px solid #444;border-radius:2px;text-decoration:none;cursor:pointer}.stb.pri{background:#e1121e;border-color:#e1121e}.stb:hover{filter:brightness(1.2)}.stb:focus-within,.stl:focus-visible{outline:3px solid #fff}.stl{background:none;border:0;color:#aaa;text-decoration:underline;font:400 15px 'Kanit',sans-serif;padding:8px;cursor:pointer}
+.gcrs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}html.gc #v-control #gcUn .gcrs button{justify-content:center;text-align:center;min-height:44px;font-weight:600}.gcrs button[aria-disabled=true]{opacity:.45}html.gc #v-control #gcUn .gcrs button.arm{background:#e1121e!important;color:#fff!important;border-color:#e1121e!important}
 #newV{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:90;padding:14px 22px;font:700 18px 'Kanit',sans-serif;background:#fff;color:#c00d18;border:0;border-radius:2px;cursor:pointer}
 #gateMsg{color:#ff4d55;min-height:1.2em;font-size:14px}
 .pgsting{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:20;pointer-events:none}
@@ -934,11 +935,15 @@ function judge(ok,pick){const q=curQ();if(qType(q)==='parts')return judgeParts(q
  else{if(pick!=null)S.cur.wrong.push(pick);if(wn==='steal'){S.cur.phase='steal';S.cur.buzz=[]}else if(wn==='end'){S.cur.result={type:'none'};S.cur.phase='result'}}},ok?`${T(S.cur.answerer).name} ตอบถูก +${p}`:`${T(S.cur.answerer).name} ตอบผิด${pick!=null?' (เลือก '+LET[pick]+')':''} → ${wl}`)}
 function togglePart(i){commit(()=>{const c=S.cur;c.pd=c.pd||[...(c.pp||[])];c.pd[i]=!c.pd[i]},view==='control'?((pend(S.cur)[i]?'เอาออก: ':'ถูก: ')+String(curQ().parts[i]).replace(/\s*\(\d+\)\s*$/,'')):'')}
 function pickChoice(i){judge(i===curQ().correct,i)}
-function buzz(tid){if(S.cur.buzz.includes(tid)||tid===S.cur.answerer)return;commit(()=>{const c=S.cur,q=curQ();c.buzz.push(tid);if(qType(q)==='parts'&&+q.steal===1){c.timerEnd=NOW()+30000;c.paused=null}},`กดแย่ง: ${T(tid).name}`)}
+// แย่งตอบ: เกมที่ตั้งไว้ใช้กติกาเดิม · ข้ออื่นคนคุมเปิดให้แย่งเองได้ (c.ms = คะแนนที่แย่งได้ · c.tr = คนที่แย่งผิดไปแล้ว)
+const stPt=q=>S.cur&&S.cur.ms!=null?S.cur.ms:(G(S.cur.gid)||{}).buzz?ptsNow(q):q.steal;
+const stLeft=c=>S.teams.filter(t=>t.id!==c.answerer&&!(c.tr||[]).includes(t.id));
+function openSteal(){const c=S.cur,q=curQ();if(!c||!q||c.phase!=='answering')return;const w=T(c.answerer),p=+q.steal>1?+q.steal:ptsNow(q);commit(()=>{c.ms=p;c.tr=[];c.wrong=c.wrong||[];if(c.sel!=null&&c.sel!==q.correct)c.wrong.push(c.sel);delete c.sel;c.phase='steal';c.buzz=[];c.timerEnd=null;c.paused=null},`${w?w.name+' ตอบไม่ได้ → ':''}เปิดให้แย่ง +${p}`)}
+function buzz(tid){if(S.cur.buzz.includes(tid)||tid===S.cur.answerer||(S.cur.tr||[]).includes(tid))return;commit(()=>{const c=S.cur,q=curQ();c.buzz.push(tid);if(c.ms!=null||qType(q)==='parts'&&+q.steal===1){c.timerEnd=NOW()+30000;c.paused=null}},`กดแย่ง: ${T(tid).name}`)}
 function judgeSteal(ok,pick){const q=curQ();if(qType(q)==='parts')return judgeParts(q,true);const tid=S.cur.buzz[0];commit(()=>{S.cur.wrong=S.cur.wrong||[];
- const sp=G(S.cur.gid).buzz?ptsNow(q):q.steal;if(ok){award(tid,sp,'แย่งถูก');S.cur.result={type:'steal',tid,pts:sp};S.cur.phase='result'}
- else{if(pick!=null)S.cur.wrong.push(pick);S.cur.buzz.shift();if(!S.cur.buzz.length){S.cur.result={type:'none'};S.cur.phase='result'}}
-},ok?`${T(tid).name} แย่งถูก +${G(S.cur.gid).buzz?ptsNow(q):q.steal}`:`${T(tid).name} แย่งผิด${pick!=null?' (เลือก '+LET[pick]+')':''}`)}
+ const sp=stPt(q);if(ok){award(tid,sp,'แย่งถูก');S.cur.result={type:'steal',tid,pts:sp};S.cur.phase='result'}
+ else{if(pick!=null)S.cur.wrong.push(pick);S.cur.buzz.shift();const c=S.cur;if(c.ms!=null){(c.tr=c.tr||[]).push(tid);delete c.sel;c.timerEnd=null;c.paused=null}if(!c.buzz.length&&!(c.ms!=null&&stLeft(c).length)){c.result={type:'none'};c.phase='result'}}
+},ok?`${T(tid).name} แย่งถูก +${stPt(q)}`:`${T(tid).name} แย่งผิด${pick!=null?' (เลือก '+LET[pick]+')':''}`)}
 function stealChoice(i){judgeSteal(i===curQ().correct,i)}
 function nextClue(){const q=curQ();if(S.cur.clues>=(q.clues||[]).length)return;commit(()=>{const c=S.cur,t=timeFor(q);c.clues++;if(c.phase==='answering'&&t>0){c.timerEnd=NOW()+t*1000;c.paused=null}},`เปิดคำใบ้ที่ ${S.cur.clues+1}`)}
 function noSteal(){commit(()=>{const a=S.cur.awards||[];S.cur.result=a.length?{type:'parts',awards:a}:{type:'none'};S.cur.phase='result'},'จบรอบ'+((S.cur.awards||[]).length?'':' · ไม่มีผู้ได้คะแนน'))}
@@ -1836,7 +1841,7 @@ const skTn=id=>esc((T(id)||{}).name||'');
 function skStatus(g,q,c){if(!c)return '';const qq=(c.buzz||[]).length?' · คิว: '+c.buzz.map(skTn).join(' → '):'';
  if(c.phase==='answering')return skTn(c.answerer)+' ตอบ';
  if(c.phase==='steal'){if(qType(q)==='parts'){const left=ppTotal(q)-ppSum(q,c.pp);return 'เปิดให้แย่งส่วนที่เหลือ '+left+' คะแนน'+qq}
-  return (g.buzz?'กดปุ่มแย่งตอบ! '+skPts(q,c)+' คะแนน':'เปิดให้แย่งตอบ '+q.steal+' คะแนน')+qq}
+  return (g.buzz?'กดปุ่มแย่งตอบ! '+skPts(q,c)+' คะแนน':'เปิดให้แย่งตอบ '+stPt(q)+' คะแนน')+qq}
  return ''}
 function skWin(c){const r=c&&c.result;if(!r)return '';if(r.type==='none')return 'ไม่มีผู้ได้คะแนน';if(r.type==='win')return 'ผู้ชนะ: '+skTn(r.tid)+(r.pts?' +'+r.pts:'');
  if(r.type==='parts')return (r.awards||[]).map(a=>skTn(a.tid)+' +'+a.pts).join(' · ')||'ไม่มีผู้ได้คะแนน';
@@ -1858,10 +1863,10 @@ function skBody(scr,g,q,c){const o=[],t=(k,h,cl)=>o.push([k,h,cl||'']);const qs=
  if(scr==='fin.top'){t('wn',skTopPage());return o}
  if(!q)return o;const tm=g&&timeFor(q)>0||(c&&(c.timerEnd||c.paused!=null));
  const timer=()=>{if(tm)t('timer',`<span class="sk-timer">${esc(skTm(c))}</span>`,'')};
- if(scr==='g1.q.mc'||scr==='g1.q.open'||scr==='g1.ans')t('meta',`${q.tileLabel?esc(q.tileLabel)+' · ':''}${esc(skPts(q,c))} คะแนน`);
+ if(scr==='g1.q.mc'||scr==='g1.q.open'||scr==='g1.ans')t('meta',c&&c.phase==='steal'&&c.ms!=null?`แย่งตอบ +${c.ms}`:`${q.tileLabel?esc(q.tileLabel)+' · ':''}${esc(skPts(q,c))} คะแนน`);
  const who=c&&(c.phase==='answering'?T(c.answerer):c.phase==='steal'?T((c.buzz||[])[0]):c.phase==='shown'?T(c.who):c.result&&c.result.tid?T(c.result.tid):T(c.answerer));if(who&&/^g[123]\.q|^g1\.ans/.test(scr))t('who',skWho(who),'whobox'+(scr==='g3.q'?' col':''));
  if(/\.ans$/.test(scr))t('vd',skVd(c),'vdbox');
- if(scr==='g1.q.mc'){timer();t('q',esc(q.text));(q.choices||[]).slice(0,4).forEach((ch,i)=>t('c'+i,`<span class="skt"><b class="skl">${LET[i]}.</b>${esc(ch)}</span>`,(c&&(c.wrong||[]).includes(i))?'wrong':c&&c.sel===i&&c.phase==='answering'?'pick':''))}
+ if(scr==='g1.q.mc'){timer();t('q',esc(q.text));(q.choices||[]).slice(0,4).forEach((ch,i)=>t('c'+i,`<span class="skt"><b class="skl">${LET[i]}.</b>${esc(ch)}</span>`,(c&&(c.wrong||[]).includes(i))?'wrong':c&&c.sel===i&&c.phase!=='result'?'pick':''))}
  if(scr==='g1.q.open'){timer();t('q',esc(q.text));t('st',(c&&c.phase==='steal'?skStatus(g,q,c):'')||esc(q.sub==null?'ตอบคำถามสั้น ๆ':q.sub))}
  if(scr==='g1.ans'||scr==='g2.ans'||scr==='fin.ans'){t('ans',skAns(q).replace(/\n/g,'<br>'));t('st',skWin(c))}
  if(scr==='g2.q'){const n=(c&&c.clues)||0;(q.clues||[]).slice(0,4).forEach((cl,i)=>t('c'+i,i<n?`<span class="skt">${esc(cl)}</span>`:`<span class="skt sknum">${i+1}</span>`,i<n?'open':'shut'));
@@ -2632,13 +2637,14 @@ function gcStep(){const g=gcGame(),c=S.cur,q=c&&curQ();
   return {t:'เลือกผู้ชนะ',s:'แตะชื่อคนที่ตอบถูก'}}
  if(c.phase==='shown'){const w=gcWho();if(!w)return {t:'เลือกคนตอบ',s:'แตะชื่อด้านล่าง'};const tm=timeFor(q);return ty==='clue'?{t:'เปิดคำใบ้ 1',s:`${w.name} · จับเวลา ${swMs(tm)}`,f:()=>gcStart(w.id)}:{t:tm?'เริ่มจับเวลา':'เริ่มตอบ',s:`${w.name}${tm?' · '+swMs(tm):''}`,f:()=>gcStart(w.id)}}
  const st=c.phase==='steal',who=T(st?c.buzz[0]:c.answerer),v=gcA&&gcA.k==='v'?gcA.v:null;
- if(st&&!who){const w=T(gcT);if(w)return {t:'ให้'+w.name+'ตอบ',s:ty==='parts'&&+q.steal===1?'ตอบแทน · จับเวลา 30 วิ':'แย่งตอบ',f:()=>buzz(w.id)};
+ if(st&&!who){const w=T(gcT);if(w)return {t:'ให้'+w.name+'ตอบ',s:c.ms!=null||ty==='parts'&&+q.steal===1?'แย่งตอบ · จับเวลา 30 วิ':'แย่งตอบ',f:()=>buzz(w.id)};
   if(v==='none')return {t:'ไม่มีใครแย่ง',s:'ขึ้นเฉลย',f:()=>noSteal()};return {t:'ใครจะแย่ง?',s:'แตะชื่อ หรือเลือก “ไม่มีใครแย่ง”'}}
+ if(v==='st'&&!st)return {t:'เปิดให้แย่ง',s:who.name+' ตอบไม่ได้ · คนแย่งได้ +'+(+q.steal>1?+q.steal:ptsNow(q)),f:openSteal};
  if(ty==='parts'){const sm=ppSum(q,pend(c),st?c.ppDone||[]:null);
   if(sm>0)return {t:'ให้ +'+sm,s:who.name+(ppAll(q,pend(c))?st?' · ครบทุกส่วน':' · ครบทุกส่วน รวมโบนัส':st?' · จบข้อ':' · แล้วเปิดให้แย่งที่เหลือ'),f:()=>judgeParts(q,st)};
   if(v==='no')return {t:'ไม่ได้คะแนน',s:who.name+(st?' · จบข้อ':' · แล้วเปิดให้แย่ง'),f:()=>judgeParts(q,st),c:'r'};return {t:'ติ๊กส่วนที่ถูก',s:who.name+' ตอบถูกส่วนไหนบ้าง'}}
- const p=st?(g.buzz?ptsNow(q):q.steal):ptsNow(q),after=st?'':({steal:'เปิดให้แย่ง',clue:'แล้วเปิดคำใบ้ต่อ',end:'ขึ้นเฉลย'})[wrongNext(q)];
- if(hasChoices(q)&&c.sel!=null&&v!=='no'){const ok=c.sel===q.correct;return {t:'เฉลย',s:`${who.name} ตอบ ${LET[c.sel]}. — ${ok?'ถูก +'+p:'ผิด'}`,c:ok?'':'r',f:()=>{const i=c.sel;st?stealChoice(i):pickChoice(i)}}}
+ const p=st?stPt(q):ptsNow(q),after=st?(c.ms!=null&&stLeft(c).length>1?'คนอื่นแย่งต่อได้':''):({steal:'เปิดให้แย่ง',clue:'แล้วเปิดคำใบ้ต่อ',end:'ขึ้นเฉลย'})[wrongNext(q)];
+ if(hasChoices(q)&&c.sel!=null&&!v){const ok=c.sel===q.correct;return {t:'เฉลย',s:`${who.name} ตอบ ${LET[c.sel]}. — ${ok?'ถูก +'+p:'ผิด'}`,c:ok?'':'r',f:()=>{const i=c.sel;st?stealChoice(i):pickChoice(i)}}}
  if(v==='ok')return {t:'ถูก +'+p,s:who.name+' · ขึ้นเฉลย',f:()=>st?judgeSteal(true):judge(true)};
  if(v==='no'){if(!st&&wrongNext(q)==='clue')return {t:'คำใบ้ '+(c.clues+1),s:who.name+' ยังไม่ถูก · เริ่มเวลาใหม่',c:'r',f:()=>commit(()=>{judge(false);nextClue()},`${who.name} ยังไม่ถูก → เปิดคำใบ้ที่ ${c.clues+1}`)};
   return {t:hasChoices(q)?'ไม่ได้ตอบ':'ผิด',s:who.name+' · '+(after||'ไม่ได้คะแนน'),c:'r',f:()=>st?judgeSteal(false):judge(false)}}
@@ -2658,7 +2664,7 @@ function gcTap(tid){const c=S.cur,g=gcGame();if(!g)return;
  if(gcFin(g)&&!c){const cur=S.fin||(gcTie()?[]:skTop2().map(t=>t.id));let f=cur.includes(tid)?cur.filter(x=>x!==tid):[...cur,tid].slice(-2);commit(()=>{S.fin=f},'เลือกผู้เข้าไฟนอล');return}
  if(gcFin(g)&&c&&c.phase!=='result'){if(skTop2().some(t=>t.id===tid))gcPick({k:'win',tid});return}
  if(!c||c.phase==='shown'||c.phase==='result'&&!g.tiles){gcT=gcT===tid?null:tid;return render()}
- if(c.phase==='steal'&&!c.buzz.length&&tid!==c.answerer){gcT=gcT===tid?null:tid;gcA=null;return render()}
+ if(c.phase==='steal'&&!c.buzz.length&&tid!==c.answerer&&!(c.tr||[]).includes(tid)){gcT=gcT===tid?null:tid;gcA=null;return render()}
  toast(c.phase==='answering'||c.phase==='steal'?'กำลังตอบอยู่ — ถ้าเลือกคนผิด กดย้อน':'กลับกระดานก่อน แล้วค่อยเลือกคน')}
 function gcCho(i){const c=S.cur;if(!c||!['answering','steal'].includes(c.phase)||c.phase==='steal'&&!c.buzz.length)return;gcA=null;if(c.phase==='steal'&&(c.wrong||[]).includes(i))return;commit(()=>{if(c.sel===i)delete c.sel;else c.sel=i},'เลือกคำตอบ '+LET[i])}
 function gcPart(i){const c=S.cur,st=c.phase==='steal';if(c.phase!=='answering'&&!(st&&c.buzz.length))return;if(st&&(c.ppDone||[])[i])return;gcA=null;togglePart(i)}
@@ -2678,7 +2684,12 @@ function gcLeave(){noAuto(1);disconnectRemote();try{esL&&esL.close();localStorag
 const gcLinkDlg=()=>`<div class="gcdlg" role="dialog" aria-label="เปิดในเครื่องอื่น"><h3>เปิดในเครื่องอื่น</h3>${R&&mOn()?`<p>เปิด <b>${esc(location.host)}/quiz</b> ในเครื่องนั้น แล้วใส่รหัสเดียวกัน ข้อมูลจะมาเอง</p>`:R?`<p>เปิดลิงก์นี้ในเครื่องไหนก็ได้ ข้อมูลมาครบเอง — แนะนำให้ส่งเก็บไว้ในไลน์ตัวเอง</p>${gcLinks().map(l=>`<div class="lk"><span>${l[1]}</span><button onclick="gcCopy('${l[0]}',this)">คัดลอกลิงก์</button></div>`).join('')}<p>ส่งเฉพาะทีมงาน — คนที่มีลิงก์เห็นเฉลยได้</p><button onclick="gcLeave()">เลิกเชื่อม</button>`:`<p>ยังไม่มีข้อสอบในเครื่องนี้ ใส่ที่หน้าเตรียมเกมก่อน</p>`}<button class="cl" onclick="gcMenu=false;render()">ปิด (Esc)</button></div>`;
 const gcRoomBox=id=>R?`<div class="rm">ห้อง <b>${esc(R.room)}</b>`:`<div class="rm"><input id="${id}" aria-label="ชื่อห้อง" placeholder="ชื่อห้อง" onkeydown="if(event.key==='Enter')gcJoin(this)"><button onclick="gcJoin(this)">เข้าห้อง</button></div>`;
 function gcEdit(tid){gcEd=tid;gcMenu=false;render()}
-function gcReset(){const g=gcGame();if(gcArm!=='reset'){gcArm='reset';setTimeout(()=>{gcArm='';render()},4000);return render()}gcArm='';gcMenu=false;commit(()=>{S.cur=null;if(gcFin(g)){S.fin=null;S.win=null}resetGame(g.id,true);S.show=g.id;S.page={gid:g.id,k:'title'}},`เริ่ม ${g.name} ใหม่ (ล้างแฟ้มและคะแนนของเกมนี้)`);toast('เริ่มเกมนี้ใหม่แล้ว — กดย้อนได้')}
+// รีเซ็ตข้อ: คืนคะแนนที่ได้จากข้อนี้ · ข้อที่เปิดอยู่กลับไปเริ่มใหม่กับคนเดิม · ข้อที่เล่นแล้ว (เลือกบนกระดาน) เปิดเล่นใหม่ได้
+function gcRq(){const g=gcGame();if(!g)return null;if(S.cur)return curQ();return gcA&&gcA.k==='q'&&g.questions.find(x=>x.id===gcA.qid&&x.done)||null}
+function gcRedo(){const g=gcGame(),q=gcRq();if(!q)return toast(g&&g.tiles?'แตะแฟ้มที่เล่นแล้วบนกระดานก่อน':'เลือกข้อที่เล่นแล้วก่อน');if(gcArm!=='q')return gcArmGo('q');gcArm='';const c=S.cur,who=c&&(c.who||c.answerer),h=S.history.filter(x=>x.gid===g.id&&x.qid===q.id),n=h.reduce((a,x)=>a+x.pts,0);
+ commit(()=>{h.forEach(x=>{const t=T(x.tid);if(t)t.score-=x.pts});S.history=S.history.filter(x=>!h.includes(x));q.done=false;delete q.winner;delete q.by;if(g.status==='lock')g.status='free';if(gcFin(g))S.win=null;if(c){startQ(g.id,q.id);if(who){S.cur.who=who;q.by=who}}},`รีเซ็ต${gcFin(g)?'คำถามไฟนอล':gcQName(g,q)}`);gcA=null;gcT=null;toast('รีเซ็ตข้อนี้แล้ว'+(n?' คืนคะแนน '+n:'')+' — กดย้อนได้');render()}
+let gcArmT=0;function gcArmGo(k){gcArm=k;clearTimeout(gcArmT);gcArmT=setTimeout(()=>{gcArm='';render()},4000);render()}
+function gcReset(){const g=gcGame();if(!g)return;if(gcArm!=='reset')return gcArmGo('reset');gcArm='';gcMenu=false;commit(()=>{S.cur=null;if(gcFin(g)){S.fin=null;S.win=null}resetGame(g.id,true);S.show=g.id;S.page={gid:g.id,k:'title'}},`เริ่ม ${g.name} ใหม่ (ล้างแฟ้มและคะแนนของเกมนี้)`);toast('เริ่มเกมนี้ใหม่แล้ว — กดย้อนได้')}
 const gcUm=()=>{const s=undoStack[undoStack.length-1];if(!s)return '';const i=s.lastIndexOf('"_um":');try{return JSON.parse('{'+s.slice(i))._um||'ขั้นล่าสุด'}catch(e){return 'ขั้นล่าสุด'}};
 function gcUndo(){if(!undoStack.length)return;const m=gcUm();gcA=null;gcT=null;undo();gcLk=Date.now()+450;const c=S.cur;toast('ย้อนแล้ว: '+m+(c&&c.paused!=null?' — เวลาหยุดรออยู่':''))}
 // ---- วาดหน้าจอ ----
@@ -2699,7 +2710,8 @@ function gcMid(){const g=gcGame(),c=S.cur,q=c?curQ():null;if(!g)return '';
   b+=`<div class="gcans${hid}"><small>เฉลย</small><b style="white-space:pre-line">${esc(ansText(q)||'-')}</b></div>`}
  if(q.note)b+=`<details class="gcnote${hid}" ${gcNt?'open':''} ontoggle="gcNt=this.open"><summary>เฉลยเต็มสำหรับกรรมการ</summary><p>${esc(q.note)}</p></details>`;
  let vb='';if(act&&!gcFin(g))vb=ty==='parts'||hasChoices(q)?`<button class="gcv no ${v==='no'?'on':''}" onclick="gcV('no')"><kbd>0</kbd>${ty==='parts'?'ไม่ถูกเลย':'ไม่ได้ตอบ / หมดเวลา'}</button>`:`<button class="gcv ok ${v==='ok'?'on':''}" onclick="gcV('ok')"><kbd>1</kbd>ตอบถูก</button><button class="gcv no ${v==='no'?'on':''}" onclick="gcV('no')"><kbd>2</kbd>${ty==='clue'&&!st&&c.clues<(q.clues||[]).length?'ยังไม่ถูก':'ผิด / หมดเวลา'}</button>`;
- else if(st)vb=`<button class="gcv no ${v==='none'?'on':''}" onclick="gcV('none')"><kbd>0</kbd>ไม่มีใครแย่ง</button>`;
+ if(act&&!st&&!gcFin(g)&&wrongNext(q)!=='steal')vb+=`<button class="gcv ${v==='st'?'on':''}" onclick="gcV('st')"><kbd>S</kbd>ให้คนอื่นแย่ง</button>`;
+ if(vb);else if(st)vb=`<button class="gcv no ${v==='none'?'on':''}" onclick="gcV('none')"><kbd>0</kbd>ไม่มีใครแย่ง</button>`;
  else if(gcFin(g)&&!res)vb=skTop2().map((t,i)=>`<button class="gcv ok ${gcA&&gcA.tid===t.id?'on':''}" onclick="gcPick({k:'win',tid:'${t.id}'})"><kbd>${i+1}</kbd>${esc(t.name)} ชนะ</button>`).join('')+`<button class="gcv no ${gcA&&gcA.k==='win'&&!gcA.tid?'on':''}" onclick="gcPick({k:'win',tid:null})"><kbd>0</kbd>ไม่มีผู้ชนะ</button>`;
  return `<div class="gch"><b>${gcFin(g)?'คำถามไฟนอล':esc(gcQName(g,q))}</b><span>${res?esc(skWin(c)):`${ty==='parts'?'รวม '+(ppTotal(q)+(+q.bonus||0)):ptsNow(q)} คะแนน`.replace(/^0 คะแนน$/,'')}</span></div><div class="gcq">${im}<p>${esc(gcFin(g)&&q.story&&!c.fp?q.story:q.text)}</p>${gcFin(g)&&q.story&&!res?`<button class="finp" onclick="finPage(${c.fp?0:1})">${c.fp?'ย้อนไปสถานการณ์':'ขึ้นคำถาม'}</button>`:''}</div>${b}${vb?`<div class="gcvs">${vb}</div>`:''}`}
 var gcNt=false,gcSw0=0,gcSw1=0;
@@ -2714,12 +2726,12 @@ function gcCards(){const g=gcGame(),c=S.cur;if(!g)return '';const fin=gcFin(g),w
   if(fin){if(f2.includes(t.id)){k=gcA&&gcA.tid===t.id?'sel':'in';lb='เข้ารอบ'}else k='dim';if(c&&c.result&&c.result.tid===t.id){k='sel';lb='ผู้ชนะ'}}
   else if(!c||c.phase==='shown'){if(w&&w.id===t.id&&(c||gcPg()==='board'||gcA)){k='sel';lb=c?'คนตอบ':'ตาถัดไป'}}
   else if(c.phase==='answering'){if(c.answerer===t.id){k='act';lb='กำลังตอบ'}else k='dim'}
-  else if(c.phase==='steal'){if(c.buzz[0]===t.id){k='act';lb='กำลังแย่ง'}else if(t.id===c.answerer||c.buzz.length)k='dim';else if(gcT===t.id){k='sel';lb='จะแย่ง'}else{k='can';lb='แย่งได้'}}
+  else if(c.phase==='steal'){if(c.buzz[0]===t.id){k='act';lb='กำลังแย่ง'}else if((c.tr||[]).includes(t.id)){k='dim';lb='แย่งแล้ว'}else if(t.id===c.answerer||c.buzz.length)k='dim';else if(gcT===t.id){k='sel';lb='จะแย่ง'}else{k='can';lb='แย่งได้'}}
   else{const aw=(c.result.awards||(c.result.tid?[c.result]:[])).filter(a=>a.tid===t.id).reduce((n,a)=>n+a.pts,0);if(aw){k='win';lb='+'+aw}else if(!g.tiles&&(gcT?gcT===t.id:(gcNextT(g)||{}).id===t.id)&&gcNextQ(g)){k='sel';lb='ตาถัดไป'}}
   const n=gcN(g,t.id),r=rk.findIndex(x=>x.score===t.score)+1;
   return `<div class="gcp ${k}"><button class="m" onclick="gcTap('${t.id}')"><span class="n">${esc(t.name)}</span><span class="cd">${esc(t.code?'AGENT '+t.code:'')}</span><span class="s">${t.score}</span><span class="l">${lb||(t.score?'ที่ '+r:'')}</span>${fin?'':`<span class="d" title="เล่นไปแล้ว ${n} จาก ${qn}">${Array.from({length:Math.max(qn,n)},(_,i)=>`<i class="${i<n?'f':''} ${i>=qn?'ov':''}"></i>`).join('')}</span>`}</button><button class="e" onclick="gcEdit('${t.id}')" aria-label="แก้คะแนน ${esc(t.name)}">แก้</button></div>`}).join('')}
 function gcDlg(){if(gcMenu==='link')return gcLinkDlg();if(gcEd){const t=T(gcEd);if(!t){gcEd=null;return ''}return `<div class="gcdlg" role="dialog" aria-label="แก้คะแนน"><h3>แก้คะแนน ${esc(t.name)} <b>${t.score}</b></h3><div class="r">${[-100,-50,-10,10,50,100].map(d=>`<button onclick="gcScore('${t.id}',${d})">${d>0?'+':'−'}${Math.abs(d)}</button>`).join('')}</div><div class="r"><input id="gcSc" type="number" placeholder="ตั้งเป็นคะแนน…" onkeydown="if(event.key==='Enter')$('gcScB').click()"><button id="gcScB" onclick="const v=$('gcSc').value;if(v!=='')gcScore('${t.id}',v-T('${t.id}').score)">ตั้งคะแนน</button></div><button class="cl" onclick="gcEdit(null)">เสร็จ (Esc)</button></div>`}
- if(gcMenu){const g=gcGame();return `<div class="gcdlg" role="dialog" aria-label="ตั้งค่า"><h3>ตั้งค่าหน้านี้</h3>${ez()?'':gcRoomBox('gcRoom2')}<label><input type="checkbox" ${gcAuto?'checked':''} onchange="gcSet('auto',this.checked)"> เริ่มจับเวลาทันทีที่เปิดข้อ</label><label><input type="checkbox" ${gcHide?'checked':''} onchange="gcSet('hide',this.checked)"> เบลอเฉลย (ชี้เมาส์เพื่อดู)</label><label><input type="checkbox" ${S.sfx!==false?'checked':''} onchange="const v=this.checked;commit(()=>{S.sfx=v},v?'เปิดเสียงเอฟเฟกต์':'ปิดเสียงเอฟเฟกต์')"> เสียงเอฟเฟกต์ที่จอผู้ชม</label><div class="sfr"><span>ลองฟัง</span>${Object.entries(SFN).map(([k,n])=>`<button onclick="sfPlay('${k}')">${n}</button>`).join('')}</div><button class="${gcArm==='reset'?'arm':''}" onclick="gcReset()">${gcArm==='reset'?'กดอีกครั้งเพื่อล้าง':'เริ่มเกมนี้ใหม่ (ล้างแฟ้มและคะแนนของ '+esc(g?g.name.split('·')[0].trim():'เกม')+')'}</button><button onclick="window.open(quizBase(),'quiz-admin')">เปิดหน้าเตรียมเกม</button><p>ปุ่มลัด: Space สั่ง · 1–4 เลือก · 0 ไม่ตอบ · T หยุดเวลา · Backspace ย้อน · Esc ยกเลิกที่เลือก</p><button class="cl" onclick="gcMenu=false;render()">ปิด (Esc)</button></div>`}
+ if(gcMenu){const g=gcGame();return `<div class="gcdlg" role="dialog" aria-label="ตั้งค่า"><h3>ตั้งค่าหน้านี้</h3>${ez()?'':gcRoomBox('gcRoom2')}<label><input type="checkbox" ${gcAuto?'checked':''} onchange="gcSet('auto',this.checked)"> เริ่มจับเวลาทันทีที่เปิดข้อ</label><label><input type="checkbox" ${gcHide?'checked':''} onchange="gcSet('hide',this.checked)"> เบลอเฉลย (ชี้เมาส์เพื่อดู)</label><label><input type="checkbox" ${S.sfx!==false?'checked':''} onchange="const v=this.checked;commit(()=>{S.sfx=v},v?'เปิดเสียงเอฟเฟกต์':'ปิดเสียงเอฟเฟกต์')"> เสียงเอฟเฟกต์ที่จอผู้ชม</label><div class="sfr"><span>ลองฟัง</span>${Object.entries(SFN).map(([k,n])=>`<button onclick="sfPlay('${k}')">${n}</button>`).join('')}</div><button onclick="window.open(quizBase(),'quiz-admin')">เปิดหน้าเตรียมเกม</button><p>ปุ่มลัด: Space สั่ง · 1–4 เลือก · 0 ไม่ตอบ · S ให้คนอื่นแย่ง · T หยุดเวลา · Backspace ย้อน · Esc ยกเลิกที่เลือก</p><button class="cl" onclick="gcMenu=false;render()">ปิด (Esc)</button></div>`}
  return ''}
 function renderControl(){const root=$('v-control');if(!root)return;document.documentElement.classList.add('gc');
  if(!$('gcTop'))root.innerHTML='<header id="gcTop"></header><div id="gcBan"></div><section class="gcl"><div id="gcAir"></div><div id="gcScr"></div><div id="gcPg"></div><div id="gcLog"></div></section><section id="gcMid"></section><aside class="gcr"><div id="gcTmB"></div><div id="gcBigW"></div><div id="gcUn"></div></aside><footer id="gcTs"></footer><div id="gcD"></div>';
@@ -2738,7 +2750,7 @@ function renderControl(){const root=$('v-control');if(!root)return;document.docu
  swSet('gcTmB',`<div id="gcTm" class="gctm"></div><div class="r">${g&&gcFin(g)&&!tmOn?`<button class="${gcSw0&&!gcSw1?'on':''}" onclick="gcSwT()" title="ผู้ชมไม่เห็น">${gcSw0&&!gcSw1?'หยุดนับ':'นับเวลาในเครื่อง'}</button>`:`<button onclick="timerPause()" ${tmOn?'':'disabled'} title="T">${c&&c.paused!=null?'เดินต่อ':'หยุด'}</button>`}<button onclick="gcTimeAdd(-10)" ${tmOn?'':'disabled'}>−10</button><button onclick="gcTimeAdd(10)" ${tmOn?'':'disabled'}>+10</button><button onclick="gcTimeRe()" ${can?'':'disabled'}`+`>${q&&!timeFor(q)&&c.phase!=='steal'?'จับ 1 นาที':'เริ่มใหม่'}</button></div>`);
  const s=gcStep(),warn=s.f&&air[0]==='off'&&(!c||c.phase==='shown');if(s.t!==gcLab){gcLab=s.t}
  swSet('gcBigW',`<button id="gcBig" class="${s.f?s.c==='r'?'red':'go':'wait'}" onclick="gcGo()" ${s.f?'':'aria-disabled="true"'}><b>${esc(s.t)}</b><small>${esc(s.s||'')}</small>${warn?'<em>จอเกมยังไม่ออกอากาศ</em>':''}</button>`);
- const um=gcUm();swSet('gcUn',`<button onclick="gcUndo()" ${um?'':'disabled'} title="Backspace"><b>ย้อน</b><span>${esc(um||'ยังไม่มีอะไรให้ย้อน')}</span></button>`);
+ const um=gcUm();swSet('gcUn',`<button onclick="gcUndo()" ${um?'':'disabled'} title="Backspace"><b>ย้อน</b><span>${esc(um||'ยังไม่มีอะไรให้ย้อน')}</span></button>${g?`<div class="gcrs"><button class="${gcArm==='q'?'arm':''}" ${gcRq()?'':'aria-disabled="true"'} onclick="gcRedo()">${gcArm==='q'?'กดอีกครั้ง: รีเซ็ตข้อ':'รีเซ็ตข้อนี้'}</button><button class="${gcArm==='reset'?'arm':''}" onclick="gcReset()">${gcArm==='reset'?'กดอีกครั้ง: ล้าง '+esc(g.name.split('·')[0].trim()):'รีเซ็ตเกมนี้'}</button></div>`:''}`);
  swSet('gcTs',gcCards());swSet('gcD',gcDlg());$('gcD').classList.toggle('open',!!(gcEd||gcMenu));
  fitScene();skFit();gcTick()}
 function gcTick(){if(view!=='control')return;const k=$('gcClk');if(k)k.textContent=new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
@@ -2750,7 +2762,7 @@ document.addEventListener('keydown',e=>{if(view!=='control'||e.ctrlKey||e.metaKe
  if(k==='Escape'){e.preventDefault();if(gcEd||gcMenu){gcEd=null;gcMenu=false}else{gcA=null;gcT=null}return render()}
  const tg=e.target;if(tg&&/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||gcEd||gcMenu)return;
  const c=S.cur,q=c&&curQ(),g=gcGame(),n=/^[0-9]$/.test(k)?+k:/^[๐-๙]$/.test(k)?k.charCodeAt(0)-0xE50:e.code&&/^(Digit|Numpad)\d$/.test(e.code)?+e.code.slice(-1):null;let f=null;
- if(k===' '||k==='Enter')f=gcGo;else if(k==='Backspace')f=gcUndo;else if(e.code==='KeyT')f=()=>c&&(c.timerEnd||c.paused!=null)&&timerPause();
+ if(k===' '||k==='Enter')f=gcGo;else if(k==='Backspace')f=gcUndo;else if(e.code==='KeyS')f=()=>q&&c.phase==='answering'&&!gcFin(g)&&wrongNext(q)!=='steal'&&gcV('st');else if(e.code==='KeyT')f=()=>c&&(c.timerEnd||c.paused!=null)&&timerPause();
  else if(n!=null&&q&&c.phase!=='result'&&c.phase!=='shown'||n!=null&&q&&gcFin(g)&&c.phase!=='result')f=()=>{const ty=qType(q),act=c.phase==='answering'||c.phase==='steal'&&c.buzz.length;
   if(gcFin(g)){const t=skTop2()[n-1];return n===0?gcPick({k:'win',tid:null}):t&&gcPick({k:'win',tid:t.id})}
   if(!act)return n===0&&gcV('none');if(n===0)return gcV('no');
