@@ -602,7 +602,7 @@ svg.svi.m1{color:#f5c542}svg.svi.m2{color:#cfd4dc}svg.svi.m3{color:#d38b4a}.tyti
 </style>
 
 <nav><b class="brand"><i>QUIZ</i><span>CONTROL</span></b>
-<button id="t-admin" class="on" onclick="go('admin')">แอดมิน</button>
+<button id="t-admin" class="on" onclick="go('admin')">เตรียมเกม</button>
 <button id="t-stage" onclick="go('stage')">จอเกม</button>
 <button id="t-board" onclick="go('board')">บอร์ดคะแนน</button>
 <button id="t-scene" onclick="go('scene')">ฉากรวม OBS</button>
@@ -868,7 +868,14 @@ function packCard(){return `<section class="card"><h3>📦 ชุดเนื้
  ${packMsg?`<div style="font-size:13px;color:var(--accent)">${esc(packMsg)}</div>`:''}
  <div style="font-size:12px;color:var(--mute)">ส่งขึ้นคลาวด์ใช้ Firebase Realtime Database URL เดียวกับห้อง OBS (ที่ /packs) · รูปขนาดใหญ่ทำให้ชุดใหญ่ ควรย่อรูปก่อนใส่</div></section>`}
 const ownBoardCard=()=>`<section class="card"><h3>🏆 บอร์ดคะแนนของระบบนี้</h3><div style="font-size:13px;color:var(--mute);line-height:1.6">คะแนนทุกทีมอัปเดตบนบอร์ดนี้อัตโนมัติ ไม่ต้องเชื่อมเว็บอื่น · ใน OBS ให้เพิ่ม Browser Source ด้วยลิงก์ “บอร์ดคะแนน” จากการ์ดลิงก์ด้านบน (ต้องเชื่อมห้องก่อน)</div><div class="row"><button class="pri" onclick="go('board')">ดูบอร์ดคะแนน</button><button onclick="go('design')">ตั้งหน้าตาบอร์ด (ออกแบบ)</button></div></section>`;
-const obsCard=()=>obsCard0()+bkCard()+ownBoardCard()+packCard()+`<details class="card"><summary style="cursor:pointer;color:var(--mute)">บอร์ดคะแนนเดิม (ไม่จำเป็น — ใช้บอร์ดของระบบนี้แทน)</summary>${boardCard()}</details>`;
+// การ์ดลิงก์ OBS แบบสั้น: ลิงก์เดียว ไม่ต้องกรอกอะไร
+function obsEasy(){const nq=catNq(evCatalog());if(!R)return `<section class="card"><h3>ลิงก์ OBS</h3>${nq?`<p style="margin:0">กดปุ่มนี้ครั้งเดียว ระบบเชื่อมต่อและสร้างลิงก์ให้เอง</p><div class="row"><button class="pri" style="font-size:18px;padding:12px 20px" onclick="obsMake()">สร้างลิงก์ OBS</button></div>${netState&&netState!=='ok'?`<div class="warnline">${esc(netState)}</div>`:''}`:`<p style="margin:0">ยังสร้างไม่ได้ เพราะเบราว์เซอร์นี้ยังไม่มีข้อสอบ — ดูกล่องด้านบน พอมีข้อสอบแล้วลิงก์จะขึ้นที่นี่เอง</p>`}</section>`;
+ return `<section class="card"><h3>ลิงก์ OBS (จอผู้ชม)</h3><div class="row"><input id="lpg" readonly value="${esc(linkFor('program',1))}" style="flex:1;min-width:220px" onclick="this.select()" aria-label="ลิงก์ OBS"><button id="lpg-b" class="pri" onclick="copyLink('lpg')">คัดลอก</button></div>
+  <ol style="margin:0;padding-left:22px;line-height:1.8"><li>ใน OBS ที่ช่อง Sources กด + แล้วเลือก Browser</li><li>วางลิงก์นี้ในช่อง URL</li><li>ตั้ง Width 1920 และ Height 1080</li><li>ติ๊ก Control audio via OBS เพื่อให้มีเสียง แล้วกด OK</li></ol>
+  <p class="mute" style="margin:0">ใช้ลิงก์นี้อันเดียวพอ ภาพเปลี่ยนตามที่กดขึ้นจอใน Switcher</p></section>
+ <section class="card"><h3>เปิดในเครื่องอื่น</h3><p style="margin:0">เปิดลิงก์นี้ในเครื่องไหนก็ได้ ข้อมูลมาครบเอง · ส่งเฉพาะทีมงาน เพราะเห็นเฉลยได้</p><div class="row"><button onclick="gcCopy('all',this)">คัดลอกลิงก์เปิดเครื่องอื่น</button><button onclick="gcLeave()">ตัดการเชื่อมต่อ</button></div></section>`}
+function obsMake(){noAuto(0);cDb=SKDB;cRoom=gcRndRoom();connectRemote()}
+const obsCard=()=>AUTO&&skOn()?obsEasy()+bkCard():obsCard0()+bkCard()+ownBoardCard()+packCard()+`<details class="card"><summary style="cursor:pointer;color:var(--mute)">บอร์ดคะแนนเดิม (ไม่จำเป็น — ใช้บอร์ดของระบบนี้แทน)</summary>${boardCard()}</details>`;
 var cmN=0;
 // เก็บประวัติย้อน 8 ขั้นล่าสุดไว้ในแท็บ — เผลอรีเฟรชแล้วยังย้อนได้
 function undoClr(){undoStack.length=0;undoKeep()}
@@ -882,7 +889,7 @@ const G=id=>S.games.find(g=>g.id===id), T=id=>S.teams.find(t=>t.id===id);
 const curQ=()=>S.cur&&G(S.cur.gid).questions.find(q=>q.id===S.cur.qid);
 let view='admin',selGame='g1',confirmReset=null,confirmAll=false;
 function pulse(id,c,ms){const e=$(id);if(!e)return;e.classList.remove(c);void e.offsetWidth;e.classList.add(c);clearTimeout(e._pt);e._pt=setTimeout(()=>e.classList.remove(c),ms)}
-function go(v){view=v;if(v!=='stage')gMode(false);setTimeout(()=>pulse('v-'+v,'anim',700));['admin','stage','board','scene','design','program','switcher','control'].forEach(x=>{$('v-'+x).hidden=x!==v;$('t-'+x)?.classList.toggle('on',x===v)});render()}
+function go(v){if(v==='design'&&skOn())v='admin';view=v;if(v!=='stage')gMode(false);setTimeout(()=>pulse('v-'+v,'anim',700));['admin','stage','board','scene','design','program','switcher','control'].forEach(x=>{$('v-'+x).hidden=x!==v;$('t-'+x)?.classList.toggle('on',x===v)});render()}
 function award(tid,pts,why){const t=T(tid);t.score+=pts;
  S.history.push({gid:S.cur.gid,qid:S.cur.qid,tid,pts,why,at:Date.now()})}
 // ---------- flow actions ----------
@@ -1331,7 +1338,11 @@ function admScreen(){admMode=true;let h;try{h=stageContent().html}finally{admMod
  <div class="row" style="flex-wrap:wrap">${S.games.map(x=>`<button ${x.id===selGame?'class="pri"':''} onclick="selGame='${x.id}';if(!S.cur)S.show='${x.id}';save()">${esc(x.name)} <small>${x.questions.filter(q=>q.done).length}/${x.questions.length}</small></button>`).join('')}</div>
  ${lv?h:`<div class="themed admframe"><div class="stage">${h}</div></div>`}${S.cur?`<div style="font-size:13px;color:var(--mute)">เฉลย: ${esc(ansText(curQ())||'—')} <span id="admTimer" style="margin-left:12px"></span></div><div style="font-size:12px;color:var(--mute)">คีย์ลัด: 1–9 = เลือกทีมตามลำดับ · Y = ถูก · N = ผิด · Space = เปิดคำใบ้ถัดไป · Enter = จบรอบ</div>`:''}</section>`}
 let atab='play';function setAtab(v){if(v!=='prep'&&prepOn){prepSetOn(false);qOpen=false;editing=null}atab=v;render();pulse('v-admin','anim',700)}
-function renderAdmin(){
+// ใช้หน้าจอ FT20 อยู่: ซ่อนเมนูของระบบออกแบบเดิมที่ไม่มีผลกับจอจริง
+function navOld(){const on=skOn();['t-board','t-scene','t-design','t-clear'].forEach(k=>{const e=$(k);if(e)e.hidden=on});}
+// เบราว์เซอร์นี้ยังไม่มีข้อสอบ
+const noExam=()=>catNq(evCatalog())?'':`<section class="card" style="margin-bottom:14px;border-top-color:#ffcf6b"><h3>เบราว์เซอร์นี้ยังไม่มีข้อสอบ</h3><p style="margin:0 0 10px">ข้อมูลเก็บแยกกันในแต่ละเบราว์เซอร์ (Chrome กับ Edge ไม่เห็นกัน) ให้เปิดในเบราว์เซอร์เดิมที่ใส่ข้อสอบไว้ หรือวางลิงก์จากปุ่ม “เชื่อมเครื่องอื่น” ของหน้าคุมเกมที่นี่</p><div class="row rm"><input placeholder="วางลิงก์ที่นี่" aria-label="ลิงก์เชื่อมเครื่อง" style="flex:1;min-width:220px"><button class="pri" onclick="gcJoin(this)">ดึงข้อมูลมา</button></div></section>`;
+function renderAdmin(){navOld();
   const g=G(selGame)||S.games[0];if(g)selGame=g.id;
   const rk=[...S.teams].sort((a,b)=>b.score-a.score),mx=Math.max(1,...rk.map(t=>t.score)),medal=['🥇','🥈','🥉'];
   const scoreCard=`<section class="card"><h3>🏆 คะแนน</h3>
@@ -1346,9 +1357,9 @@ function renderAdmin(){
    ${ab('clrsc',`ล้างคะแนน<small>ทุกคนกลับเป็น 0</small>`,'กดอีกครั้ง: ล้างคะแนน',`clearScores`,!!S.cur||!anyScore,'ตั้งคะแนนทุกคนเป็น 0 เกมยังอยู่')}
    ${ab('clrall',`ล้างทั้งหมด<small>คะแนน+กระดานทุกเกม+ประวัติ</small>`,'กดอีกครั้ง: เริ่มงานใหม่',`wipeAll`,!!S.cur,'เริ่มงานใหม่ทั้งหมด คำถามยังอยู่')}</div></section>`;
   const col=(...a)=>`<div style="display:flex;flex-direction:column;gap:16px;min-width:0">${a.join('')}</div>`;
-  const tabs=`<div class="row" style="margin-bottom:14px">${[['play','🎮 คุมเกม'],['prep','📝 เตรียมเกม (คำถาม/ทีม)'],['skin','🖼 หน้าจอ Canva'],['conn','🔗 เชื่อมต่อ / ลิงก์ OBS']].map(([k,n])=>`<button ${atab===k?'class="pri"':''} style="font-size:16px;padding:10px 18px" onclick="setAtab('${k}')">${n}</button>`).join('')}</div>`;
+  const tabs=`<div class="row" style="margin-bottom:14px">${(skOn()?[['prep','📝 คำถาม / ผู้เข้าแข่งขัน'],['skin','🖼 หน้าจอเกม'],['conn','🔗 ลิงก์ OBS'],['play','🏆 คะแนน / ล้างข้อมูล']]:[['play','🎮 คุมเกม'],['prep','📝 เตรียมเกม (คำถาม/ทีม)'],['skin','🖼 หน้าจอ Canva'],['conn','🔗 เชื่อมต่อ / ลิงก์ OBS']]).map(([k,n])=>`<button ${atab===k?'class="pri"':''} style="font-size:16px;padding:10px 18px" onclick="setAtab('${k}')">${n}</button>`).join('')}</div>`;
   const body=atab==='prep'?prepBody():atab==='skin'?skinEditor():atab==='conn'?`<div style="max-width:760px;display:flex;flex-direction:column;gap:16px">${obsCard()}</div>`:`<div class="grid">${col(preflight(),admScreen())}${col(scoreCard,clearCard,logCard)}</div>`;
-  $('v-admin').innerHTML=rdStrip()+evBar()+evDash()+tabs+body;
+  $('v-admin').innerHTML=rdStrip()+noExam()+evBar()+evDash()+tabs+body;
  }
 let admMode=false;
 function stageContent(){const c=S.cur,q=curQ();let h;
@@ -2193,7 +2204,7 @@ function lvEditor(it){const on=['src','lt','logo'].some(k=>L.pgm[k]===it.id)||!!
  ${it.k==='lt'?`<details><summary>ตำแหน่งตัวหนังสือ</summary><div class="row">${num('tx','ซ้าย (X %)',0,95)}${num('ty','บน (Y %)',0,95)}</div></details>`:''}
  ${it.k==='logo'?`<div class="row"><label class="numf"><span>ตำแหน่ง</span><select onchange="lvSet('${it.id}','pos',this.value)">${[['tr','มุมขวาบน'],['tl','มุมซ้ายบน'],['br','มุมขวาล่าง'],['bl','มุมซ้ายล่าง'],['full','เต็มเฟรม (รูป 1920×1080)']].map(([v,n])=>`<option value="${v}" ${it.pos===v?'selected':''}>${n}</option>`).join('')}</select></label>${it.pos!=='full'?num('size','ขนาด (% ความกว้างจอ)',3,60):''}</div>`:''}
  <div class="row"><button onclick="lvMove('${it.id}',-1)">↑</button><button onclick="lvMove('${it.id}',1)">↓</button><span style="flex:1"></span><button class="${lvArm===it.id?'arm':''}" onclick="lvDel('${it.id}')">${lvArm===it.id?'กดอีกครั้งเพื่อลบ':'🗑 ลบ'}</button><button class="pri" onclick="lvEdit='';render()">เสร็จ</button></div></div>`}
-function lvLinks(){if(!R)return `<div class="warnline">ยังไม่เชื่อมห้อง — OBS และเครื่องอื่นจะยังไม่เห็นจอไลฟ์ ไปเชื่อมที่แอดมิน › แท็บเชื่อมต่อ / ลิงก์ OBS</div>`;
+function lvLinks(){if(!R)return `<div class="warnline">ยังไม่เชื่อมห้อง — OBS และเครื่องอื่นจะยังไม่เห็นจอไลฟ์ ไปที่หน้าเตรียมเกม › แท็บลิงก์ OBS</div>`;
  const Ls=[['lkP','📺 จอไลฟ์ Program · โปร่งใส — ใส่ใน OBS อันเดียว (1920×1080)','program',1],['lkB','🏆 เฉพาะบอร์ดคะแนน · โปร่งใส','board',1],['lkC','🎛 Switcher คุมจอ (เปิดบนเครื่องคนคุมจอ)','switcher',0]];
  return Ls.map(([id,n,v,c])=>`<label class="lbl" for="${id}">${n}</label><div class="row"><input id="${id}" readonly value="${esc(linkFor(v,c))}" style="flex:1" onclick="this.select()"><button id="${id}-b" onclick="copyLink('${id}')">คัดลอก</button></div>`).join('')+
  `<div style="font-size:13px;color:var(--mute);line-height:1.6"><b>OBS:</b> Browser Source → วางลิงก์ Program → Width 1920 · Height 1080 · ติ๊ก “Control audio via OBS” (ให้เสียงวิดีโอ/เสียงเข้า Mixer) · ปิด “Shutdown source when not visible” และ “Refresh browser when scene becomes active”<br><b>vMix:</b> Add Input → Web Browser → วางลิงก์ Program → 1920×1080 · เสียงจะเข้า Audio Mixer ของ input นั้น</div>`}
@@ -2719,4 +2730,5 @@ if(!MON){setTimeout(autoRoom,1200);setInterval(autoRoom,5000)}
 if(!MON&&(SW||view==='program'||view==='stage'||view==='scene')){const f=()=>{if(skKeys().some(k=>!skHas(k)))skPreload()};setTimeout(f,2500);setInterval(f,9000)}
 if(rmV){setTimeout(()=>rmSay('ask'),600);setInterval(()=>rmSay('hb'),2500)}
 if('serviceWorker'in navigator&&!MON&&/^\/(quiz|game|switcher)\b/.test(location.pathname)&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>{});
+if(AUTO&&skOn()&&view==='admin'&&!S.cur&&atab==='play'){atab='prep';render()}navOld();
 </script>
