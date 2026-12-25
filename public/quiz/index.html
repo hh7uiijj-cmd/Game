@@ -697,11 +697,13 @@ const rUrl=()=>R.db.replace(/\/+$/,'')+'/rooms/'+encodeURIComponent(R.room)+'.js
 function setNet(s){netState=s;const el=$('net');if(el){el.textContent=s==='ok'?'● ออนไลน์':s?'● '+s:'';el.style.color=s==='ok'?'var(--good)':'var(--bad)'}}
 const gfxU=h=>R.db.replace(/\/+$/,'')+'/rooms/'+encodeURIComponent(R.room+'-gfx')+'/'+h+'.json';
 function imSend(h,d){const k=R.room+'|'+h;if(imUp[k])return;imUp[k]=1;fetch(gfxU(h)+'?print=silent',{method:'PUT',body:JSON.stringify({d})}).then(r=>{if(!r.ok)throw 0}).catch(()=>{delete imUp[k];sDirty=1})}
-function pushRemote(){if(!R||R.viewer)return;clearTimeout(pushT);pushT=setTimeout(()=>{if(!R)return;
+// ห้ามทับข้อมูลกลาง: ยังไม่เคยได้รับข้อมูลจากเว็บ / กำลังดึงอยู่ / เครื่องเปล่าแต่เว็บมีข้อสอบ = ไม่ส่งขึ้น
+const pushOk=()=>R&&!R.viewer&&rGot===R.room&&!adBusy&&!(RCAT&&catNq(RCAT)&&!catNq(evCatalog()));
+function pushRemote(){if(!R||R.viewer)return;clearTimeout(pushT);pushT=setTimeout(()=>{if(!R)return;if(!pushOk()){sDirty=1;return}
  hbPT=lsT()||NOW();fetch(rUrl()+'?print=silent',{method:'PUT',body:JSON.stringify({s:packStr(JSON.stringify(S),imSend),by:myId,t:hbPT,cat:evCatalog(),ev:EV.cur})})
  .then(r=>{sDirty=r.ok?0:1;setNet(r.ok?'ok':r.status===401||r.status===403?'ถูกปฏิเสธ — เช็ก Rules ของฐานข้อมูล':'บันทึกไม่ได้ ('+r.status+') เช็ก Rules')}).catch(()=>{sDirty=1;setNet('ส่งข้อมูลไม่ได้')})},120)}
 function pull(){fetch(rUrl()).then(r=>r.json()).then(apply).catch(()=>{})}
-function apply(v){if(!R)return;if(v&&v.t)hbGT=v.t;if(v&&v.cat)RCAT=v.cat;if(v&&v.ev)RCEV=v.ev;if(SW&&(Date.now()-bcAt<4000||bcAt&&v&&(+v.t||0)<lsT()))return;if(v&&rmS&&v.by===rmS.by&&(+v.t||0)<rmS.t)return;if(!v||!v.s){if(R&&!R.viewer)pushRemote();return}if(v.by===myId)return;
+var rGot='';function apply(v){if(!R)return;rGot=R.room;if(v&&v.t)hbGT=v.t;if(v&&v.cat)RCAT=v.cat;if(v&&v.ev)RCEV=v.ev;if(SW&&(Date.now()-bcAt<4000||bcAt&&v&&(+v.t||0)<lsT()))return;if(v&&rmS&&v.by===rmS.by&&(+v.t||0)<rmS.t)return;if(!v||!v.s){if(R&&!R.viewer)pushRemote();return}if(v.by===myId)return;
  if(!R.viewer&&v.ev&&!EV.list.some(e=>e.id===v.ev)){rvNew=v;adopt(v);return}
  if(!R.viewer){const lt=lsT();if(lt&&lt===+v.t)return;if(lt>(+v.t||0)&&(!v.ev||EV.list.some(e=>e.id===v.ev))){if(Date.now()-rvAt>1500){rvAt=Date.now();pushRemote()}return}} // ในเครื่องใหม่กว่า (เน็ตหลุดก่อนรีโหลด)
  rvLast=v;const miss=[],txt=unpackStr(v.s,miss);if(miss.length)Promise.all([...new Set(miss)].map(h=>fetch(gfxU(h)).then(r=>r.json()).then(x=>{if(!x||!x.d)throw 0;IMGS.set(h,x.d);IMGH.set(x.d,h)}))).then(()=>{if(rvLast===v)apply(v)}).catch(()=>setTimeout(()=>{if(rvLast===v)apply(v)},2500));
