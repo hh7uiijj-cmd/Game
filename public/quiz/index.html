@@ -660,7 +660,8 @@ const seed=()=>({
  cur:null, // {gid,qid,phase,answerer,buzz:[],stealer,result,timerEnd}
  history:[], logs:[]
 });
-let S; try{S=JSON.parse(LSR(SKEY))}catch(e){} if(!S)S=seed();
+const AUTO=1;
+let S; try{S=JSON.parse(LSR(SKEY))}catch(e){} if(!S){S=seed();if(AUTO)S.games.forEach(g=>{g.questions=[]})}
 let bc; try{bc=new BroadcastChannel(SKEY);bc.onmessage=e=>{if(saveT&&!SW){clearTimeout(saveT);saveT=0}S=e.data;undoClr();if(SW)bcAt=Date.now();try{const v=JSON.parse(localStorage.getItem(EKEY));if(v)EV=v;Object.keys(ECAT).forEach(k=>delete ECAT[k])}catch(_){}if(!SW&&!G(selGame))selGame=(S.games[0]||{}).id||'';render()}}catch(e){}
 let undoStack=[];
 let saveT=0;const lsT=()=>{try{return +localStorage.getItem('quiz-v2-t')||0}catch(e){return 0}};
@@ -717,7 +718,7 @@ function connectRemote(){const db=cDb.trim();if(!/^https:\/\/.+/.test(db)){netSt
  lRm='';R={db,room:cRoom.trim()};try{localStorage.setItem(RKEY,JSON.stringify(R))}catch(e){}
  log("เชื่อมข้อมูลกับเว็บแล้ว");listen();listenL();pullL();setTimeout(()=>{if(R&&!R.viewer&&!adBusy&&catNq(evCatalog()))evSync()},2500);render()}
 // ห้องอัตโนมัติ: เครื่องที่มีโจทย์สร้างห้อง (ชื่อสุ่ม เดาไม่ได้) ให้เองครั้งเดียว · หน้าอื่นในเบราว์เซอร์เดียวกันเข้าห้องตาม
-const AUTO=1;let arB=0;
+let arB=0;
 function roomJoin(){let r=null;try{r=JSON.parse(localStorage.getItem(RKEY))}catch(e){}if(!r||!r.room||R)return;cDb=r.db;cRoom=r.room;if(!SW)return connectRemote();R={db:cDb,room:cRoom,viewer:true};hbGT=0;netState='';pull();listen();pullL();listenL();setTimeout(hbBeat,300);render()}
 function autoRoom(){if(!AUTO||arB||R||MON||!navigator.locks||location.protocol!=='https:'||gateNeed()||gateFree()||new URLSearchParams(location.search).get('db'))return;
  try{if(localStorage.getItem('quiz-noauto')||SW&&localStorage.getItem('quiz-sw-room'))return;if(localStorage.getItem(RKEY))return roomJoin()}catch(e){return}
@@ -2811,6 +2812,6 @@ if(rmV){setTimeout(()=>rmSay('ask'),600);setInterval(()=>rmSay('hb'),2500)}
 if(AUTO&&!MON&&!SW&&!GC&&!P.get('db')&&location.protocol==='https:'){let v0='';const chk=async()=>{if(document.hidden||$('newV'))return;try{const r=await fetch(quizBase(),{method:'HEAD',cache:'no-store'}),v=r.ok&&(r.headers.get('etag')||r.headers.get('last-modified'));if(!v)return;if(!v0){v0=v;return}if(v!==v0&&view==='admin'){const b=document.createElement('button');b.id='newV';b.textContent='เว็บมีรุ่นใหม่ กดเพื่อโหลดใหม่';b.onclick=()=>location.reload();document.body.appendChild(b)}}catch(e){}};chk();setInterval(chk,120000);document.addEventListener('visibilitychange',chk)}
 if('serviceWorker'in navigator&&!MON&&/^\/(quiz|game|switcher)\b/.test(location.pathname)&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>{});
 if(AUTO&&skOn()&&view==='admin'&&!S.cur&&atab==='play'){atab='prep';render()}navOld();
-// ผ่านรหัสไว้แต่ยังไม่มีข้อมูลกลาง = ถามรหัสใหม่ เพื่อให้ได้ข้อมูลกลางเสมอ
-try{if(AUTO&&gateOk&&!gateFree()&&!localStorage.getItem(RKEY)&&!catNq(evCatalog())&&!sessionStorage.getItem('quiz-blank')){gateOk=false;render()}}catch(e){}
+// เครื่องที่ยังไม่ผูกกับข้อมูลกลาง = ถามรหัสอีกครั้ง เพื่อให้ได้ข้อมูลกลางเสมอ
+try{if(AUTO&&gateOk&&!gateFree()&&!localStorage.getItem(MKEY)&&!sessionStorage.getItem('quiz-blank')){gateOk=false;render()}}catch(e){}
 </script>
