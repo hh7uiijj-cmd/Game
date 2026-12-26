@@ -245,6 +245,7 @@ html.sw #v-switcher #swTop>button.on{background:#fff!important;color:#000!import
 .ske.pick{background:#ffd54a!important;border-radius:16px;box-shadow:inset 0 0 0 5px #111}
 .ske.wrong .skt{text-decoration:line-through;text-decoration-color:#e1121e;text-decoration-thickness:7px;opacity:.4}.skl{color:#9f1717;margin-right:.35em}
 .ske.shut .sknum{font-family:var(--sknum);font-weight:800;font-size:1.9em;line-height:1}
+.ske.lgA{top:436px!important;height:350px!important;left:380px!important;width:1240px!important}.ske.lgF{left:390px!important;width:1120px!important}.ske.lgQ{height:592px!important}.ske.lgQ .skstory{padding:14px 40px;line-height:1.36}
 .skstory{width:100%;height:100%;padding:26px 44px;box-sizing:border-box;line-height:1.42;font-weight:600;text-align:left}.skstory p{margin:0 0 .5em}.skstory b{color:#9f1717;font-weight:800}
 .skparts{display:flex;gap:14px;width:100%;justify-content:center}.skparts span{border:3px solid #111;border-radius:40px;padding:2px 22px;background:#fff}.skparts span.ok{background:#1f8f3a;border-color:#1f8f3a;color:#fff}.skparts span.no{opacity:.45;text-decoration:line-through}
 .skal{width:100%;display:flex;flex-direction:column;gap:.25em}.skal b{color:#9f1717}
@@ -1870,14 +1871,14 @@ function skBody(scr,g,q,c){const o=[],t=(k,h,cl)=>o.push([k,h,cl||'']);const qs=
  if(/\.ans$/.test(scr))t('vd',skVd(c),'vdbox');
  if(scr==='g1.q.mc'){timer();t('q',esc(q.text));(q.choices||[]).slice(0,4).forEach((ch,i)=>t('c'+i,`<span class="skt"><b class="skl">${LET[i]}.</b>${esc(ch)}</span>`,(c&&(c.wrong||[]).includes(i))?'wrong':c&&c.sel===i&&c.phase!=='result'?'pick':''))}
  if(scr==='g1.q.open'){timer();t('q',esc(q.text));t('st',(c&&c.phase==='steal'?skStatus(g,q,c):'')||esc(q.sub==null?'ตอบคำถามสั้น ๆ':q.sub))}
- if(scr==='g1.ans'||scr==='g2.ans'||scr==='fin.ans'){t('ans',skAns(q).replace(/\n/g,'<br>'));t('st',skWin(c))}
+ if(scr==='g1.ans'||scr==='g2.ans'||scr==='fin.ans'){const a=skAns(q);t('ans',a.replace(/\n/g,'<br>'),scr!=='g2.ans'&&a.length>52?(scr==='g1.ans'?'lgA':'lgF'):'');t('st',skWin(c))}
  if(scr==='g2.q'){const n=(c&&c.clues)||0;(q.clues||[]).slice(0,4).forEach((cl,i)=>t('c'+i,i<n?`<span class="skt">${esc(cl)}</span>`:`<span class="skt sknum">${i+1}</span>`,i<n?'open':'shut'));
   t('pts',n?`เปิด ${n} คำใบ้ · ${skPts(q,c)} คะแนน`:`พร้อมเปิดคำใบ้ · ${q.pts} คะแนน`);timer();if(!who||c.phase==='steal')t('st',c&&c.phase==='steal'&&who?'':skStatus(g,q,c))}
  if(scr==='g2.ans'||scr==='g3.q'||scr==='g3.ans')t('img',q.img?`<div class="skimg" style="background-image:url('${esc(q.img)}')${scr==='g2.ans'?';background-position:center top':';background-size:contain;background-repeat:no-repeat;background-color:#fff'}"></div>`:`<div class="skimg none">ยังไม่มีรูป — ใส่ที่ “ภาพประกอบคำถาม”</div>`);
  if(scr==='g3.q'){const pp=(c&&c.pp)||[],dn=c&&(c.pj||c.phase==='result');t('parts',`<div class="skparts">${(q.parts||[]).map((x,i)=>`<span class="${pp[i]?'ok':dn?'no':''}">${pp[i]?'✔ ':''}${esc(String(x).replace(/\s*\(\d+\)\s*$/,''))}</span>`).join('')}</div>`);t('st',c&&(c.phase==='answering'||c.phase==='steal'&&who)?'':skStatus(g,q,c));timer()}
  if(scr==='g3.ans'){t('ans',`<div class="skal">${(q.parts||[]).map((x,i)=>`<div><b>${esc(String(x).replace(/\s*\(\d+\)\s*$/,''))}:</b> ${esc((q.partAns||[])[i]||'')}</div>`).join('')}</div>`);t('st',skWin(c))}
  if(scr==='fin.q'&&q.story&&!(c&&c.fp)){t('story','<div class="skstory">'+finStory(q)+'</div>');timer();return o}
- if(scr==='fin.q'){t('q',esc(q.text));skTop2().forEach((tm2,i)=>t('f'+i,skWho(tm2,tm2.score+' คะแนน'),'whobox fcard'));timer()}
+ if(scr==='fin.q'){if(/\n/.test(q.text||''))t('story','<div class="skstory">'+q.text.split(/\n+/).map(x=>`<p>${esc(x)}</p>`).join('')+'</div>','lgQ');else t('q',esc(q.text));skTop2().forEach((tm2,i)=>t('f'+i,skWho(tm2,tm2.score+' คะแนน'),'whobox fcard'));timer()}
  return o}
 function skStyle(o){const al=o.al||'center';return `left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px;font-size:${o.fs}px;color:${o.c};text-align:${al};justify-content:${al==='left'?'flex-start':al==='right'?'flex-end':'center'};font-family:${o.ff==='num'?'var(--sknum)':o.ff==='th'?'var(--skth)':`'${o.ff}',sans-serif`};font-weight:${o.fw};${o.bg?'background:'+o.bg+';':''}${o.r?'border-radius:'+o.r+'px;':''}${o.pt?'padding-top:'+o.pt+'px;':''}`}
 function skinHtml(scr,ctx,edit){const s=skS(),bg=skUrl(skBgKey(scr)),{g,q,c}=ctx||{};const body=skBody(scr,g,q,c),have=new Set(body.map(b=>b[0]));
